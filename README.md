@@ -1,6 +1,6 @@
 # T cell function corpus
 
-Code, data and models of *Predicting T-cell Function beyond Transcriptome* (Mao et al., 2026):
+Code, data and models of *Predicting T-cell Function beyond the Transcriptome* (Mao et al., 2026):
 
 - **A curated database** of published functional CRISPR screens in T cells, in one metadata schema. It
   catalogues 57 studies and 151 screens, and holds 1.26 million gene-level effects from 113 screens of
@@ -103,7 +103,7 @@ the released weights were trained on them.
 ## Citation
 
 > Mao, Y., Dann, E., Zou, J., Zhang, H., Wu, S., Hartman, A., Choi, Y., Marson, A., Prichard, J.,
-> Roth, T. & Zou, J. Predicting T-cell Function beyond Transcriptome. Preprint (2026).
+> Roth, T. & Zou, J. Predicting T-cell Function beyond the Transcriptome. Preprint (2026).
 
 Please also cite the original studies when you use their data; the data card lists them with DOIs.
 

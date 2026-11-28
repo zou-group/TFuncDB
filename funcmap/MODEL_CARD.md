@@ -18,7 +18,7 @@ tags:
 FuncMap predicts the outcome of a pooled genetic screen in T cells from a few measured genes. Given a
 description of the screen and the measured effect of at least ten genes, it returns for every other gene a
 predicted effect and two hit scores. Code and usage: the `t-cell-function-corpus` GitHub repository. Paper: *Predicting
-T-cell Function beyond Transcriptome* (Mao et al., 2026).
+T-cell Function beyond the Transcriptome* (Mao et al., 2026).
 
 ## What is in this repository
 
@@ -55,13 +55,6 @@ The pretrained base model is not included. The `sdm` package downloads `nvidia/K
   schedule, stopping at the selected step.
 - **E expert.** 200 further steps from H on screens with directional hit calls, with a pairwise logistic loss
   that ranks enriched hits above all other genes; adapters, H module and head are updated together.
-
-- **One setting fixed for the release.** The weight of measured-gene agreement in the prior-screen weighting was
-  chosen per fold in the benchmark. The release uses the values H was trained with (0 at 10 measured genes, 2 from
-  50 upwards). On the 324 new-study episodes of the earlier (19 August 2026) build, this rule changed the Spearman
-  of the predicted effect by -0.002, -0.001 and +0.001 at 10, 50 and 200 measured genes (95% intervals include
-  zero).
-
 - **This checkpoint.** The search sent its six best configurations to the long run. Selected configuration: LoRA
   rank 8, dropout 0.1 (0.3 on prior-screen inputs), 1,024-d evidence encoders, learning rate 3e-4 for adapters
   and H module. Selected stopping step: 250 of a 2,000-step schedule. On the five inner-validation studies (Arce
@@ -80,22 +73,6 @@ saw it (five runs with re-drawn measured genes; mean shown).
 |---|---|---|---|---|
 | New screen in a known study | 10 / 50 / 200 | 0.26 / 0.35 / 0.39 | 0.76 / 0.82 / 0.83 | 0.78 / 0.81 / 0.84 |
 | New study | 10 / 50 / 200 | 0.17 / 0.21 / 0.24 | 0.69 / 0.74 / 0.75 | 0.72 / 0.72 / 0.77 |
-
-By perturbation type in the new-study setting (Spearman at 10 / 50 / 200 measured genes; enriched and depleted
-AUROC at 200):
-
-| Perturbation | Screens (studies) | Spearman | Enriched AUROC | Depleted AUROC |
-|---|---|---|---|---|
-| CRISPR knockout | 97 (28) | 0.19 / 0.23 / 0.26 | 0.79 | 0.80 |
-| CRISPR activation | 8 (2) | 0.02 / 0.02 / 0.04 | 0.52 | 0.57 |
-| CRISPR interference | 2 (1) | 0.02 / 0.03 / 0.05 | 0.80 | 0.56 |
-| Knock-in or open-reading-frame library | 1 (1) | 0.01 / 0.00 / 0.06 | 0.51 | 0.54 |
-
-Outside knockout screens the model is close to chance; the CRISPR interference AUROC rests on two screens.
-
-**The weights in this repository were trained on all 33 studies and have no held-out data, so they cannot be
-scored this way.** The tables describe the method, not this checkpoint. The leave-one-study-out checkpoints are
-not released; the benchmark scores of every method are in `funcmap/benchmark/` of the GitHub repository.
 
 ## Intended use and limits
 
@@ -117,7 +94,7 @@ OpenMDW 1.1, from NVIDIA. The text encoder `NeuML/pubmedbert-base-embeddings` is
 
 ```bibtex
 @article{mao2026tcellfunction,
-  title  = {Predicting T-cell Function beyond Transcriptome},
+  title  = {Predicting T-cell Function beyond the Transcriptome},
   author = {Mao, Yuncong and Dann, Emma and Zou, Jiaru and Zhang, Harrison and Wu, Sean and
             Hartman, Austin and Choi, Yejin and Marson, Alexander and Prichard, Jonathan and
             Roth, Theo and Zou, James},

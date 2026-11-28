@@ -21,7 +21,7 @@ This repository holds two things:
   33 published studies, harmonised to one table of gene-by-screen effects, plus the gene features the model
   uses.
 
-Code and usage: the `t-cell-function-corpus` GitHub repository. Paper: *Predicting T-cell Function beyond
+Code and usage: the `t-cell-function-corpus` GitHub repository. Paper: *Predicting T-cell Function beyond the
 Transcriptome* (Mao et al., 2026).
 
 Both come from the audited corpus of 20 November 2026 (`corpus_2026-11-20_auditfix_rulings3`). For that audit,
@@ -53,8 +53,19 @@ db.sql("select * from screen limit 5").df()
 `perturbation_reagent`, `plasmid_design_evidence` and `statistical_contrast` tables are part of the schema
 but empty in this release.
 
-The database is wider than the model tables. It also holds studies and readouts that do not pass the model's
-inclusion rules, such as readouts with fewer than 100 genes.
+### How the database relates to the model tables
+
+The model tables were built from this database file (`BUILD_AUDITFIX.json` records its SHA-256), keeping what
+passes the model's inclusion rules:
+
+- **38 studies have effect data** in the database; **33 are in the model tables**. The other five: Fumagalli 2026,
+  Gurusamy 2020 and LaFleur 2019 measured fewer than 100 genes in every readout (the model needs at least 100);
+  Rathore 2026 was curated after the model's screen set was fixed; Ye 2019 has no signed effect score.
+- **19 further studies (36 screens) are catalogued without effect data**, with the reason in
+  `screen_not_curated_reason` where one applies.
+- **"Screen" means different things.** In the database, a screen is one experiment of a publication (151 in
+  total). In the model tables, a screen is one readout of one experimental arm (146). The counts are not
+  comparable.
 
 ## Model tables
 
@@ -221,7 +232,7 @@ database (see [Citation](#citation)).
 
 ```bibtex
 @article{mao2026tcellfunction,
-  title  = {Predicting T-cell Function beyond Transcriptome},
+  title  = {Predicting T-cell Function beyond the Transcriptome},
   author = {Mao, Yuncong and Dann, Emma and Zou, Jiaru and Zhang, Harrison and Wu, Sean and
             Hartman, Austin and Choi, Yejin and Marson, Alexander and Prichard, Jonathan and
             Roth, Theo and Zou, James},

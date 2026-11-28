@@ -5,7 +5,7 @@ You describe the screen (what was perturbed, in which cells, what was read out),
 as few as ten genes, and the model returns, for every other gene, the predicted effect and a score for how
 likely the gene is to be a hit.
 
-It is the model of *Predicting T-cell Function beyond Transcriptome* (Mao et al., 2026). The released weights
+It is the model of *Predicting T-cell Function beyond the Transcriptome* (Mao et al., 2026). The released weights
 are **H**, which predicts effects, plus the **E expert**, which ranks hits that increase the readout. Both are
 adapters on the NVIDIA Kumo Tabular in-context model, trained on a database of 146 published functional
 screens from 33 studies.
@@ -172,11 +172,11 @@ encodings (`features/`), the weights (`weights/`) and the text encoder (`text_en
 ## Citation
 
 > Mao, Y., Dann, E., Zou, J., Zhang, H., Wu, S., Hartman, A., Choi, Y., Marson, A., Prichard, J.,
-> Roth, T. & Zou, J. Predicting T-cell Function beyond Transcriptome. Preprint (2026).
+> Roth, T. & Zou, J. Predicting T-cell Function beyond the Transcriptome. Preprint (2026).
 
 ```bibtex
 @article{mao2026tcellfunction,
-  title  = {Predicting T-cell Function beyond Transcriptome},
+  title  = {Predicting T-cell Function beyond the Transcriptome},
   author = {Mao, Yuncong and Dann, Emma and Zou, Jiaru and Zhang, Harrison and Wu, Sean and
             Hartman, Austin and Choi, Yejin and Marson, Alexander and Prichard, Jonathan and
             Roth, Theo and Zou, James},
