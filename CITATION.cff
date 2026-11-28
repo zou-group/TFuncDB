@@ -1,0 +1,56 @@
+cff-version: 1.2.0
+message: "If you use the database, the curator agent, the benchmark or FuncMap, please cite the paper below."
+title: "T cell function corpus: curated T-cell screen database, curator agent and FuncMap"
+type: software
+license: MIT
+authors:
+  - family-names: Mao
+    given-names: Yuncong
+  - family-names: Dann
+    given-names: Emma
+  - family-names: Zou
+    given-names: Jiaru
+  - family-names: Zhang
+    given-names: Harrison
+  - family-names: Wu
+    given-names: Sean
+  - family-names: Hartman
+    given-names: Austin
+  - family-names: Choi
+    given-names: Yejin
+  - family-names: Marson
+    given-names: Alexander
+  - family-names: Prichard
+    given-names: Jonathan
+  - family-names: Roth
+    given-names: Theo
+  - family-names: Zou
+    given-names: James
+preferred-citation:
+  type: article
+  title: "Predicting T-cell Function beyond Transcriptome"
+  status: preprint
+  year: 2026
+  authors:
+    - family-names: Mao
+      given-names: Yuncong
+    - family-names: Dann
+      given-names: Emma
+    - family-names: Zou
+      given-names: Jiaru
+    - family-names: Zhang
+      given-names: Harrison
+    - family-names: Wu
+      given-names: Sean
+    - family-names: Hartman
+      given-names: Austin
+    - family-names: Choi
+      given-names: Yejin
+    - family-names: Marson
+      given-names: Alexander
+    - family-names: Prichard
+      given-names: Jonathan
+    - family-names: Roth
+      given-names: Theo
+    - family-names: Zou
+      given-names: James

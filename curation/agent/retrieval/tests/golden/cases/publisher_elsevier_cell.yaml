@@ -1,0 +1,49 @@
+name: publisher_elsevier_cell
+classes: [publisher:elsevier, domain:pooled_crispr, asset_type:xlsx]
+study:
+  study_id: study_gold_elsevier
+  best_canonical_identifier: "10.1016/j.cell.2018.10.024"
+  doi: "10.1016/j.cell.2018.10.024"
+  pmcid: "PMC6289223"
+  pmid: "30449619"
+  title: "Genome-wide CRISPR screens in primary human T cells"
+  accessions: ["GSE119450"]
+  landing_page_url: "https://doi.org/10.1016/j.cell.2018.10.024"
+http:
+  epmc_jats: |
+    <article xmlns:xlink="http://www.w3.org/1999/xlink">
+      <back>
+        <sec sec-type="supplementary-material">
+          <supplementary-material id="m1"><label>Table S1</label>
+            <caption><p>sgRNA library.</p></caption>
+            <media xlink:href="https://ars.els-cdn.com/content/image/1-s2.0-mmc1.xlsx"/></supplementary-material>
+          <supplementary-material id="m2"><label>Table S2</label>
+            <media xlink:href="https://ars.els-cdn.com/content/image/1-s2.0-mmc2.xlsx"/></supplementary-material>
+          <supplementary-material id="m3"><label>Data S1</label>
+            <caption><p>Source data for Figure 3.</p></caption>
+            <media xlink:href="https://ars.els-cdn.com/content/image/1-s2.0-mmc3.pdf"/></supplementary-material>
+        </sec>
+        <sec><title>Data and Code Availability</title>
+          <p>Sequencing data are in GEO (GSE119450); analysis code at
+             https://github.com/marsonlab/crispr-screen.</p></sec>
+      </back></article>
+artifacts:
+  - kind: supplement
+    label: Table S1
+    url: "https://ars.els-cdn.com/content/image/1-s2.0-mmc1.xlsx"
+    access: open
+    license: CC-BY-4.0
+    file: valid_xlsx
+    mime_type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+corpus: |
+  We performed a genome-wide pooled CRISPR screen in primary human T cells and used
+  MAGeCK for gene-level analysis. See Supplementary Table 1, Table S2 and Data S1.
+expect:
+  labels_superset: [tables1, tables2]
+  asset_types_superset: [supplement, source_data, processed_data_accession, code_repository]
+  min_assets: 5
+snapshot:
+  status: partial
+  n_assets: 5
+  labels: [datas1, tables1, tables2]
+  asset_types: [code_repository, processed_data_accession, source_data, supplement]

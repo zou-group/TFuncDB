@@ -1,0 +1,24 @@
+# A screen described with the field names of the immune-screen standardization schema.
+# The three fields at the end have no schema counterpart. `funcmap fields` lists every field and its values.
+phenotype_name: proliferation
+phenotype_description: Isolated T cells were activated with ImmunoCult, transduced 24h later with the genome-wide
+  Brunello sgRNA lentiviral library, electroporated with Cas9 protein 24h after transduction and expanded
+  in culture; on Day 14 cells were stained with CFSE and re-stimulated with ImmunoCult, and 3 days after
+  re-stimulation CFSE-high and CFSE-low populations were sorted for next-generation sequencing.
+organism_ontology_term_id: NCBITaxon:9606          # human
+intervention_mode: CRISPRn
+cellular_system_ontology_term_id: CL:0000084       # CD3+ T cell
+cellular_system_AIRR_class: TCR
+assay_selection_pressure_category: proliferation
+phenotype_category: proliferation
+phenotype_method: proliferation_dye
+effect_statistical_test: MAGeCK
+assay_stimulation: ImmunoCult
+assay_harvest_timepoint: 3d after re-stimulation
+assay_culture_conditions: X-Vivo-15 medium supplemented with 5% fetal calf serum, 50 uM 2-mercaptoethanol and
+  10 mM N-acetyl-l-cysteine, with IL-2 at 50 IU/ml
+cellular_system_replicates_n: 4
+
+study: Example lab 2026                 # your study: screens of one study are never prior data for each other
+readout_compartment: whole_cell_fate    # where the readout is measured
+harvest: endpoint                       # endpoint, or chronic for repeated or chronic stimulation

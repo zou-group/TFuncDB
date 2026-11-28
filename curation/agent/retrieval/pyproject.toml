@@ -1,0 +1,44 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "retrieval-agent"
+version = "0.1.0"
+description = "Study-level artifact resolution and source-inventory pipeline for known studies"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Immune Screen Standardization" }]
+# Highest-performing default: Docling PDF conversion and the LLM asset-resolver layer are REQUIRED
+# (core), not optional. See config/extraction.yaml -> pdf.require / assets.llm.
+dependencies = [
+    "requests>=2.31",
+    "PyYAML>=6.0",
+    "pydantic>=2.5",
+    "docling>=2.0",       # PDF -> structured text (required; heavy ML runtimes)
+    "anthropic>=0.69",    # LLM asset-classification stages
+]
+
+[project.optional-dependencies]
+# Retained as no-op aliases for backward compatibility — these deps are now core (above).
+docling = []
+llm = []
+dev = [
+    "pytest>=7.4",
+    "pytest-mock>=3.12",
+    "responses>=0.24",
+]
+
+[project.scripts]
+retrieval-agent = "retrieval_agent.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = [
+    "integration: hits live external APIs (deselect with -m 'not integration')",
+    "smoke: minimal end-to-end run",
+]

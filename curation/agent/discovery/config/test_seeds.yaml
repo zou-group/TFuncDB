@@ -1,0 +1,27 @@
+# Seed studies (known-relevant) and smoke-mode limits.
+#
+# Seeds are used by regression/recall checks: a healthy query plan should retrieve them.
+# Smoke mode runs a very small number of queries and records to validate the pipeline
+# end-to-end before scaling.
+version: "2026-06-17.1"
+
+smoke:
+  max_queries: 2            # cap on total queries executed (across families)
+  max_records_per_query: 5  # cap on records pulled per (source, query)
+  sources: [pubmed, europe_pmc]
+
+pilot:
+  max_queries: 8
+  max_records_per_query: 25
+
+# Known-relevant studies, used for recall checks (not required for the pipeline to run).
+seeds:
+  - name: "Shifrut 2018 — genome-wide CRISPR screen in primary human T cells"
+    doi: "10.1016/j.cell.2018.10.024"
+    pmid: "30449619"
+  - name: "Belk 2022 — epigenetic regulators of T cell exhaustion (CRISPR screen)"
+    doi: "10.1016/j.ccell.2022.06.001"
+    pmid: "35803276"
+  - name: "Legut 2022 — genome-scale ORF screen for T cell function"
+    doi: "10.1038/s41586-022-04494-7"
+    pmid: "35314842"

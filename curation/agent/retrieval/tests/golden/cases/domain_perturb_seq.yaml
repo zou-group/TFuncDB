@@ -1,0 +1,19 @@
+name: domain_perturb_seq
+classes: [domain:perturb_seq]
+study:
+  study_id: study_gold_perturb
+  best_canonical_identifier: "10.1016/j.cell.2021.05.001"
+  doi: "10.1016/j.cell.2021.05.001"
+  title: "Perturb-seq dissection of T cell states"
+  accessions: ["GSE180000"]
+corpus: |
+  We performed Perturb-seq with 10x single-cell RNA-seq. Guide assignment per cell was
+  computed; the count matrix and cell metadata are provided. Data are in GEO GSE180000.
+expect:
+  asset_types_superset: [processed_data_accession]
+  min_assets: 1
+snapshot:
+  status: partial
+  n_assets: 1
+  labels: []
+  asset_types: [processed_data_accession]

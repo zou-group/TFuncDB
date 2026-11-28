@@ -1,0 +1,103 @@
+# Study -> inputs and reference, read by benchmark/scoring/score_run.py and the baseline arms.
+#
+#   ${STUDIES}  the study folders: benchmark/studies, or $BENCH_STUDIES
+#   ${BENCH}    this folder
+#
+# `manuscript` and `sources` are exactly what the agent is given (`curator run --manuscript
+# ... --sources ...`). `truth` is one TSV per study, split from
+# groundtruth/tcell_screen_metadata_MUST_v0.2.0.csv.
+# `dev: true` marks the five studies the first versions of the agent were developed on; later
+# versions were diagnosed on all eleven (see README.md, What the benchmark does not measure).
+seed: 0
+judge:
+  model: claude-sonnet-5-5      # the published numbers use `--judge-models claude-sonnet-5-5`
+  max_output_tokens: 8000
+studies:
+  belk:
+    doi: 10.1016/j.ccell.2022.06.001
+    manuscript: ${STUDIES}/belk/manuscript.md
+    sources:
+    - ${STUDIES}/belk/sources
+    truth: ${BENCH}/groundtruth/per_study/belk.tsv
+    dir: ${STUDIES}/belk
+    dev: false
+  blaeschke:
+    doi: 10.1016/j.cell.2023.08.013
+    manuscript: ${STUDIES}/blaeschke/manuscript.md
+    sources:
+    - ${STUDIES}/blaeschke/sources
+    truth: ${BENCH}/groundtruth/per_study/blaeschke.tsv
+    dir: ${STUDIES}/blaeschke
+    dev: false
+  carnevale:
+    doi: 10.1038/s41586-022-05126-w
+    manuscript: ${STUDIES}/carnevale/manuscript.md
+    sources:
+    - ${STUDIES}/carnevale/sources
+    truth: ${BENCH}/groundtruth/per_study/carnevale.tsv
+    dir: ${STUDIES}/carnevale
+    dev: true
+  freimer:
+    doi: 10.1038/s41588-022-01106-y
+    manuscript: ${STUDIES}/freimer/manuscript.md
+    sources:
+    - ${STUDIES}/freimer/sources
+    truth: ${BENCH}/groundtruth/per_study/freimer.tsv
+    dir: ${STUDIES}/freimer
+    dev: true
+  garcia:
+    doi: 10.1038/s41586-024-07018-7
+    manuscript: ${STUDIES}/garcia/manuscript.md
+    sources:
+    - ${STUDIES}/garcia/sources
+    truth: ${BENCH}/groundtruth/per_study/garcia.tsv
+    dir: ${STUDIES}/garcia
+    dev: false
+  goodman:
+    doi: 10.1126/scitranslmed.abm1463
+    manuscript: ${STUDIES}/goodman/manuscript.md
+    sources:
+    - ${STUDIES}/goodman/sources
+    truth: ${BENCH}/groundtruth/per_study/goodman.tsv
+    dir: ${STUDIES}/goodman
+    dev: false
+  henriksson:
+    doi: 10.1016/j.cell.2018.11.044
+    manuscript: ${STUDIES}/henriksson/manuscript.md
+    sources:
+    - ${STUDIES}/henriksson/sources
+    truth: ${BENCH}/groundtruth/per_study/henriksson.tsv
+    dir: ${STUDIES}/henriksson
+    dev: true
+  legut:
+    doi: 10.1038/s41586-022-04494-7
+    manuscript: ${STUDIES}/legut/manuscript.md
+    sources:
+    - ${STUDIES}/legut/sources
+    truth: ${BENCH}/groundtruth/per_study/legut.tsv
+    dir: ${STUDIES}/legut
+    dev: false
+  roth:
+    doi: 10.1016/j.cell.2020.03.039
+    manuscript: ${STUDIES}/roth/manuscript.md
+    sources:
+    - ${STUDIES}/roth/sources
+    truth: ${BENCH}/groundtruth/per_study/roth.tsv
+    dir: ${STUDIES}/roth
+    dev: false
+  schmidt:
+    doi: 10.1126/science.abj4008
+    manuscript: ${STUDIES}/schmidt/manuscript.md
+    sources:
+    - ${STUDIES}/schmidt/sources
+    truth: ${BENCH}/groundtruth/per_study/schmidt.tsv
+    dir: ${STUDIES}/schmidt
+    dev: true
+  shifrut:
+    doi: 10.1016/j.cell.2018.10.024
+    manuscript: ${STUDIES}/shifrut/manuscript.md
+    sources:
+    - ${STUDIES}/shifrut/sources
+    truth: ${BENCH}/groundtruth/per_study/shifrut.tsv
+    dir: ${STUDIES}/shifrut
+    dev: true

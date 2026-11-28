@@ -1,0 +1,17 @@
+# Runtime artifacts — regenerable, can be large; keep directory structure via .gitkeep.
+outputs/raw/*
+outputs/artifacts/*
+outputs/structured_text/*
+outputs/logs/*
+outputs/reports/*
+outputs/inventory/*
+outputs/cache/*
+!outputs/**/.gitkeep
+
+# Python
+__pycache__/
+*.pyc
+*.egg-info/
+build/
+dist/
+.pytest_cache/

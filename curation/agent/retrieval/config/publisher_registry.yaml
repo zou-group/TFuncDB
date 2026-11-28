@@ -1,0 +1,96 @@
+# Declarative publisher registry: publisher-specific supplement URL templates / selectors.
+#
+# Each entry is matched against a study by DOI prefix and/or host substrings seen in its
+# landing/publisher URLs. `supplement_strategies` describe how to *generate* candidate
+# supplement URLs (probed by the resolver, which owns the network); `html` carries hints/
+# selectors for the generic landing-page harvester. Adding a publisher is a data edit here —
+# see docs/DESIGN.md "How to add a PublisherRegistry entry".
+version: "2026-06-19.1"
+
+publishers:
+  elsevier:
+    match:
+      doi_prefixes: ["10.1016", "10.1015", "10.1053", "10.1006"]
+      host_substrings: ["sciencedirect.com", "els-cdn.com", "elsevier.com", "cell.com"]
+    license_default: null
+    supplement_strategies:
+      # ScienceDirect HTML is bot-blocked, but supplements are open on the CDN at
+      # 1-s2.0-{PII}-mmc{N}.{ext}. Resolver HEAD-probes mmc1..N until consecutive misses.
+      - type: pii_mmc_cdn
+        cdn_base: "https://ars.els-cdn.com/content/image/1-s2.0-"
+        mmc_max: 16
+        stop_after_consecutive_misses: 2
+        extensions: ["xlsx", "pdf", "docx", "zip", "csv", "txt", "doc", "xls", "mp4", "mov", "tif", "tiff"]
+    html:
+      link_hints: ["mmc", "/content/image/", "supplementary"]
+
+  springer_nature:
+    match:
+      doi_prefixes: ["10.1038", "10.1007", "10.1186", "10.1057"]
+      host_substrings: ["nature.com", "springer.com", "link.springer.com", "biomedcentral.com"]
+    license_default: null
+    supplement_strategies: []
+    html:
+      # Springer/Nature supplements are "MOESM" media objects under /MediaObjects/.
+      link_hints: ["MOESM", "/MediaObjects/", "supplementary", "ESM"]
+
+  wiley:
+    match:
+      doi_prefixes: ["10.1002", "10.1111", "10.1113"]
+      host_substrings: ["onlinelibrary.wiley.com", "wiley.com"]
+    supplement_strategies: []
+    html:
+      link_hints: ["/action/downloadSupplement", "supinfo", "supplementary"]
+
+  taylor_francis:
+    match:
+      doi_prefixes: ["10.1080", "10.4161"]
+      host_substrings: ["tandfonline.com", "taylorfrancis.com"]
+    supplement_strategies: []
+    html:
+      link_hints: ["/doi/suppl/", "suppl", "supplementary"]
+
+  sage:
+    match:
+      doi_prefixes: ["10.1177", "10.1191"]
+      host_substrings: ["journals.sagepub.com", "sagepub.com"]
+    supplement_strategies: []
+    html:
+      link_hints: ["/doi/suppl/", "supplementary"]
+
+  oup:
+    match:
+      doi_prefixes: ["10.1093"]
+      host_substrings: ["academic.oup.com", "oup.com"]
+    supplement_strategies: []
+    html:
+      link_hints: ["/article-supplement/", "supplementary", "_supplementary_data"]
+
+  plos:
+    match:
+      doi_prefixes: ["10.1371"]
+      host_substrings: ["journals.plos.org", "plos.org"]
+    supplement_strategies:
+      # PLOS exposes supplements via a stable article/file?id endpoint keyed by the DOI suffix.
+      - type: plos_file_template
+        url_template: "https://journals.plos.org/plosone/article/file?id={doi}.s{n:03d}&type=supplementary"
+        max_n: 20
+        stop_after_consecutive_misses: 2
+    html:
+      link_hints: ["article/file?id", "supplementary", ".s00"]
+
+  elife:
+    match:
+      doi_prefixes: ["10.7554"]
+      host_substrings: ["elifesciences.org"]
+    supplement_strategies: []
+    html:
+      link_hints: ["/download/", "supp", "figures-data", "elife-supp"]
+
+  aaas_science:
+    match:
+      doi_prefixes: ["10.1126"]
+      host_substrings: ["science.org", "sciencemag.org"]
+    supplement_strategies: []
+    html:
+      link_hints: ["/doi/suppl/", "/action/downloadSupplement", "supplementary"]

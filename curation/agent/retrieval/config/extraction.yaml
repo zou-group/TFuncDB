@@ -1,0 +1,178 @@
+# File-extraction and conversion settings.
+version: "2026-06-18.1"
+
+pdf:
+  converter: "docling"
+  # REQUIRED by default (highest-performing setup): a `retrieve` that would convert PDFs aborts if
+  # Docling cannot be made available (installed / auto-installed), instead of recording conversions as
+  # "skipped". Set false to allow deterministic runs without structured-text conversion.
+  require: true
+  emit_markdown: true
+  emit_docling_json: true
+  # Passed through when constructing Docling's DocumentConverter in a future enhancement;
+  # the MVP uses Docling's defaults.
+  docling:
+    do_ocr: false
+    do_table_structure: true
+    # Capture visuals: export figure crops + page renders as PNGs (referenced from the .md),
+    # and export each detected table as HTML + CSV. images_scale 2.0 ~= 144 DPI.
+    generate_picture_images: true
+    generate_page_images: true
+    images_scale: 2.0
+    export_tables: true
+    # Skip "tables" with fewer than this many columns — Docling sometimes mis-detects dense
+    # reference lists / single-column text blocks as tables; real data tables have >=2 columns.
+    table_min_cols: 2
+  # On-demand install settings used by the agent's auto-install. `only_binary` forces wheels
+  # (never build from source); the numpy/scipy pins keep wheels glibc-2.17 compatible so they
+  # work on CentOS 7 hosts like Sherlock, where the newest scipy wheels (manylinux_2_28) do not.
+  # `scipy<1.14` keeps wheels glibc-2.17 compatible, which caps docling at 2.26.0; that docling
+  # allows docling-core up to 2.83 but imports `docling_core.types.legacy_doc`, removed after the
+  # 2.3x line — so docling-core is pinned to a contemporary version that still ships it.
+  docling_install:
+    only_binary: true
+    specs: ["scipy<1.14", "docling==2.26.0", "docling-core==2.28.0"]
+
+# Asset layer (ResearchAsset waterfall) — generic paper-associated asset resolution.
+# All network resolvers are guarded; flipping these off makes the waterfall fall back to the
+# legacy artifacts + offline parsers only.
+assets:
+  enabled: true
+  enable_landing_harvest: true   # fetch + parse the landing page HTML (embedded JSON/meta)
+  enable_headless: false         # headless-browser render fallback (slow; needs Playwright)
+  enable_unpaywall: true         # Unpaywall OA locations (needs RETRIEVAL_AGENT_EMAIL)
+  enable_openalex: true          # OpenAlex OA locations
+  write_failure_artifacts: true  # emit YAML failure artifacts for gaps/validation failures
+  require_manuscript: true       # flag a high-severity gap when the article full text wasn't fetched
+  require_retrieval_floor: true  # flag a high-severity gap when < 2 files / 2 MB were retrieved
+
+  # Paperclip: a pre-ingested open full-text corpus (PMC OA / NIHMS bulk), served by a separate
+  # tool that is not part of this repository. Off by default; when enabled it is used as a
+  # fallback source for figures (downloaded as real image bytes) and the supplement inventory that
+  # live publisher routes won't give us. Needs the `paperclip` CLI on PATH (its own auth).
+  # Degrades to a no-op when the CLI is missing or the paper isn't in the corpus.
+  paperclip:
+    enabled: false
+    binary: paperclip
+    timeout_seconds: 120
+    max_figures: 30
+    include_fulltext: false          # we usually already have better JATS XML from PMC
+
+  # Expand a GEO Series (GSE) into its per-sample (GSM) supplementary files. The series RAW.tar
+  # often holds only aggregate matrices; the per-sample raw data lives in separate GSM records.
+  #   mode: inventory -> list every sample file as a pointer (URL only) in the curated INDEX
+  #         full      -> also DOWNLOAD each file (size-capped) into 3_data
+  geo_expand:
+    enabled: true
+    mode: inventory                  # inventory | full
+    max_samples: 300                 # cap GSM samples enumerated per series
+    max_files: 500                   # cap total sample files
+    max_file_bytes: 262144000        # full mode: skip files larger than 250 MB (kept as pointers)
+
+  # Expand SRA / BioProject accessions (incl. the one a GEO Series links to) into per-run
+  # sequencing files via ENA's filereport. Raw reads are many GB/run, so default is list-only.
+  ena_expand:
+    enabled: true
+    mode: inventory                  # inventory | full
+    max_files: 1000
+    max_file_bytes: 5368709120       # full mode: skip files > 5 GB (kept as pointers)
+
+  # Fetch main-text figure images + full captions from the publisher's (open) article page.
+  # For paywalled papers (no JATS) this recovers real journal figures + complete captions that
+  # the PDF/Docling fallback misses. Captions are merged into the agent-native document.
+  figure_fetch:
+    enabled: true
+    max_figures: 30
+
+  # Download supplements/source-data/figures that were discovered (JATS / landing page) but left as
+  # URL-only pointers — e.g. Nature MOESM files, PMC NIHMS supplement files, a journal's "Data File
+  # S2". A gated URL that returns an HTML interstitial fails validation and stays a gap.
+  # Oversized files (> max_file_bytes) are kept as pointers, not pulled.
+  supplement_fetch:
+    enabled: true
+    max_files: 40
+    # 250 MB, matching repository_fetch. The old 100 MB cap silently dropped exactly the assets
+    # most worth having: raw guide-count matrices are the largest file in any screen paper.
+    # MAC-002's Supplementary Table 2 (sequencing counts for eight genome-wide screens) is
+    # 105,715,532 bytes and missed the old cap by 0.8 MiB, so every raw-count partition in that
+    # study pointed at a file the pipeline never had. See audit L0.
+    max_file_bytes: 262144000        # 250 MB: larger supplements are recorded as pointers
+
+  # Expand open data-repository deposits (Zenodo) discovered in the text into their concrete
+  # files and download them over HTTPS, so a deposit DOI becomes validated file assets.
+  repository_fetch:
+    enabled: true
+    max_files: 25
+    max_file_bytes: 262144000        # 250 MB: larger deposit files are recorded as pointers, not pulled
+    zenodo_api: "https://zenodo.org/api/records"
+
+  # Advisory LLM resolver layer. ON by default, but it only actually calls Claude when BOTH the
+  # `anthropic` SDK is installed AND ANTHROPIC_API_KEY is set — otherwise it gracefully no-ops, so
+  # the deterministic waterfall remains the baseline and offline runs are unaffected. LLM outputs
+  # are candidate evidence only (source="llm", lowest merge weight); they may refine unknown/
+  # generic asset types but never override a validated high-confidence deterministic type unless
+  # allow_type_override is set. Budgets below cap spend; exceeding any one triggers a graceful skip.
+  llm:
+    enabled: true
+    model: claude-opus-4-8
+    effort: medium
+    # `planner` = a gap-triggered agentic loop (LLM picks deterministic fetch tools) that recovers
+    # the manuscript full text / missing supplements when the deterministic waterfall comes up short.
+    stages: [classify, extract_da, recover, expected, planner, describe, audit]
+    allow_type_override: false
+    # What wakes the planner. `gap`=a real fetch gap remains; `fetch_failure`=an artifact failed
+    # or came back access-gated; `unknown_publisher`=publisher absent from the registry (so the
+    # deterministic enumeration is weak — the LLM reads the landing/JATS itself).
+    planner_triggers: [gap, fetch_failure, unknown_publisher]
+    # LLM code-execution tool. OFF: a scaffold only (the full restricted sandbox is a follow-up);
+    # when false the run_python tool is not even exposed to the model.
+    allow_code_exec: false
+    max_corpus_chars: 60000
+    max_tool_iterations: 8           # planner: max tool-use turns per study
+    # Resilience: a transient LLM/API error (rate limit, overload, 5xx, network blip) is retried
+    # with exponential backoff (base*2^n, capped) instead of aborting the planner mid-recovery.
+    tool_turn_max_retries: 4         # retries per turn on transient API errors (0 = old behavior)
+    tool_turn_backoff_base: 2.0      # seconds; delay = min(cap, base * 2^attempt)
+    tool_turn_backoff_cap: 30.0
+    # Hard budget ceilings (enforced in client.py; exceeding any one triggers a graceful skip).
+    max_calls_per_run: 50
+    max_calls_per_study: 20
+    max_input_tokens_per_run: 200000
+    max_output_tokens_per_run: 40000
+    max_usd_per_run: 10.0
+
+curated:
+  # Human-legible view of the fetched files, built alongside raw/ (which stays the immutable,
+  # content-addressed byte store). Files are sorted into categories (full text / supplemental /
+  # data / figures / tables / additional) and named by the journal's human label + source
+  # filename, with an INDEX.md. Symlinks into raw/ (no extra disk).
+  enabled: true
+  # hardlink: a real file editors/viewers open normally (symlinks often won't render in IDE
+  # previews), no extra disk (shares the inode with raw/); falls back to symlink across filesystems.
+  link_mode: hardlink           # hardlink | symlink | copy
+  llm_descriptions: true        # one cheap LLM pass to webpage-label files (graceful no-op w/o key)
+  figure_min_bytes: 8000        # skip Docling-extracted images below this (UI icons/logos, not figures)
+  # Completeness audit: reconcile the (noisy) gap list against what's actually present in curated/.
+  # Deterministic object-key matching collapses figure sub-panels ("Extended Data Fig 10a..k") and
+  # bundled items (a "Supplementary Tables" workbook covers Tables 1..N); an optional LLM pass (the
+  # `audit` stage, when enabled + a key is set) adjudicates the residue and proposes journal-exact
+  # names, fixing naming/placement in curated/. Writes AUDIT.md; INDEX.md shows the honest gap count.
+  audit: true
+
+fetch:
+  # Pre-fetch dedup: group artifacts into logical assets (mirror URLs of the same manuscript /
+  # supplement) and download only the preferred source, with a checksum backstop for any that
+  # still turn out byte-identical. Marks the others fetch_status="deduplicated".
+  dedup: true
+  # Optional per-logical-key preference: an ordered list of match tokens (checked against the
+  # artifact's access hint + URL); earlier = fetched first. Omit a key to use built-in defaults
+  # (open/PMC first, Europe PMC ?pdf=render mirrors last).
+  source_preference:
+    manuscript_pdf: ["pmc_oa", "nature.com", "pdf=render"]
+
+archives:
+  unpack: true
+  max_members: 500
+  max_unpacked_bytes: 2147483648      # 2 GB total uncompressed per bundle
+  # Informational: file types the downstream curation agents care about most.
+  data_extensions: [".csv", ".tsv", ".txt", ".xlsx", ".xls", ".h5", ".h5ad", ".json"]

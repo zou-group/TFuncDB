@@ -1,0 +1,152 @@
+[
+  {
+    "title": "Mapping the functional impact of non-coding regulatory elements in primary T cells through single-cell CRISPR screens",
+    "doi": "10.1186/s13059-024-03176-z",
+    "link": "https://genomebiology.biomedcentral.com/articles/10.1186/s13059-024-03176-z"
+  },
+  {
+    "title": "CRISPR activation and interference screens decode stimulation responses in primary human T cells",
+    "pmid": "35113687",
+    "link": "https://pubmed.ncbi.nlm.nih.gov/35113687/"
+  },
+  {
+    "title": "Lipid phosphatases identified by screening a mouse phosphatase shRNA library regulate T-cell differentiation and Protein kinase B AKT signaling",
+    "pmid": "23630283",
+    "link": "https://pubmed.ncbi.nlm.nih.gov/23630283/"
+  },
+  {
+    "title": "Enhanced T cell effector activity by targeting the Mediator kinase module",
+    "pmid": "36356142",
+    "link": "https://pubmed.ncbi.nlm.nih.gov/36356142/"
+  },
+  {
+    "title": "Genome-wide CRISPR screen identifies FAM49B as a key regulator of actin dynamics and T cell activation",
+    "pmid": "29632189",
+    "link": "https://pubmed.ncbi.nlm.nih.gov/29632189/"
+  },
+  {
+    "title": "Degradation of IKAROS prevents epigenetic progression of T cell exhaustion in a novel antigen-specific assay",
+    "doi": "10.1101/2024.02.22.581548v1.full.pdf+html",
+    "link": "https://www.biorxiv.org/content/10.1101/2024.02.22.581548v1.full.pdf+html"
+  },
+  {
+    "title": "Genome-wide CRISPR Screens in Primary Human T Cells Reveal Key Regulators of Immune Function",
+    "pmid": "30449619",
+    "link": "https://pubmed.ncbi.nlm.nih.gov/30449619/"
+  },
+  {
+    "title": "Blockage of Core Fucosylation Reduces Cell-Surface Expression of PD-1 and Promotes Anti-tumor Immune Responses of T Cells",
+    "pmid": "28768188",
+    "link": "https://pubmed.ncbi.nlm.nih.gov/28768188/"
+  },
+  {
+    "title": "Metabolic control of TFH cells and humoral immunity by phosphatidylethanolamine",
+    "pmid": "34234346",
+    "link": "https://pubmed.ncbi.nlm.nih.gov/34234346/"
+  },
+  {
+    "title": "Single-cell deletion analyses show control of pro\u2013T cell developmental speed and pathways by Tcf7, Spi1, Gata3, Bcl11a, Erg, and Bcl11b",
+    "doi": "10.1126/sciimmunol.abm1920",
+    "link": "https://www.science.org/doi/10.1126/sciimmunol.abm1920"
+  },
+  {
+    "title": "A CRISPR screen targeting PI3K effectors identifies RASA3 as a negative regulator of LFA-1\u2013mediated adhesion in T cells",
+    "doi": "10.1126/scisignal.abl9169",
+    "link": "https://www.science.org/doi/10.1126/scisignal.abl9169"
+  },
+  {
+    "title": "MTHFD2 is a metabolic checkpoint controlling effector and regulatory T cell fate and function",
+    "pmid": "34767747",
+    "link": "https://pubmed.ncbi.nlm.nih.gov/34767747/"
+  },
+  {
+    "title": "A CRISPR-Cas9 Delivery System for in Vivo Screening of Genes in the Immune System",
+    "pmid": "30971695",
+    "link": "https://pubmed.ncbi.nlm.nih.gov/30971695/?from_term=nicholas+haining&from_sort=date&from_size=50&from_pos=6"
+  },
+  {
+    "title": "CRISPR Screening of CAR T Cells and Cancer Stem Cells Reveals Critical Dependencies for Cell-Based Therapies",
+    "pmid": "33328215",
+    "link": "https://pubmed.ncbi.nlm.nih.gov/33328215/"
+  },
+  {
+    "title": "Targeting T cell plasticity in kidney and gut inflammation by pooled single-cell CRISPR screening",
+    "doi": "10.1126/sciimmunol.add6774",
+    "link": "https://www.science.org/doi/10.1126/sciimmunol.add6774"
+  },
+  {
+    "title": "In Vitro Modeling of CD8 T Cell Exhaustion Enables CRISPR Screening to Reveal a Role for BHLHE40",
+    "doi": "10.1126/sciimmunol.ade3369",
+    "link": "https://www.science.org/doi/full/10.1126/sciimmunol.ade3369"
+  },
+  {
+    "title": "Rational design of a SOCS1-edited tumor infiltrating lymphocyte therapy for solid tumors using CRISPR/Cas9 screens",
+    "doi": "10.1101/2023.09.05.555798v1.full.pdf",
+    "link": "https://www.biorxiv.org/content/10.1101/2023.09.05.555798v1.full.pdf"
+  },
+  {
+    "title": "Systematic discovery and perturbation of regulatory genes in human T cells reveals the architecture of immune networks",
+    "pmid": "35817986",
+    "link": "https://pubmed.ncbi.nlm.nih.gov/35817986/"
+  },
+  {
+    "title": "Targeting REGNASE-1 Programs Long-Lived Effector T Cells for Cancer Therapy",
+    "pmid": "31827283",
+    "link": "https://pubmed.ncbi.nlm.nih.gov/31827283/"
+  },
+  {
+    "title": "The Identification of IL-4 as a Regulator of Chimeric Antigen Receptor T Cell Exhaustion",
+    "doi": "10.1101/2023.09.28.560046v1.full.pdf",
+    "link": "https://www.biorxiv.org/content/10.1101/2023.09.28.560046v1.full.pdf"
+  },
+  {
+    "title": "Genome-wide CRISPRa screens nominate modulators of CAR T cell survival within distinct tumor cytokine milieus",
+    "doi": "10.1101/2024.03.16.583115v2.full",
+    "link": "https://www.biorxiv.org/content/10.1101/2024.03.16.583115v2.full"
+  },
+  {
+    "title": "Decoding CAR T cell phenotype using combinatorial signaling motif libraries and machine learning",
+    "doi": "10.1126/science.abq0225",
+    "link": "https://www.science.org/doi/10.1126/science.abq0225"
+  },
+  {
+    "title": "Modular Pooled Discovery of Synthetic Knockin Sequences to Program Durable Cell Therapies",
+    "pmid": "37714135",
+    "link": "https://pubmed.ncbi.nlm.nih.gov/37714135/"
+  },
+  {
+    "title": "In Vivo CRISPR Screening in CD8 T Cells With AAV-Sleeping Beauty Hybrid Vectors Identifies Membrane Targets for Improving Immunotherapy for Glioblastoma",
+    "pmid": "31548728",
+    "link": "https://pubmed.ncbi.nlm.nih.gov/31548728/?from_term=sidi+chen&from_sort=date&from_size=50&from_pos=2"
+  },
+  {
+    "title": "STAT3 gain-of-function mutations connect leukemia with autoimmune disease by pathological NKG2Dhi CD8+ T cell dysregulation and accumulation",
+    "pmid": "36446385",
+    "link": "https://pubmed.ncbi.nlm.nih.gov/36446385/"
+  },
+  {
+    "title": "Unbiased chemokine receptor screening reveals similar efficacy of lymph node- and tumor-targeted T cell immunotherapy",
+    "doi": "10.1007/s00262-023-03472-w",
+    "link": "https://link.springer.com/article/10.1007/s00262-023-03472-w"
+  },
+  {
+    "title": "T cell-based functional cDNA library screening identified SEC14-like 1a carboxy-terminal domain as a negative regulator of human immunodeficiency virus replication",
+    "pmid": "20510747",
+    "link": "https://pubmed.ncbi.nlm.nih.gov/20510747/"
+  },
+  {
+    "title": "Mutational spectrum of adult T-ALL",
+    "pmcid": "PMC4413615",
+    "link": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4413615/"
+  },
+  {
+    "title": "Identification of fusion genes and characterization of transcriptome features in T-cell acute lymphoblastic leukemia",
+    "doi": "10.1073/pnas.1717125115",
+    "link": "https://www.pnas.org/doi/10.1073/pnas.1717125115"
+  },
+  {
+    "title": "Primary cytotoxic T-cell lymphomas harbor recurrent targetable alterations in the JAK-STAT pathway",
+    "pmid": "34432866",
+    "link": "https://pubmed.ncbi.nlm.nih.gov/34432866/"
+  }
+]

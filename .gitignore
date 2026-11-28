@@ -1,0 +1,5 @@
+# Each part keeps its own .gitignore (curation/, funcmap/).
+__pycache__/
+*.pyc
+.DS_Store
+/figures/out/

@@ -1,0 +1,56 @@
+# Deterministic query plan.
+#
+# Each family produces queries by taking the cross-product of small ANCHOR term lists drawn
+# from the curated concept buckets. Anchors keep the baseline reproducible and the query
+# count bounded; full-vocabulary expansion is the LLM layer's job.
+#
+# A query is the AND of one clause per listed concept; each clause is the OR of the anchor
+# terms for that concept. Stable query IDs are derived from the conceptual content.
+#
+# STRUCTURE (data-driven redesign): families are 2-way only. The recall-killing 3-way
+# AND-on-phenotype is removed — phenotype is heterogeneous and is handled by relevance
+# scoring, not query filtering. The core is `T-cell system  AND  (screen | perturbation)`,
+# plus a malignancy/genetics family for the T-ALL/lymphoma sequencing subcluster.
+version: "2026-06-22.1"
+
+# Default anchors per concept: a deliberately small, high-precision subset of concepts.yaml.
+anchors:
+  tcell:
+    - "T cell"
+    - "CD8 T cell"
+    - "CD4 T cell"
+    - "regulatory T cell"
+  screen:
+    - "CRISPR screen"
+    - "pooled screen"
+    - "genome-wide screen"
+    - "genetic screen"
+  perturbation:
+    - "CRISPR knockout"
+    - "shRNA"
+    - "overexpression"
+    - "base editing"
+  malignancy:
+    - "T-ALL"
+    - "T cell leukemia"
+    - "T cell lymphoma"
+  genetics:
+    - "somatic mutation"
+    - "sequencing"
+    - "genomic analysis"
+
+families:
+  # Core, high-yield: a screen in a T-cell context.
+  - id: tcell_screen
+    concepts: [tcell, screen]
+    use_defaults: true
+
+  # Broad: any T-cell genetic perturbation (covers KO/KD/OE/base-edit, not just "screen").
+  - id: tcell_perturbation
+    concepts: [tcell, perturbation]
+    use_defaults: true
+
+  # Malignancy subcluster: T-ALL / T-cell lymphoma reached via mutation/sequencing.
+  - id: malignancy_genetics
+    concepts: [malignancy, genetics]
+    use_defaults: true

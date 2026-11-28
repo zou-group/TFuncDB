@@ -1,0 +1,25 @@
+# Retrieval-agent test seeds.
+#
+# These are intentionally narrow and deterministic. The smoke mode should use a
+# single known study and verify the full retrieval/inventory path from study
+# resolution through artifact enumeration and, when available, PDF conversion.
+
+smoke:
+  seed:
+    type: doi
+    value: "10.1016/j.cell.2018.10.024"
+    url: "https://doi.org/10.1016/j.cell.2018.10.024"
+  # Orchestrator knobs for smoke mode (kept small + bounded).
+  fetch: true
+  convert_pdf: true
+  max_fetch_files: 4
+  expectations:
+    - canonical_study_resolution
+    - article_landing_page_resolution
+    - supplementary_artifact_inventory
+    - accession_and_repository_link_capture
+    - access_and_license_recording
+    - pdf_conversion_with_docling_when_pdf_is_accessible
+
+pilot:
+  notes: "Define after the retrieval-agent MVP is implemented."

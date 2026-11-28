@@ -1,0 +1,3 @@
+# The pretrained base model is loaded through NVIDIA's structured-data-models package (`sdm`), pinned to the
+# commit the released weights were trained and tested with.
+structured-data-models @ git+https://github.com/NVIDIA/structured-data-models@cd999c4a47efe77bd9341b068e4fefa82a2588d5

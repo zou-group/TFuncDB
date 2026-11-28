@@ -1,0 +1,81 @@
+# Deterministic access + licensing rules.
+#
+# `access_hints` map an adapter-supplied hint (attached at enumeration time) to default access/
+# reuse flags. `licenses` map a matched license name/URL token to concrete reuse permissions.
+# A matched license overrides the access hint where they disagree.
+version: "2026-06-18.1"
+
+default_access_status: "unknown"
+default_download_allowed: null
+default_text_extraction_allowed: null
+
+access_hints:
+  pmc_oa:
+    access_status: "open"
+    download_allowed: true
+    text_extraction_allowed: true
+    note: "PubMed Central Open Access subset"
+  geo_open:
+    access_status: "open"
+    download_allowed: true
+    text_extraction_allowed: true
+    note: "GEO public archive"
+  publisher_open:
+    access_status: "open"
+    download_allowed: true
+    text_extraction_allowed: true
+    note: "Openly hosted on the publisher CDN (e.g. Elsevier supplement files)"
+  sra_metadata:
+    access_status: "open"
+    download_allowed: false
+    text_extraction_allowed: true
+    note: "Metadata open; sequence data via SRA toolkit, not a direct file URL"
+  publisher:
+    access_status: "unknown"
+    download_allowed: null
+    text_extraction_allowed: null
+    note: "Publisher-hosted; access depends on subscription/OA status"
+  landing_page:
+    access_status: "unknown"
+    download_allowed: null
+    text_extraction_allowed: null
+  paywalled:
+    access_status: "paywalled"
+    download_allowed: false
+    text_extraction_allowed: false
+  unknown:
+    access_status: "unknown"
+    download_allowed: null
+    text_extraction_allowed: null
+
+licenses:
+  - name: "CC0-1.0"
+    match: ["creativecommons.org/publicdomain/zero", "cc0", "cc-0"]
+    access_status: "open"
+    download_allowed: true
+    text_extraction_allowed: true
+  - name: "CC-BY-4.0"
+    match: ["creativecommons.org/licenses/by/4.0", "cc-by-4.0", "cc by 4.0"]
+    access_status: "open"
+    download_allowed: true
+    text_extraction_allowed: true
+  - name: "CC-BY-NC-4.0"
+    match: ["creativecommons.org/licenses/by-nc/4.0", "cc-by-nc-4.0", "cc by-nc"]
+    access_status: "open"
+    download_allowed: true
+    text_extraction_allowed: true
+  - name: "CC-BY-NC-ND-4.0"
+    match: ["creativecommons.org/licenses/by-nc-nd", "cc-by-nc-nd", "cc by-nc-nd"]
+    access_status: "open"
+    download_allowed: true
+    text_extraction_allowed: false
+  - name: "CC-BY-SA-4.0"
+    match: ["creativecommons.org/licenses/by-sa", "cc-by-sa", "cc by-sa"]
+    access_status: "open"
+    download_allowed: true
+    text_extraction_allowed: true
+  - name: "creative-commons"
+    match: ["creativecommons.org/licenses"]
+    access_status: "open"
+    download_allowed: true
+    text_extraction_allowed: true

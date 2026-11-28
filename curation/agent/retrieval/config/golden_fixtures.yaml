@@ -1,0 +1,39 @@
+# Golden-fixture index for the retrieval asset waterfall.
+#
+# Each implemented fixture is an offline case under tests/golden/cases/<name>.yaml that runs the
+# full AssetPipeline against recorded inputs (JATS XML, landing HTML, accession text) and asserts
+# the resulting RetrievalManifest. CI fails if: expected assets are not found, a fetched asset
+# fails validation unexpectedly, duplicate assets are over-counted, an asset is missing
+# access/license status, or a fixture's recorded manifest snapshot changes unexpectedly.
+#
+# `planned` fixtures document the intended coverage matrix from the asset-extension spec; they
+# are skipped (not faked) until a recorded case file is added. See docs/DESIGN.md
+# "How to add a new golden fixture".
+version: "2026-06-19.1"
+
+publisher_fixtures:
+  - {name: publisher_elsevier_cell,   status: implemented}
+  - {name: publisher_springer_nature, status: implemented}
+  - {name: publisher_plos,            status: implemented}
+  - {name: publisher_wiley,           status: planned}
+  - {name: publisher_taylor_francis,  status: planned}
+  - {name: publisher_sage,            status: planned}
+  - {name: publisher_oup,             status: planned}
+  - {name: publisher_elife,           status: planned}
+  - {name: publisher_aaas_science,    status: planned}
+
+asset_type_fixtures:
+  - {name: asset_supplement_pdf_only, status: implemented}
+  - {name: asset_geo_only,            status: implemented}
+  - {name: asset_github_only,         status: implemented}
+  - {name: asset_controlled_access,   status: implemented}
+  - {name: asset_xlsx_supplement,     status: planned}   # covered by publisher_elsevier_cell
+  - {name: asset_source_data_zip,     status: planned}
+  - {name: asset_pmc_oa_tarball,      status: planned}
+  - {name: asset_preprint_supplements, status: planned}
+
+domain_fixtures:
+  - {name: domain_pooled_crispr,      status: implemented}
+  - {name: domain_perturb_seq,        status: implemented}
+  - {name: domain_single_cell_atlas,  status: planned}
+  - {name: domain_functional_immunology_screen, status: planned}
