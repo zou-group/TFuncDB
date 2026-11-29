@@ -4,7 +4,7 @@ One folder holds everything `funcmap predict` reads:
 
     corpus/        the prior-screen database (effects of every measured gene in every screen, screen metadata)
     features/      gene-evidence features and the stored encodings of the corpus screens
-    weights/       funcmap_h.safetensors, funcmap_expert.safetensors, config.json
+    weights/       funcmap_h.safetensors, config.json
     text_encoder/  NeuML/pubmedbert-base-embeddings (vocab.txt, config.json, model.safetensors)
 
 The folder is taken from `--assets`, else the environment variable FUNCMAP_ASSETS, else ~/.cache/funcmap.
@@ -27,7 +27,7 @@ REQUIRED = {
                "gene_feats_esm2.csv"],
     "features": ["cache_sources.npz", "raw_gene_text.npy", "raw_gene_text_have.npy", "sections5.npz", "screen_meta.npz",
                  "depmap_columns.npz", "gene_prior_columns.npz", "levels.json", "genes.csv"],
-    "weights": ["config.json", "funcmap_h.safetensors", "funcmap_expert.safetensors"],
+    "weights": ["config.json", "funcmap_h.safetensors"],
     "text_encoder": ["vocab.txt", "config.json", "model.safetensors"],
 }
 

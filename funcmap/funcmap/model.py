@@ -1,13 +1,7 @@
-"""FuncMap = H (effect model) + E expert (enriched-hit model), both adapters on NVIDIA Kumo Tabular (large).
+"""FuncMap = H, LoRA adapters plus a metadata and gene-evidence module on NVIDIA Kumo Tabular (large).
 
-H       LoRA adapters on every attention block of the pretrained in-context model, plus the H module that encodes
-        screen metadata and gene evidence. Predicts a distribution of the standardised effect of every query gene
-        given the measured genes; its mean is the predicted effect.
-Expert  a copy of H whose adapters were fine-tuned to rank enriched hits, with a small head on the 1,024-d latent:
-            enriched score = sign * predicted effect of the copy (standardised) + bound * tanh(f(latent))
-        where sign turns the model's internal convention into "the perturbation increases the readout".
-
-Both are run on the same table of prior-screen features, built once per prediction.
+H predicts, for every query gene, a distribution of its standardised effect given the measured genes: 999 quantiles
+(levels 0.001 to 0.999). Its mean is the predicted effect; its tails give the hit scores (see predict.py).
 """
 from __future__ import annotations
 
@@ -19,22 +13,11 @@ from pathlib import Path
 
 import numpy as np
 import torch
-from torch import nn
 
 from .corpus import Episode
 
 N_ESTIMATORS = 4          # ensemble members per forward pass, as in the published evaluation
 CHUNK = 2048              # query genes per forward pass
-
-
-class BoundedHead(nn.Module):
-    def __init__(self, bound: float):
-        super().__init__()
-        self.bound = float(bound)
-        self.net = nn.Sequential(nn.LayerNorm(1024), nn.Linear(1024, 64), nn.GELU(), nn.Linear(64, 1))
-
-    def forward(self, z):
-        return self.bound * torch.tanh(self.net(z.float()).flatten())
 
 
 def seed_from(*parts) -> int:
@@ -55,41 +38,33 @@ def beta_for(k: int, table: dict) -> float:
 
 @dataclass
 class Weights:
-    """State of one adapted model: `lora` and `hm` tensors, its configuration, and (expert only) the head."""
+    """State of H: `lora` and `hm` tensors and its configuration."""
     cfg: dict
     vocab: list
     lora: dict
     hm: dict
-    head: dict | None = None
-    bound: float | None = None
 
     @classmethod
     def from_checkpoint(cls, ck: dict) -> "Weights":
         """From an in-memory training checkpoint (development and tests)."""
-        return cls(cfg=ck["cfg"], vocab=ck["vocab"], lora=ck["lora"], hm=ck["hm"], head=ck.get("head"),
-                   bound=ck.get("bound"))
+        return cls(cfg=ck["cfg"], vocab=ck["vocab"], lora=ck["lora"], hm=ck["hm"])
 
 
-def load_bundle(folder: str | Path) -> tuple[Weights, Weights, dict]:
-    """Read weights/config.json and the two safetensors files. Returns (H, expert, config)."""
+def load_bundle(folder: str | Path) -> tuple[Weights, dict]:
+    """Read weights/config.json and funcmap_h.safetensors. Returns (H, config)."""
     from safetensors.torch import load_file
     folder = Path(folder)
     config = json.loads((folder / "config.json").read_text())
-    out = []
-    for part in ("h", "expert"):
-        info = config[part]
-        tensors = load_file(str(folder / info["file"]))
-        groups: dict[str, dict] = {"lora": {}, "hm": {}, "head": {}}
-        for name, value in tensors.items():
-            group, key = name.split("/", 1)
-            groups[group][key] = value
-        out.append(Weights(cfg=info["cfg"], vocab=info["vocab"], lora=groups["lora"], hm=groups["hm"],
-                           head=groups["head"] or None, bound=info.get("bound")))
-    return out[0], out[1], config
+    info = config["h"]
+    groups: dict[str, dict] = {"lora": {}, "hm": {}}
+    for name, value in load_file(str(folder / info["file"])).items():
+        group, key = name.split("/", 1)
+        groups[group][key] = value
+    return Weights(cfg=info["cfg"], vocab=info["vocab"], lora=groups["lora"], hm=groups["hm"]), config
 
 
 class Runner:
-    """Builds the prior-screen table for one episode and runs H and the expert on it."""
+    """Builds the prior-screen table for one episode and runs H on it."""
 
     def __init__(self, episode: Episode, device: str = "cuda"):
         self.ep, self.dev = episode, device
@@ -137,48 +112,32 @@ class Runner:
             torch.cuda.empty_cache()
 
     @torch.no_grad()
-    def predict_effect(self, w: Weights, infer_seed: int) -> np.ndarray:
-        """H: predicted value of every query gene in the units and convention of the anchor values."""
-        model, hm = self._load(w)
-        mean, _ = self.up.H.infer(model, hm, self.cb_cls, self.tab, self.dev, int(infer_seed), self.recipe,
-                                  n_est=N_ESTIMATORS, chunk=CHUNK)
-        self._free(model, hm)
-        return (self.tab["pq"] + mean) * self.sd + self.mu
+    def predict_quantiles(self, w: Weights, infer_seed: int) -> np.ndarray:
+        """H: 999 quantiles (levels 0.001..0.999) of every query gene's effect, standardised by the measured genes
+        and in the corpus convention (positive = the gene promotes the readout). Shape [query genes, 999].
 
-    @torch.no_grad()
-    def predict_enriched(self, w: Weights, infer_seed: int, modality_sign: int) -> np.ndarray:
-        """Expert: enriched score of every query gene (standardised units, perturbation convention)."""
+        The same forward pass, chunking and seeds as the effect prediction; the mean over the quantiles is the
+        standardised predicted effect."""
         K, F = self.up.K, self.up.F
         model, hm = self._load(w)
-        head = BoundedHead(w.bound).to(self.dev)
-        head.load_state_dict(w.head); head.eval()
         tab, dev, out = self.tab, self.dev, []
-        hooked: list[torch.Tensor] = []
-        handle = model.models["regression"].icl_block.head.register_forward_pre_hook(
-            lambda _m, a: hooked.append(a[0].detach()))
-        try:
-            for start in range(0, len(tab["Xq"]), CHUNK):
-                rows = slice(start, min(start + CHUNK, len(tab["Xq"])))
-                xq = tab["Xq"][rows]; n = len(xq); hooked.clear()
-                try:
-                    hm.set_table(tab, np.r_[tab["anchor_genes"], tab["query_genes"][rows]])
-                    with torch.amp.autocast("cuda", torch.float16, enabled=dev.startswith("cuda")):
-                        q = model(x_context=K._tables(tab["Xa"], tab["names"], dev), y_context=K._ytab(tab["ya"], dev),
-                                  x_query=K._tables(xq, tab["names"], dev), recipe=F.recipe_shuffle(False),
-                                  num_estimators=N_ESTIMATORS,
-                                  generator=torch.Generator(dev).manual_seed(int(infer_seed) % (2 ** 63 - 1)),
-                                  callbacks=[self.cb_cls(hm)]).numerical.float()
-                finally:
-                    hm.clear()
-                if q.dim() == 3:
-                    q = q.mean(0)
-                latent = torch.cat([v.reshape(-1, n, 1024) for v in hooked], 0).float()
-                assert latent.shape == (N_ESTIMATORS, n, 1024), latent.shape
-                prior = torch.as_tensor(np.nan_to_num(tab["pq"][rows]), dtype=torch.float32, device=dev)
-                base = modality_sign * (q + prior[:, None]).mean(-1)
-                bonus = head(latent.reshape(-1, 1024)).reshape(N_ESTIMATORS, n).mean(0)
-                out.append((base + bonus).cpu().numpy().astype(np.float32))
-        finally:
-            handle.remove()
-        self._free(model, hm, head)
-        return np.concatenate(out)
+        for start in range(0, len(tab["Xq"]), CHUNK):
+            rows = slice(start, min(start + CHUNK, len(tab["Xq"])))
+            try:
+                hm.set_table(tab, np.r_[tab["anchor_genes"], tab["query_genes"][rows]])
+                with torch.amp.autocast("cuda", torch.float16, enabled=dev.startswith("cuda")):
+                    q = model(x_context=K._tables(tab["Xa"], tab["names"], dev), y_context=K._ytab(tab["ya"], dev),
+                              x_query=K._tables(tab["Xq"][rows], tab["names"], dev), recipe=self.recipe,
+                              num_estimators=N_ESTIMATORS,
+                              generator=torch.Generator(dev).manual_seed(int(infer_seed) % (2 ** 63 - 1)),
+                              callbacks=[self.cb_cls(hm)]).numerical.float()
+            finally:
+                hm.clear()
+            if q.dim() == 3:
+                q = q.mean(0)
+            prior = torch.as_tensor(np.nan_to_num(tab["pq"][rows]), dtype=torch.float32, device=q.device)
+            out.append((q + prior[:, None]).cpu().numpy().astype(np.float32))
+        self._free(model, hm)
+        quantiles = np.concatenate(out)
+        assert quantiles.shape == (len(tab["Xq"]), 999), quantiles.shape
+        return quantiles

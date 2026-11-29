@@ -95,11 +95,12 @@ def test_every_gene_gets_at_most_one_class_and_ties_follow_the_predicted_directi
     enriched = np.array([3.0, 2.5, 0.1, 0.0, -1.0, -2.0, 2.8, 2.9, np.nan])
     depleted = np.array([-2.0, -1.5, 0.0, 0.2, 1.5, 2.5, 1.0, -0.5, np.nan])
     covered = np.isfinite(enriched)
-    calls, n, both = assign_calls(enriched, depleted, covered, top=3)
+    calls, n, both = assign_calls(enriched, depleted, covered, top=3, direction=-depleted)
     assert n == 2                                             # capped at a quarter of the 8 predicted genes
-    calls, n, both = assign_calls(np.r_[enriched, np.zeros(8)], np.r_[depleted, np.zeros(8) - 9], np.r_[covered, np.ones(8, bool)], top=3)
+    dep2 = np.r_[depleted, np.zeros(8) - 9]
+    calls, n, both = assign_calls(np.r_[enriched, np.zeros(8)], dep2, np.r_[covered, np.ones(8, bool)], top=3, direction=-dep2)
     # enriched top 3 = g0, g7, g6; depleted top 3 = g5, g4, g6 -> g6 is on both lists and its predicted effect is
-    # below the measured mean (depleted score > 0), so it is called depleted
+    # below the measured mean (direction < 0), so it is called depleted
     assert both == [6]
     assert [i for i, c in enumerate(calls) if c == "enriched"] == [0, 7]
     assert [i for i, c in enumerate(calls) if c == "depleted"] == [4, 5, 6]
@@ -111,5 +112,5 @@ def test_a_gene_on_both_lists_with_a_positive_predicted_effect_is_called_enriche
     from funcmap.predict import assign_calls
     enriched = np.r_[5.0, np.linspace(1, 0, 15)]
     depleted = np.r_[-0.1, np.linspace(-3, -4, 15)]            # gene 0 is "best depleted" only because all are negative
-    calls, n, both = assign_calls(enriched, depleted, np.ones(16, bool), top=1)
+    calls, n, both = assign_calls(enriched, depleted, np.ones(16, bool), top=1, direction=-depleted)
     assert both == [0] and calls[0] == "enriched" and (calls[1:] == "").all()

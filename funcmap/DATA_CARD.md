@@ -21,7 +21,7 @@ This repository holds two things:
   33 published studies, harmonised to one table of gene-by-screen effects, plus the gene features the model
   uses.
 
-Code and usage: the `t-cell-function-corpus` GitHub repository. Paper: *Predicting T-cell Function beyond the
+Code and usage: the `t-cell-function-corpus` GitHub repository. Paper: *Predicting T Cell Functions Beyond the
 Transcriptome* (Mao et al., 2026).
 
 Both come from the audited corpus of 20 November 2026 (`corpus_2026-11-20_auditfix_rulings3`). For that audit,
@@ -92,7 +92,7 @@ SHA-256, and `BUILD_AUDITFIX.json` records how they were built from the database
 | `maps.json` | Integer codes of every categorical field and of the genes. |
 | `gene_feats_esm2.csv` | Per-gene columns used by the model's prior-screen table: protein language model embedding (128-d), STRING network embedding (64-d), baseline expression in resting and stimulated T cells, and network degrees. |
 | `folds.csv` | The benchmark's held-out units (screens and studies) for the three tasks of the paper. |
-| `direction_v3_1/` | Directional hit calls used to train the enriched-hit expert and to score enriched and depleted hits: `matrices.npz` holds gene-by-screen matrices of the effect (`Y`), enriched hits (`E`), depleted hits (`D`) and hits of either direction (`H`); `direction_registry.csv` describes each screen's rule and evidence; `genes.csv` lists the genes. This folder covers 182 screens, a superset of the 146. |
+| `direction_v3_1/` | Directional hit calls used to score enriched and depleted hits: `matrices.npz` holds gene-by-screen matrices of the effect (`Y`), enriched hits (`E`), depleted hits (`D`) and hits of either direction (`H`); `direction_registry.csv` describes each screen's rule and evidence; `genes.csv` lists the genes. This folder covers 182 screens, a superset of the 146. |
 
 Columns of `obs.csv`:
 
@@ -232,9 +232,9 @@ database (see [Citation](#citation)).
 
 ```bibtex
 @article{mao2026tcellfunction,
-  title  = {Predicting T-cell Function beyond the Transcriptome},
+  title  = {Predicting T Cell Functions Beyond the Transcriptome},
   author = {Mao, Yuncong and Dann, Emma and Zou, Jiaru and Zhang, Harrison and Wu, Sean and
-            Hartman, Austin and Choi, Yejin and Marson, Alexander and Prichard, Jonathan and
+            Lee, Bum Seok and Hartman, Austin and Choi, Yejin and Marson, Alexander and
             Roth, Theo and Zou, James},
   year   = {2026},
   note   = {Preprint}

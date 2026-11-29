@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "funcmap"
-version = "1.0.0"
+version = "1.1.0"
 description = "Predict the effect of every gene on a T-cell functional readout from a few measured genes"
 readme = "README.md"
 requires-python = ">=3.11"

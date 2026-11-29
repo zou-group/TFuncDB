@@ -37,7 +37,6 @@ from .corpus import Corpus, encode_screen
 
 HIT_FDR = 0.1            # the database's hit rule where an adjusted p-value exists
 MIN_GENES = 70           # a screen needs at least this many genes to be a training target
-EXPERT_GENES = 260       # and this many, with hit calls, to train the enriched-hit expert
 GENE_COLUMNS = ("gene", "gene_symbol", "symbol", "ensembl_id", "target", "target_name", "target_id")
 EFFECT_COLUMNS = ("effect", "effect_size", "effect_logfc", "lfc", "logfc", "log2fc", "score", "zscore")
 FDR_COLUMNS = ("fdr", "effect_fdr", "padj", "qvalue", "q")
@@ -47,7 +46,7 @@ LINKED = {   # files a new screen does not change
     "features": ["cache_sources.npz", "raw_gene_text.npy", "raw_gene_text_have.npy", "sections5.npz", "depmap_columns.npz",
                  "gene_prior_columns.npz"],
     "text_encoder": ["vocab.txt", "config.json", "model.safetensors"],
-    "weights": ["config.json", "funcmap_h.safetensors", "funcmap_expert.safetensors"],
+    "weights": ["config.json", "funcmap_h.safetensors"],
 }
 
 
@@ -297,12 +296,9 @@ def add_screen(assets: str | Path, screen_file: str | Path, effects_file: str | 
     log_path = assets / "ADDED_SCREENS.json"
     log = json.loads(log_path.read_text()) if log_path.exists() else []
     notes = list(dict.fromkeys(sp.notes))
-    if n < EXPERT_GENES or not labelled or n_e == 0:
-        notes.append("this screen will not be used to train the enriched-hit expert, which needs at least "
-                     f"{EXPERT_GENES} genes and at least one enriched hit call (give an `fdr` or `hit` column)")
     report.update(screen_id=s, screen_key=fai, study=sp.study, study_is_new=study_new, readout_name=sp.readout_name,
                   readout_class=canon, organism=sp.organism, perturbation=sp.perturbation, effect_sign=sp.effect_sign,
-                  enriched_hits=n_e, depleted_hits=n_d, expert_training_screen=bool(n >= EXPERT_GENES and n_e > 0),
+                  enriched_hits=n_e, depleted_hits=n_d,
                   corpus_fields=cf, protocol_text=feat.context_text, screens_in_database=s + 1, notes=notes)
     log.append(dict(funcmap_version=__version__, screen_file=Path(screen_file).name, effects_file=Path(effects_file).name,
                     effects_sha256=_sha256(Path(effects_file)), **report))

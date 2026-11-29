@@ -1,21 +1,24 @@
 # Figures
 
-Scripts that redraw the main figures of the paper from data files in this repository.
+Scripts that plot the results in the paper's main figures from data files in this repository. Schematic and
+illustration panels (Fig. 2a–b, Fig. 3, Fig. 6a) are artwork, not results, and are not included.
 
 ```
 pip install -r figures/requirements.txt
-python figures/make_all.py          # writes figures/out/Figure1-6 (.pdf .svg .png)
+python figures/make_all.py          # writes figures/out/Figure1, 2, 4, 5, 6 (.pdf .svg .png)
 python figures/figure4.py --out DIR # one figure
 ```
 
 | Figure | Script | Data read |
 |---|---|---|
 | 1 Corpus overview | `figure1.py` | `source_data/figure1/` (aggregates of the curated database) |
-| 2 T-Cell Curator benchmark | `figure2.py` | `../curation/benchmark/published/figure2_per_study.json` (statistics via `../curation/benchmark/compare.py`); panels a-b artwork `assets/figure2_ab.png` |
-| 3 FuncMap architecture | `figure3.py` | artwork only: `assets/figure3.png`, `assets/figure3.pdf` (copied, not redrawn) |
-| 4 FuncMap benchmark, effects and hits | `figure4.py` | `../funcmap/benchmark/results/summary/{summary,runs,paired}.csv` |
-| 5 FuncMap benchmark, directional hits | `figure5.py` | `../funcmap/benchmark/results/summary/{summary,paired}.csv`; `source_data/figure5/panel_d_phenotype.csv` |
-| 6 Liu in vivo screens | `figure6.py` | `source_data/figure6/` (panel b metrics; per-gene predictions for c-e); panel a artwork `assets/figure6_a.png` |
+| 2c–d T-Cell Curator benchmark | `figure2.py` | `../curation/benchmark/published/figure2_per_study.json` (statistics via `../curation/benchmark/compare.py`) |
+| 4 FuncMap benchmark, effects and hits | `figure4.py` | `../funcmap/benchmark/results/summary/{summary,runs,paired}.csv` (rows `figure == "overall"`: `rho`, `auc`) |
+| 5 FuncMap benchmark, directional hits | `figure5.py` | `../funcmap/benchmark/results/summary/{summary,paired}.csv` (rows `figure == "directional"`: `AUROC`, `P_at_200`, `recall_at_200`); `source_data/figure5/panel_d_phenotype.csv` (FuncMap by phenotype category) |
+| 6b–e Liu in vivo screens | `figure6.py` | `source_data/figure6/panel_b_metrics.csv` (b: AUROC, Spearman ρ, precision@200, recall@200); `source_data/figure6/panels_cde_genes.csv.gz` (c-e: run 0 per-gene FuncMap scores, plus the revealed enriched hits at their held-out percentile) |
+
+FuncMap in Figures 4-6 is H alone. Precision and recall in Figures 5-6 are at the top
+200 genes (k = 200). Figure 6 is the controls-revealed Liu run.
 
 Error bars are s.d. over five runs; stars are Benjamini-Hochberg q values within each
 figure's family of contrasts (`q_bh` in `paired.csv`). Figure 2 uses its own bootstrap

@@ -1,6 +1,6 @@
 """Train H: LoRA adapters on NVIDIA Kumo Tabular (large) plus the H module (screen metadata and gene evidence).
 
-Most users should run training/train.py, which calls this script twice and then trains the expert.
+Most users should run training/train.py, which calls this script twice and then exports the weights.
 
 The model on every study of the database (stages 1 and 2 of training/train.py):
     python training/train_h.py --out runs/                                                    # select

@@ -208,9 +208,10 @@ def main(argv=None) -> int:
                    help="v3 metadata / inventory model. Default: the backend's own model on "
                         "the OpenAI backend (gpt-5.5), claude-sonnet-5-5 on the Anthropic "
                         "backend.")
-    r.add_argument("--playbook", default="",
-                   help="Path to a curation playbook (lessons from expert feedback on "
-                        "earlier studies) given to the orchestrator and extractors.")
+    r.add_argument("--cheatsheet", "--playbook", dest="cheatsheet", default="",
+                   help="Path to a curation cheatsheet (lessons from expert feedback on "
+                        "earlier studies) given to the orchestrator and extractors. "
+                        "--playbook is the earlier name of this option.")
     r.add_argument("--subagent-table-budget", type=int, default=25_000,
                    help="Token budget for the table view carried in every sub-agent's "
                         "cached prefix (default 25000). Far below --table-budget on "
@@ -327,8 +328,8 @@ def main(argv=None) -> int:
                                effort=args.effort, notes=notes,
                                batch_extract=not args.no_batch_extract,
                                extract_effort=args.extract_effort,
-                               playbook=(Path(args.playbook).read_text(encoding="utf-8")
-                                     if args.playbook else ""),
+                               playbook=(Path(args.cheatsheet).read_text(encoding="utf-8")
+                                     if args.cheatsheet else ""),
                                cache_ttl=None if args.cache_ttl == "5m" else args.cache_ttl,
                                mask={"keep_last_turns": 10**6} if args.no_mask else None,
                                v3=args.v3, metadata_model=metadata_model,

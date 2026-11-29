@@ -1,9 +1,8 @@
-"""Figure 2 -- T-Cell Curator: pipeline (a, b) and benchmark against general-purpose agents (c, d).
+"""Figure 2 -- T-Cell Curator benchmark against general-purpose agents: panels c and d.
 
-Page: 180 x 170 mm (Nature double column).
+Panels a and b of the paper (pipeline schematics) are artwork and are not part of this repository.
+Page: 180 x 54 mm (the bottom row of the published 180 x 170 mm figure; panel letters as in the paper).
 
-  a, b  Schematics. Not redrawn: the published artwork is embedded as a raster
-        (assets/figure2_ab.png, 600 dpi, 180 x 116 mm, panel letters included).
   c     Pooled performance of T-Cell Curator, Claude Opus 4.8 and GPT-5.5 on the 10-study
         benchmark, with 95% cluster-bootstrap intervals over studies (10,000 resamples).
   d     Paired differences, Curator minus each baseline: point = pooled difference,
@@ -40,7 +39,6 @@ from matplotlib.patches import Patch  # noqa: E402
 from matplotlib.transforms import blended_transform_factory as blend  # noqa: E402
 
 BENCH = HERE.parent / "curation" / "benchmark"
-AB_IMAGE = HERE / "assets" / "figure2_ab.png"
 
 # ───────────────────────────────────────────────────────────────── statistics
 ARMS = ["curator_v16", "claude_opus_4_8", "gpt_5_5"]
@@ -106,8 +104,7 @@ def benchmark_statistics():
 
 
 # ───────────────────────────────────────────────────────────────── layout
-W, H = 180.0, 170.0            # page (mm)
-AB_H = 116.0                   # panels a + b
+W, H = 180.0, 54.0             # page (mm): the bottom row of the published figure
 PW, PH = 90.0, 52.0            # panels c and d, each 90 x 52 mm, bottom row
 COL = {"curator_v16": ts.DEEP, "claude_opus_4_8": ts.BRICK, "gpt_5_5": ts.SKY}
 LABEL = {"curator_v16": "T-Cell Curator", "claude_opus_4_8": "Claude Opus 4.8",
@@ -126,13 +123,6 @@ def panel_axes(fig, x0, x, y, w, h):
 
 def stars(p):
     return "**" if p < 0.01 else "*" if p < 0.05 else ""
-
-
-def draw_ab(fig):
-    img = plt.imread(AB_IMAGE)
-    ax = fig.add_axes([0, 1 - AB_H / H, 1, AB_H / H])
-    ax.imshow(img, interpolation="lanczos", aspect="auto")
-    ax.set_axis_off()
 
 
 def draw_c(fig, T1):
@@ -218,10 +208,9 @@ def draw_d(fig, T2):
 
 def main(out_dir: Path | str = HERE / "out") -> list[Path]:
     T1, T2 = benchmark_statistics()
-    plt.rcParams["savefig.bbox"] = "standard"      # exact 180 x 170 mm page
+    plt.rcParams["savefig.bbox"] = "standard"      # exact 180 x 54 mm page
     plt.rcParams["savefig.dpi"] = 450
     fig = plt.figure(figsize=(W * ts.MM, H * ts.MM))
-    draw_ab(fig)
     draw_c(fig, T1)
     draw_d(fig, T2)
     paths = ts.save(fig, Path(out_dir) / "Figure2")

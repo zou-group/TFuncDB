@@ -1,0 +1,25 @@
+study: Liu 2026
+readout_name: T cell abundance in tumours
+organism: human
+perturbation: CRISPRn
+in_vivo: true
+readout_class: tumor_infiltration
+cell_type: other
+receptor: TCR
+selection: tumor_challenge
+readout_compartment: whole_cell_fate
+harvest: endpoint
+readout_category: proliferation
+readout_method: guide_sequencing
+statistic: mageck_rra
+readout_description: MAGeCK RRA of sgRNA abundance in tumour-infiltrating T cells versus the input library
+harvest_day: 10.0
+guides_per_target: 4.0
+moi: 0.5
+replicates: 2.0
+library_size: 19112.0
+harvest_timepoint: 10d
+stimulation: in vivo TCR engagement by the anti-CD3 scFv expressed by the A375low tumour after adoptive
+  transfer
+culture_conditions: 'cX-VIVO: X-VIVO 15 + 5% FBS + 50 uM 2-mercaptoethanol + 10 mM N-acetyl-L-cysteine
+  + 50 U/ml IL-2'

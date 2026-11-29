@@ -25,14 +25,19 @@ Install once from the `curation/` folder (`./setup.sh`), then in each shell:
 source agent/curator/env.sh            # activates the venv, loads your API keys, cd's here
 ```
 
-Curate one of the benchmark studies that ships with the repository:
+Curate one of the benchmark studies that ships with the repository, Carnevale et al. (*Nature* 2022, CC BY 4.0):
 
 ```bash
 curator run \
-  --sources    ../../benchmark/studies/henriksson/sources \
-  --manuscript ../../benchmark/studies/henriksson/manuscript.md \
-  --out        runs/henriksson
+  --sources    ../../benchmark/studies/carnevale/sources \
+  --manuscript ../../benchmark/studies/carnevale/manuscript.md \
+  --out        runs/carnevale
 ```
+
+With the default configuration this took 16 minutes and cost $2.26 (2026-11-29). It found the study's seven
+screens, curated six of them with 105,515 gene-level effects, and recorded the seventh as not curated with its
+reason. The study's large supplementary table is stored with Git LFS: clone with `git lfs` installed, or run
+`git lfs pull` (see [Troubleshooting](../../README.md#troubleshooting) in the curation README).
 
 To run and score benchmark studies in the configuration of the paper, use
 [`benchmark/run_benchmark.sh`](../../benchmark/run_benchmark.sh) (see
@@ -45,7 +50,7 @@ For your own study, point `--sources` at a folder holding its supplementary tabl
 
 | | command | $ / study | what it is |
 |---|---|---:|---|
-| **default** | `curator run` with no extra flags | not measured | OpenAI backend, `gpt-5.5` for the orchestrator and every sub-agent (triage, extraction, gene resolution), the built-in brief, scope = pooled and arrayed functional screens. Needs `OPENAI_API_KEY`. |
+| **default** | `curator run` with no extra flags | ~$2 | OpenAI backend, `gpt-5.5` for the orchestrator and every sub-agent (triage, extraction, gene resolution), the built-in brief, scope = pooled and arrayed functional screens. Needs `OPENAI_API_KEY`. |
 | **benchmarked** | `--backend openai --v3 --metadata-model gpt-5.5 --brief prompts/brief_v16.md --scope pooled --audit`, with `CURATOR_RESOLVE_MODEL=gpt-5.5 CURATOR_RESOLVE_EFFORT=low` | ~$2 | The configuration of the published benchmark ("Curator v16"): `gpt-5.5` for the orchestrator, the metadata sub-agents and gene resolution; the frozen orchestrator brief; pooled screens only. `benchmark/run_benchmark.sh` sets this up (`PRESET=paper`). |
 | Claude | `--backend anthropic` | ~$7 | The default flow on the Anthropic backend: `claude-opus-4-8` for the orchestrator and every sub-agent. The configuration of our most recent corpus curation batch. Needs `ANTHROPIC_API_KEY`. |
 | v3 on Claude | `--backend anthropic --v3`, with `CURATOR_RESOLVE_MODEL=claude-sonnet-5-5 CURATOR_RESOLVE_EFFORT=low` | ~$2–4 | `claude-opus-4-8` for structure and mappings, `claude-sonnet-5-5` for metadata. Not the benchmarked configuration. |
@@ -141,7 +146,7 @@ order (see [Combinatorial targets](#combinatorial-targets)).
 | `--extract-effort` | `medium` | extraction sub-agent effort |
 | `--brief FILE` | built-in | replace the orchestrator brief (HTML comments are stripped) |
 | `--notes TEXT\|FILE` | — | a curator's note about this study's sources (see [Curator notes](#curator-notes)) |
-| `--playbook FILE` | — | lessons from expert feedback on earlier studies, given to the orchestrator and extractors |
+| `--cheatsheet FILE` | — | curation cheatsheet: lessons from expert feedback on earlier studies, given to the orchestrator and extractors (`--playbook` is accepted as the earlier name) |
 | `--audit` | off | full audit trail: every prompt, reply, tool call, cost and latency |
 | `--table-budget` | `8000` | tokens above which a table is shown to the orchestrator as structure + `query_table` |
 | `--subagent-table-budget` | `25000` | tokens of table view in every sub-agent's cached prefix |

@@ -1,16 +1,22 @@
 #!/usr/bin/env python3
 """Figure 6 -- genome-wide in silico screen seeded by an in vivo screen (Liu 2026).
 
-  a  use-case illustration (artwork, embedded unchanged from assets/figure6_a.png)
-  b  enriched-hit metrics on the Liu in vivo study, all methods (mean and s.d. over five runs)
-  c  FuncMap rank of every confirmed enriched hit in the four Liu screens (run 0); bands = top 1 % and 1-10 %
+FuncMap = H alone; controls-revealed run (known regulators among the 200 revealed genes); k = 200.
+
+  Panel a of the paper (use-case illustration) is artwork and is not part of this repository.
+  b  Liu in vivo study, all methods (mean and s.d. over five runs): enriched-hit AUROC, Spearman rho of the
+     signed effect (AssayFormer has no signed output), precision@200 and recall@200 of the enriched hits;
+     the best method's bar is outlined, FuncMap's value is printed
+  c  FuncMap rank of every confirmed enriched hit in the four Liu screens (run 0); bands = top 1 % and 1-10 %.
+     Enriched hits that were among the revealed genes are placed at their held-out rank (hold-one-out episode,
+     every other revealed gene kept) and drawn like the others
   d  IFN-gamma high vs low, e  tumor vs input and spleen vs input: measured log2 fold change against
      FuncMap's within-screen percentile, all genes as density, enriched hits marked by rank tier
+     (top 1 %, top 1-10 %, below top 10 %)
 
 Reads only:
   source_data/figure6/panel_b_metrics.csv      (b)
   source_data/figure6/panels_cde_genes.csv.gz  (c, d, e)
-  assets/figure6_a.png                         (a)
 
     python figures/figure6.py [--out DIR]       -> DIR/Figure6.pdf, .svg, .png (default figures/out)
 """
@@ -35,17 +41,16 @@ from matplotlib.colors import LinearSegmentedColormap, to_hex  # noqa: E402
 from matplotlib.patches import Rectangle  # noqa: E402
 from matplotlib.ticker import FuncFormatter  # noqa: E402
 
-plt.rcParams["savefig.bbox"] = "standard"           # keep the exact 180 x 169 mm page
+plt.rcParams["savefig.bbox"] = "standard"           # keep the exact 180 x 121 mm page
 plt.rcParams["savefig.dpi"] = 600
 
 DATA = HERE / "source_data" / "figure6"
-ART = HERE / "assets" / "figure6_a.png"
 
 # ── page geometry (mm) ──────────────────────────────────────────────────────────────────────────
 W = 180.0
-A_H = 48.0                      # panel a band
+A_H = 0.0                       # no panel a: the published figure's 48 mm illustration band is left out
 H_BE = 121.0                    # panels b-e block
-PAGE_H = A_H + H_BE             # 169 mm
+PAGE_H = A_H + H_BE             # 121 mm
 
 
 def rect(x, y_top, w, h):
@@ -68,12 +73,12 @@ GROUPS = [
 METHODS = [m for g in GROUPS for m, _, _ in g]
 COLORS = {m: c for g in GROUPS for m, _, c in g}
 GROUP_OF = {m: i for i, g in enumerate(GROUPS) for m, _, _ in g}
-B_METRICS = [("E_AUROC", "AUROC"), ("E_AP", "Average precision"), ("E_P50", "Precision@50"),
-             ("E_R50", "Recall@50")]
+B_METRICS = [("E_AUROC", "AUROC"), ("signed_rho", "Spearman ρ"), ("E_P200", "Precision@200"),
+             ("E_R200", "Recall@200")]
 
 # ── enriched-hit rank tiers (shared by c, d, e and the key) ────────────────────────────────────
-TIER_LABEL = ["Top 1%", "Top 1–5%", "Top 5–10%", "Below top 10%"]
-TIER_COLOUR = [ts.CRIMSON, ts.PEACH, ts.SKY, ts.DEEP]
+TIER_LABEL = ["Top 1%", "Top 1–10%", "Below top 10%"]
+TIER_COLOUR = [ts.CRIMSON, ts.PEACH, ts.DEEP]
 COLOUR_OF = dict(zip(TIER_LABEL, TIER_COLOUR))
 DENSITY = LinearSegmentedColormap.from_list("density", ["#FFFFFF", "#EDEDEF", "#B4B5BA"])
 DENSITY_KEY = "#B4B5BA"
@@ -82,13 +87,13 @@ BAND_TOP1, BAND_TOP10 = ts.tint(ts.LAKE, 0.42), ts.tint(ts.LAKE, 0.88)
 SCREENS_C = [(66, "IFN-γ high vs low"), (100, "Tumor vs input"), (91, "Spleen vs input"), (21, "Tumor vs spleen")]
 SCREENS_DE = [(66, "IFN-γ high vs low"), (100, "Tumor"), (91, "Spleen")]
 DE_X = {66: 13.0, 100: 66.0, 91: 110.0}            # left edge (mm) of each d-e panel
-CUTS = (99.0, 95.0, 90.0)                           # tier boundaries as percentiles
+CUTS = (99.0, 90.0)                                 # tier boundaries as percentiles
 Q = (0.5, 99.5)                                     # d-e x range: percentiles of the screen's log2 fold changes
 
 
 def tier_of(p: float) -> int:
     """p = within-screen percentile rank in (0, 1], 1 = best."""
-    return 0 if p >= 0.99 else 1 if p >= 0.95 else 2 if p >= 0.90 else 3
+    return 0 if p >= 0.99 else 1 if p >= 0.90 else 2
 
 
 def axis_style(ax):
@@ -101,18 +106,21 @@ def axis_style(ax):
 def load_metrics() -> pd.DataFrame:
     f = pd.read_csv(DATA / "panel_b_metrics.csv")
     assert set(f.method) == set(METHODS) and f.n_runs.eq(5).all()
+    assert set(f.metric) == {k for k, _ in B_METRICS}
     return f.set_index(["method", "metric"])
 
 
 def load_genes() -> pd.DataFrame:
-    """Run 0, four Liu screens. pct = within-screen percentile of FuncMap's enriched-hit score (1 = best),
-    rank = 1 for the best-scored gene."""
+    """Run 0, four Liu screens. Query genes: pct = within-screen percentile of FuncMap's enriched-hit score among
+    the query genes (1 = best). Revealed enriched hits: pct = their held-out percentile. n_genes = query genes of
+    the screen; rank = n_genes * (1 - pct) + 1 (1 = best). Revealed rows also enter the d-e density."""
     g = pd.read_csv(DATA / "panels_cde_genes.csv.gz")
-    by = g.groupby("screen").funcmap_enriched_score
-    g["pct"] = by.rank(pct=True, method="average")
-    g["rank"] = by.rank(ascending=False, method="average")
-    g["n_genes"] = g.groupby("screen").gene.transform("size")
-    assert int(g.enriched_hit.sum()) == 27
+    q = g.revealed.eq(0)
+    g["pct"] = g.heldout_percentile
+    g.loc[q, "pct"] = g[q].groupby("screen").funcmap_enriched_score.rank(pct=True)
+    g["n_genes"] = g.screen.map(g[q].groupby("screen").gene.size())
+    g["rank"] = g.n_genes * (1 - g.pct) + 1
+    assert int(g.enriched_hit.sum()) == 28 and g.pct.notna().all()
     return g
 
 
@@ -134,15 +142,16 @@ def panel_b(fig, frame, y_top):
     lefts, w, h = [9.0, 54.0, 99.0, 144.0], 31.0, 16.0
     for (metric, title), left in zip(B_METRICS, lefts):
         ax = fig.add_axes(rect(left, y_top + 3.5, w, h))
+        shown = [m for m in METHODS if np.isfinite(frame.loc[(m, metric), "mean"])]   # no AssayFormer rho
         x, prev, xs = 0.0, None, []
-        for m in METHODS:                                  # small gap between method families
+        for m in shown:                                    # small gap between method families
             if prev is not None and GROUP_OF[m] != GROUP_OF[prev]:
                 x += 0.35
             xs.append(x); x += 1.0; prev = m
-        means = np.array([frame.loc[(m, metric), "mean"] for m in METHODS])
-        sds = np.array([frame.loc[(m, metric), "sd"] for m in METHODS])
+        means = np.array([frame.loc[(m, metric), "mean"] for m in shown])
+        sds = np.nan_to_num(np.array([frame.loc[(m, metric), "sd"] for m in shown], dtype=float))
         floor = 0.4 if metric.endswith("AUROC") else 0.0
-        for xi, m, mu, sd in zip(xs, METHODS, means, sds):
+        for xi, m, mu, sd in zip(xs, shown, means, sds):
             ax.bar(xi, mu - floor, 0.8, bottom=floor, color=COLORS[m], lw=0, zorder=2)
             ax.errorbar(xi, mu, yerr=sd, fmt="none", ecolor=ts.INK, elinewidth=0.45, capsize=0, zorder=3)
         if metric.endswith("AUROC"):
@@ -150,7 +159,9 @@ def panel_b(fig, frame, y_top):
             ax.set_ylim(0.4, 1.0)
         else:
             ax.set_ylim(0, (means + sds).max() * 1.28)
-        fm = METHODS.index("FuncMap")
+        best = int(np.nanargmax(means))                    # outline the best method's bar
+        ax.bar(xs[best], means[best] - floor, 0.8, bottom=floor, fill=False, ec=ts.INK, lw=0.5, zorder=4)
+        fm = shown.index("FuncMap")
         ax.text(xs[fm], means[fm] + sds[fm] + 0.03 * np.diff(ax.get_ylim())[0], f"{means[fm]:.3f}",
                 ha="center", va="bottom", fontsize=5.0)
         ax.set_xlim(-0.8, xs[-1] + 0.8); ax.set_xticks([])
@@ -172,26 +183,34 @@ def panel_c(fig, genes, y_top):
     top = 6.2
     sx.text(0.01 * n * 0.85, top + 0.05, "Top 1%", fontsize=5.0, ha="right", va="bottom")
     sx.text(np.sqrt(0.01 * n * 0.10 * n), top + 0.05, "1–10%", fontsize=5.0, ha="center", va="bottom")
+    sx.set_xscale("log"); sx.set_xlim(0.8, n * 1.05); sx.set_ylim(-0.75, top)
+    fig.canvas.draw()                                  # label widths are measured on the canvas (figure dpi)
+    ren, gap = fig.canvas.get_renderer(), 1.2          # gap = px between neighbouring labels
     for row, (s, title) in enumerate(SCREENS_C):
         y = 4.5 - 1.5 * row
         d = r[r.screen.eq(s)].sort_values("rank")
         sx.axhline(y, color=ts.RULE, lw=0.35, zorder=1)
         sx.text(-0.015 * 88.0 / strip_w, y, title, fontsize=5.3, ha="right", va="center",
                 transform=sx.get_yaxis_transform())
-        last = {1: -1e9, -1: -1e9}                     # gene names alternate above/below when crowded
+        right = {1: -1e9, -1: -1e9}                    # right edge (px) of the last label above (1) / below (-1)
         for t in d.itertuples():
             sx.plot(t.rank, y, marker="^", ms=3.4, color=TIER_COLOUR[tier_of(t.pct)], mec="white", mew=0.3, zorder=3)
-            xl = np.log10(t.rank)
-            side = 1 if xl - last[1] >= 0.36 else -1 if xl - last[-1] >= 0.36 else 1
-            sx.text(t.rank, y + side * 0.22, t.gene, fontsize=5.0, style="italic", ha="center",
+            probe = sx.text(t.rank, y, t.gene, fontsize=5.0, style="italic")
+            w = probe.get_window_extent(ren).width
+            probe.remove()
+            cx = sx.transData.transform((t.rank, y))[0]
+            over = {k: right[k] + gap - (cx - w / 2) for k in (1, -1)}     # > 0: would overlap the last label
+            side = 1 if over[1] <= 0 else -1 if over[-1] <= 0 else min((1, -1), key=lambda k: over[k])
+            shift = max(0.0, over[side])                                   # nudge right only if both sides taken
+            xl = sx.transData.inverted().transform((cx + shift, 0))[0]
+            sx.text(xl, y + side * 0.22, t.gene, fontsize=5.0, style="italic", ha="center",
                     va="bottom" if side > 0 else "top", zorder=4)
-            last[side] = xl
+            right[side] = cx + shift + w / 2
         k10 = int((d.pct >= 0.9).sum())
         sx.text(1.0 + count_dx / strip_w, y, f"{k10}/{len(d)}", fontsize=5.3, ha="right", va="center",
                 transform=sx.get_yaxis_transform())
     sx.text(1.0 + count_dx / strip_w, top + 0.05, "In top 10%", fontsize=5.0, ha="right", va="bottom",
             transform=sx.get_yaxis_transform())
-    sx.set_xscale("log"); sx.set_xlim(0.8, n * 1.05); sx.set_ylim(-0.75, top)
     sx.set_xticks([1, 10, 100, 1000, 10000]); sx.set_xticklabels(["1", "10", "100", "1,000", "10,000"])
     sx.set_yticks([]); sx.spines["left"].set_visible(False)
     sx.set_xlabel(f"FuncMap rank of the enriched hit (of {n:,} genes)", fontsize=5.5, labelpad=1.0)
@@ -317,7 +336,7 @@ def panels_de(fig, genes, y_top):
         ax.xaxis.set_major_formatter(decimal_formatter(ticks))
         axis_style(ax)
         ax.text(0.5, 1.15, title, transform=ax.transAxes, ha="center", va="bottom", fontsize=5.5)
-        ax.text(0.5, 1.03, f"Enriched hits in top 1/5/10%: {k[0]}/{k[1]}/{k[2]} of {len(a)}",
+        ax.text(0.5, 1.03, f"Enriched hits in top 10%: {k[1]} of {len(a)}",
                 transform=ax.transAxes, ha="center", va="bottom", fontsize=5.0, color=ts.MUTED)
         ax.set_xlabel("Measured log2 fold change", fontsize=5.5, labelpad=1.0)
         if s in (66, 100):
@@ -333,32 +352,21 @@ def panels_de(fig, genes, y_top):
         y = 19.6 - 3.1 * i
         kx.scatter(1.2, y, s=13, marker="^", color=c, edgecolor="white", lw=0.3)
         kx.text(3.0, y, lab, fontsize=5.3, va="center")
-    kx.add_patch(Rectangle((0.3, 5.6), 1.8, 1.6, fc=DENSITY_KEY, ec="none"))
-    kx.text(3.0, 6.4, "Other genes (density)", fontsize=5.3, va="center")
-    kx.plot([0.1, 2.3], [3.0, 3.0], color=ts.RULE, lw=0.35, ls=(0, (1.6, 1.4)))
-    kx.text(3.0, 3.0, "90th / 95th / 99th percentile", fontsize=5.3, va="center")
-
-
-# ── a ───────────────────────────────────────────────────────────────────────────────────────────
-def panel_a(fig):
-    """Illustration, not redrawn: the artwork occupies x = 6-180 mm, y = 0-48 mm of the page."""
-    img = plt.imread(ART)
-    ax = fig.add_axes([6.0 / W, 1 - A_H / PAGE_H, (W - 6.0) / W, A_H / PAGE_H])
-    ax.imshow(img, interpolation="none", aspect="auto")   # 1:1 at 600 dpi; embedded unresampled in PDF/SVG
-    ax.axis("off")
+    kx.add_patch(Rectangle((0.3, 8.7), 1.8, 1.6, fc=DENSITY_KEY, ec="none"))
+    kx.text(3.0, 9.5, "Other genes (density)", fontsize=5.3, va="center")
+    kx.plot([0.1, 2.3], [6.1, 6.1], color=ts.RULE, lw=0.35, ls=(0, (1.6, 1.4)))
+    kx.text(3.0, 6.1, "90th / 99th percentile", fontsize=5.3, va="center")
 
 
 def main(out_dir: Path | str = HERE / "out") -> list[Path]:
     frame = load_metrics()
     genes = load_genes()
     fig = plt.figure(figsize=(W * ts.MM, PAGE_H * ts.MM))
-    panel_a(fig)
     method_key(fig)
     yb, yc, yd = 9.5, 33.5, 72.0                       # top of b, c, d within the b-e block (mm)
     panel_b(fig, frame, yb)
     panel_c(fig, genes, yc)
     panels_de(fig, genes, yd)
-    ts.panel_letter(fig, "a", x=1.5 / W, y=1 - 4.2 / PAGE_H, va="baseline")
     for letter, y in (("b", yb + 4.0), ("c", yc + 3.5), ("d", yd + 3.0)):
         ts.panel_letter(fig, letter, x=1.5 / W, y=1 - (A_H + y) / PAGE_H, va="baseline")
     ts.panel_letter(fig, "e", x=57.0 / W, y=1 - (A_H + yd + 3.0) / PAGE_H, va="baseline")

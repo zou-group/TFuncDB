@@ -5,10 +5,10 @@ You describe the screen (what was perturbed, in which cells, what was read out),
 as few as ten genes, and the model returns, for every other gene, the predicted effect and a score for how
 likely the gene is to be a hit.
 
-It is the model of *Predicting T-cell Function beyond the Transcriptome* (Mao et al., 2026). The released weights
-are **H**, which predicts effects, plus the **E expert**, which ranks hits that increase the readout. Both are
-adapters on the NVIDIA Kumo Tabular in-context model, trained on a database of 146 published functional
-screens from 33 studies.
+It is the model of *Predicting T Cell Functions Beyond the Transcriptome* (Mao et al., 2026). The released weights
+are **H**: adapters on the NVIDIA Kumo Tabular in-context model, trained on a database of 146 published
+functional screens from 33 studies. For every gene, H predicts a distribution of the effect; the predicted effect,
+its interval and the hit scores all come from that distribution.
 
 This folder is one part of the `t-cell-function-corpus` repository; the curated database and the curator agent
 are described in the [top-level README](../README.md).
@@ -81,7 +81,7 @@ funcmap check   --screen screen.yaml --measured measured.csv
 funcmap predict --screen screen.yaml --measured measured.csv --out results/
 ```
 
-[`examples/carnevale_proliferation/`](examples/carnevale_proliferation) has a complete pair of input files.
+[`examples/liu_tumor_abundance/`](examples/liu_tumor_abundance) has a complete pair of input files: an in vivo screen of T cell abundance in tumors (Liu et al., 2026), the study of the paper's Figure 6.
 
 ## Output
 
@@ -92,25 +92,27 @@ funcmap predict --screen screen.yaml --measured measured.csv --out results/
 | `gene_symbol`, `ensembl_id` | the gene |
 | `status` | `measured`, `predicted`, or `no_prior_data` (no prior screen measured this gene, so it is not predicted) |
 | `measured_effect` | your input, for measured genes |
-| `predicted_effect` | predicted effect of the perturbation on the readout, on the scale of your input (from H) |
-| `enriched_score` | ranking score for hits that **increase** the readout; higher is more likely (from the E expert) |
-| `depleted_score` | ranking score for hits that **decrease** the readout; higher is more likely (from H) |
+| `predicted_effect` | predicted effect of the perturbation on the readout, on the scale of your input (the mean of H's distribution) |
+| `effect_q05`, `effect_q95` | 5th and 95th percentiles of that distribution, on the same scale: a 90% interval |
+| `enriched_score` | ranking score for hits that **increase** the readout; higher is more likely |
+| `depleted_score` | ranking score for hits that **decrease** the readout; higher is more likely |
+| `hit_score` | ranking score for a hit in either direction |
 | `call` | one class per gene: `enriched`, `depleted`, or empty |
 
 How to read it:
 
-- For effect size and direction, use `predicted_effect`.
+- For effect size and direction, use `predicted_effect`; `effect_q05` and `effect_q95` show how certain it is.
 - For genes whose perturbation increases the readout, sort by `enriched_score`. The file comes sorted this way.
-- For genes whose perturbation decreases the readout, sort by `depleted_score`. It is the negated predicted
-  effect in standardised units, which is how the paper scores depleted hits.
+- For genes whose perturbation decreases the readout, sort by `depleted_score`.
+- The scores are those the paper evaluates. With q05 and q95 the 5th and 95th percentiles of H's distribution,
+  standardised by your measured genes and oriented so that positive means the perturbation increases the readout,
+  and w = q95 − q05: `enriched_score` = q95 + 0.25·w, `depleted_score` = −q05, `hit_score` = max(q95, −q05) + 0.25·w.
 - `call` gives each gene one class. The 50 best genes of the enriched ranking are called `enriched` and the 50
   best of the depleted ranking `depleted` (`--top` changes 50; it is a follow-up budget, not a significance
   cut-off). Other genes are left empty.
-- A gene can rank high on both lists: the enriched score adds a "looks like a hit" term to the predicted effect,
-  so a likely hit of uncertain direction can rise on the enriched list while its predicted effect is negative.
-  Such a gene gets the class of its predicted direction, and `run_report.json` names it under
-  `calls.on_both_lists`. In the benchmark this concerned 0 to 3 of the 100 called genes per screen.
-- The two scores rank genes within one screen. They are not probabilities and have no significance threshold;
+- A gene can rank high on both lists when its predicted distribution is wide (an uncertain direction). Such a
+  gene gets the class of its predicted direction, and `run_report.json` names it under `calls.on_both_lists`.
+- The scores rank genes within one screen. They are not probabilities and have no significance threshold;
   choose how many top genes to follow up.
 
 `results/run_report.json` records the model version, how the screen description was read, how many measured
@@ -118,7 +120,7 @@ genes were used or dropped, how many prior screens informed the prediction, and 
 
 ## Train
 
-To train the model yourself, H and the E expert together, on the database in the assets folder (one GPU with
+To train the model yourself on the database in the assets folder (one GPU with
 80 GB of memory, about three hours):
 
 ```bash
@@ -171,14 +173,14 @@ encodings (`features/`), the weights (`weights/`) and the text encoder (`text_en
 
 ## Citation
 
-> Mao, Y., Dann, E., Zou, J., Zhang, H., Wu, S., Hartman, A., Choi, Y., Marson, A., Prichard, J.,
-> Roth, T. & Zou, J. Predicting T-cell Function beyond the Transcriptome. Preprint (2026).
+> Mao, Y., Dann, E., Zou, J., Zhang, H., Wu, S., Lee, B. S., Hartman, A., Choi, Y., Marson, A.,
+> Roth, T. & Zou, J. Predicting T Cell Functions Beyond the Transcriptome. Preprint (2026).
 
 ```bibtex
 @article{mao2026tcellfunction,
-  title  = {Predicting T-cell Function beyond the Transcriptome},
+  title  = {Predicting T Cell Functions Beyond the Transcriptome},
   author = {Mao, Yuncong and Dann, Emma and Zou, Jiaru and Zhang, Harrison and Wu, Sean and
-            Hartman, Austin and Choi, Yejin and Marson, Alexander and Prichard, Jonathan and
+            Lee, Bum Seok and Hartman, Austin and Choi, Yejin and Marson, Alexander and
             Roth, Theo and Zou, James},
   year   = {2026},
   note   = {Preprint}

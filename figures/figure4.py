@@ -25,7 +25,8 @@ contrast is not significant, a bracket labelled "n.s." joins the two bars.
 Axes: Spearman from 0, AUROC from chance (0.5); the upper limit leaves fixed headroom (3 mm for stars, 7 mm with a
 bracket) and is then rounded up to the next tick step, so every axis ends on a labelled tick.
 
-This script is the flattened camera-ready version (Figure4_audit_v8).
+FuncMap = H alone. This script is the flattened camera-ready version (Figure4_audit_v8, as rendered by
+rerun_auditfix_20261120/code/d/figure4_audit_v8.py from h_alone_figures_20261128/source_data/figure4).
 """
 from __future__ import annotations
 

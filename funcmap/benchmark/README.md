@@ -26,13 +26,20 @@ of a known screen, 2 = new screen in a known study, 3 = new study); `setting` is
 Method names: `FuncMap`, `gene_mean`, `knn`, `svd`, `stack_frozen`, `pie_frozen`, `catboost`,
 `assayformer_ours`, `tabicl_native`, `kumo_small`.
 
-What FuncMap's scores are computed from:
+Metrics: `rho` (Spearman of the effect) and `auc` (pooled hit AUROC, enriched and depleted hits together) in
+the `overall` family; `AUROC`, `AP`, `P_at_200` and `recall_at_200` (precision and recall among the 200
+top-ranked genes) per direction in the `directional` family. The paper's figures show K = 10 and 50; the tables
+also hold K = 200.
+
+What FuncMap's scores are computed from (H's predicted quantiles; q05, q95 standardised and oriented so that
+positive means the perturbation increases the readout; w = q95 − q05). These are the scores `funcmap predict`
+writes:
 
 | Metric | Score |
 |---|---|
-| `rho` (Spearman of the effect) | H predicted effect |
-| directional `E` metrics | E expert score |
-| directional `D` metrics | negated H predicted effect |
-| `auc` of the `overall` family (pooled hit AUROC) | a separate hit score that combines H with a fusion model and a per-study readout; it is not part of the released model |
+| `rho` (Spearman of the effect) | predicted effect (mean of H's distribution) |
+| directional `E` metrics | `enriched_score` = q95 + 0.25·w |
+| directional `D` metrics | `depleted_score` = −q05 |
+| `auc` of the `overall` family (pooled hit AUROC) | `hit_score` = max(q95, −q05) + 0.25·w |
 
 The per-gene predictions behind these tables and the leave-one-study-out checkpoints are not in this repository.

@@ -4,8 +4,8 @@
     python figures/figure5.py [--out DIR]          # default: figures/out/Figure5.{pdf,svg,png}
 
 Panels
-  a-c  AUROC, precision@50 and recall@50 for enriched (left) and depleted (right) hits; Task 1 (pooled),
-       Task 2 and Task 3 at K = 10 and K = 50 measured genes.  Bar = mean over the five runs of the study-equal
+  a-c  AUROC, precision and recall among the top 200 genes (k = 200) for enriched (left) and depleted (right)
+       hits; Task 1 (pooled), Task 2 and Task 3 at K = 10 and K = 50 measured genes.  Bar = mean over the five runs of the study-equal
        mean, line = s.d. over the runs.  Stars on FuncMap's bar only, when FuncMap is the best method and ahead
        of every other method at q < 0.05; the stars give the weakest (largest) q among those contrasts.
        q = Benjamini-Hochberg within the Figure 5 family of 472 contrasts (two-sided sign-flip permutation
@@ -20,7 +20,8 @@ Inputs (all inside the repository)
   ../funcmap/benchmark/results/summary/paired.csv     rows figure == "directional"  (q values -> stars)
   source_data/figure5/panel_d_phenotype.csv           panel d (written by maintainer/figure5_source_data.py)
 
-This is the flattened form of the camera-ready script (option "B_bars" of figure5_audit_v9_options.py).
+FuncMap = H alone. This is the flattened form of the camera-ready script (Figure5_Halone_v2_k200: option "B_bars"
+of figure5_audit_v9_options.py, driven by h_alone_figures_20261128/code/figure5_halone_k200.py).
 """
 from __future__ import annotations
 
@@ -64,8 +65,8 @@ GROUPS = [   # (key header, [(method id, key label, colour)])
 METHODS = [m for _, mem in GROUPS for m, _, _ in mem]
 COLORS = {m: c for _, mem in GROUPS for m, _, c in mem}
 
-METRICS = ["AUROC", "P_lower50", "recall50"]          # panel rows a, b, c
-METRIC_LABEL = {"AUROC": "AUROC", "P_lower50": "Precision@50", "recall50": "Recall@50"}
+METRICS = ["AUROC", "P_at_200", "recall_at_200"]        # panel rows a, b, c
+METRIC_LABEL = {"AUROC": "AUROC", "P_at_200": "Precision@200", "recall_at_200": "Recall@200"}
 DIRS = ("E", "D")                                     # panel columns
 DIRECTION = {"E": "Enriched hits", "D": "Depleted hits"}
 SETTINGS = [(1, "pooled"), (2, "K10"), (2, "K50"), (3, "K10"), (3, "K50")]

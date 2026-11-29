@@ -7,7 +7,7 @@ Outputs (results/summary/):
                the repeat-0 value and the number of repeats.  This is the run-to-run variation.
   paired.csv   FuncMap - baseline per cell.  Inference unit = study.  For every study the paired difference is
                averaged over the repeats in which both arms have a value; the study-level means are then tested
-               with a two-sided sign-flip permutation test (20,000 draws) and a percentile study bootstrap
+               with a two-sided sign-flip permutation test (20,000 draws; one random stream per figure family) and a percentile study bootstrap
                (20,000 draws); Benjamini-Hochberg q values (q_bh) are computed within each figure family over all
                cells and baselines, as in the Figure 4 / Figure 5 scorers.  `significant` uses q_bh, never the raw
                p (p_raw): diff > 0, interval above zero, q_bh < 0.05.  Also: in how many repeats FuncMap's study-equal mean is ahead, and the s.d. over
@@ -64,9 +64,10 @@ def main() -> None:
     summary = summary.merge(rep0, on=CELL + ["arm"], how="left")
     summary.to_csv(a.out / "summary.csv", index=False)
 
-    rng = np.random.default_rng(20261116)
-    rows = []
+    rows, rngs = [], {}
     for cell, c in sm.groupby(CELL, sort=False):
+        # one random stream per figure family, so each figure's tests do not depend on what else is in the folder
+        rng = rngs.setdefault(cell[0], np.random.default_rng(20261116))
         wide = c.pivot_table(index=["study", "repeat"], columns="arm", values="value")
         if FUNCMAP not in wide:
             continue

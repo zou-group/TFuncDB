@@ -16,15 +16,14 @@ This one command trains everything and writes the result to `runs/weights/`. Use
 funcmap predict --weights runs/weights --screen screen.yaml --measured measured.csv --out results/
 ```
 
-`train.py` runs four stages in order. If it is interrupted, give the same command again: finished stages are
+`train.py` runs three stages in order. If it is interrupted, give the same command again: finished stages are
 skipped, and an unfinished stage 1 continues from the configurations it had completed.
 
 | Stage | What it does | Time | GPU memory |
 |---|---|---|---|
 | 1. select | Trains H, the model that predicts effects, with 15% of the studies held back. Sixteen settings are tried for 300 steps each, and the best six are trained for up to 2,000 steps (`--top` changes the number). The held-back studies decide which setting wins and after how many steps to stop. | 2.7 h (A100) | 60 GB |
 | 2. refit | Trains H again with the winning setting, now on every study, and stops at the step chosen in stage 1. This is the H that is released. | 3 min for the 250 steps of the released weights (A100); about 12 min per 1,500 steps | 68 GB |
-| 3. expert | Trains the E expert, the model that ranks hits that increase the readout: 200 further steps from H on the screens that have hit calls. | 2 min (A100) | 19 GB |
-| 4. export | Writes H and the expert as `runs/weights/` (two weight files and `config.json`). | seconds | none |
+| 3. export | Writes H as `runs/weights/` (`funcmap_h.safetensors` and `config.json`). | seconds | none |
 
 Times are those of the released weights, on an NVIDIA A100 80GB.
 
@@ -34,7 +33,7 @@ Times are those of the released weights, on an NVIDIA A100 80GB.
 python training/train.py --out test_runs/ --quick
 ```
 
-`--quick` runs the same four stages with short schedules and takes 25 minutes on an NVIDIA A100 80GB. It tells
+`--quick` runs the same three stages with short schedules and takes about 25 minutes on an NVIDIA A100 80GB. It tells
 you that training works on your machine. It does not reproduce the released model.
 
 ## Train with your own screens
@@ -63,11 +62,12 @@ CD3E,-0.52885,8.7e-05
 The column names of the standardization schema are accepted as well: `target_name` or `target_id` for the gene,
 `effect_logfc` and `effect_fdr`.
 
-A hit with a positive effect counts as an enriched hit and one with a negative effect as a depleted hit. Without
-`fdr` or `hit` the screen still trains H, but it cannot train the E expert.
+A hit with a positive effect counts as an enriched hit and one with a negative effect as a depleted hit. Hit
+labels are used to score predictions on your screen; H itself trains on the effects, so `fdr` and `hit` are
+optional.
 
 **2. The screen description** is a YAML file, the same kind `funcmap predict` takes. It can use the field names
-of the immune-screen standardization schema (`SCHEMA.md` of the immune-screen-standardization repository):
+of the immune-screen standardization schema ([`curation/SCHEMA.md`](../../curation/SCHEMA.md) in this repository):
 
 ```yaml
 phenotype_name: proliferation
@@ -112,12 +112,11 @@ Things to know:
 
 - A screen needs at least 70 genes that the database knows. Genes the database does not know are left out and
   counted in the output.
-- A screen trains the E expert only if it has at least 260 genes and at least one enriched hit.
 - Give all screens of one study the same `study`, so that they are held back together during training.
 - The added screen also becomes prior data for `funcmap predict --assets my_assets`, with or without training.
 - The files of the original database are linked, not copied, so `my_assets/` stays small; `--copy` copies them.
 
-## The four stages as separate commands
+## The three stages as separate commands
 
 `train.py` only calls these. Run them yourself if you want to change a stage or put the stages in separate jobs.
 
@@ -134,14 +133,9 @@ python training/train_h.py --out runs/ --refit-from runs/select/all_studies.done
 Stage 2, refit. Reads the record of stage 1 and trains H on every study. Writes `runs/refit/all_studies.pt`.
 
 ```bash
-python training/train_expert.py --h-checkpoint runs/refit/all_studies.pt --out runs/expert
+python training/export_weights.py --h runs/refit/all_studies.pt --out runs/weights
 ```
-Stage 3, expert. Starts from the H of stage 2. Writes `runs/expert/all_studies_expert.pt`.
-
-```bash
-python training/export_weights.py --h runs/refit/all_studies.pt --expert runs/expert/all_studies_expert.pt --out runs/weights
-```
-Stage 4, export. Writes the folder that `funcmap predict --weights` reads.
+Stage 3, export. Writes the folder that `funcmap predict --weights` reads.
 
 ## Folds of the benchmark
 
@@ -150,7 +144,6 @@ the study to hold out:
 
 ```bash
 python training/train_h.py --study "Arce 2025" --out runs/
-python training/train_expert.py --study "Arce 2025" --h-checkpoint runs/folds/Arce_2025.pt --out runs/folds_expert
 ```
 
 There is no refit stage here: the held-out study and the held-back studies stay out of training.
@@ -160,17 +153,11 @@ There is no refit stage here: the held-out study and the held-back studies stay 
 `train_h.py` is the script that trained the published folds with these changes: it imports the vendored modules
 of `funcmap/_upstream`; it can train with no study held out and has the refit stage (`--refit-from`); an
 interrupted run continues from its finished configurations; and the refit reads its schedule from the select
-stage. `train_expert.py` is a self-contained port of the expert training. The released weights were produced by
-these scripts, through `training/train.py`. The models of the paper's benchmark were trained with the lab's
+stage. The released weights were produced by these scripts. The models of the paper's benchmark were trained with the lab's
 copies; how the public scripts were checked against those:
 
 - **Export.** From the same checkpoints, `export_weights.py` writes weight files that are byte for byte those of
   the lab's export tool.
-- **Expert.** 45 steps through the lab script twice and through `train_expert.py` once, on the same GPU and from
-  the same checkpoint. All three runs drew the same source screens in the same order. Training on GPU is not
-  bit-reproducible, so the weights were compared with the rerun of the lab script as the yardstick: the largest
-  weight difference between `train_expert.py` and the lab script (head 0.028, H module 0.019, adapters 0.005)
-  is the same size as between the two runs of the lab script (0.028, 0.017, 0.007).
 - **H.** Both scripts print the same training and inner-validation split and the same step-0 validation
   (Spearman 0.15174, AUROC 0.78186). A training-step comparison of the two needs an 80 GB GPU and was not run.
 
@@ -180,8 +167,7 @@ release. The stages were run as the separate commands below, which is what `trai
 ```bash
 python training/train_h.py --out runs --top 6
 python training/train_h.py --out runs --refit-from runs/select/all_studies.done.json
-python training/train_expert.py --h-checkpoint runs/refit/all_studies.pt --out runs/expert
-python training/export_weights.py --h runs/refit/all_studies.pt --expert runs/expert/all_studies_expert.pt --out runs/weights
+python training/export_weights.py --h runs/refit/all_studies.pt --out runs/weights
 ```
 
 Training on GPU is not bit-reproducible, and results differ slightly between runs and between GPU models.

@@ -8,7 +8,8 @@ Panels a-c of Figure 5 read ../funcmap/benchmark/results/summary/{summary,paired
 "directional"); those tables are written by funcmap/benchmark/summarize.py.
 
 Panel d (FuncMap by the target screen's phenotype category) needs the phenotype strata, which are not part of
-the benchmark folder.  They come from the strata scoring of the audited-database rerun:
+the benchmark folder.  They come from the strata scoring of the H-alone build (FuncMap = H alone, 2026-11-28;
+h_alone_figures_20261128/code/score_strata_halone.py and score_strata_directional_halone.py):
     results/strata/directional_by_phenotype.csv   hit AUROC, enriched (E) and depleted (D) hits
     results/strata/by_phenotype.csv               Spearman rho of the effect (FuncMap rows)
 (aggregation: screen -> mean within study and readout family -> mean within study -> mean over studies; 5 runs;
@@ -25,7 +26,7 @@ from pathlib import Path
 import pandas as pd
 
 OAK = Path(os.environ.get("OAK", "/oak/stanford/groups/jamesz"))
-STRATA = OAK / "ymao/cd4_func/funcmap_camera_ready_experiment/rerun_auditfix_20261120/results/strata"
+STRATA = OAK / "ymao/cd4_func/funcmap_camera_ready_experiment/h_alone_figures_20261128/results/strata"
 OUT = Path(__file__).resolve().parents[1] / "source_data" / "figure5"
 
 PHENO = ["proliferation", "persistence", "differentiation", "protein_expression", "trafficking"]

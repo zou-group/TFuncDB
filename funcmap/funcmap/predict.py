@@ -6,17 +6,21 @@ Conventions
   gain-of-function screen and its negative for a loss-of-function screen; the conversion is done here, in both
   directions, from the perturbation type in the screen description.
 
-Outputs per gene
-  predicted_effect  predicted effect of the perturbation, in the units of the measured effects        (H)
-  enriched_score    ranking score for "a hit that increases the readout"; higher = more likely        (E expert)
-  depleted_score    ranking score for "a hit that decreases the readout"; higher = more likely        (H)
-                    = minus the predicted effect in standardised units, the score evaluated in the paper
+Outputs per gene (everything comes from H's predicted distribution of the effect, 999 quantiles)
+  predicted_effect  mean of the distribution: the predicted effect, in the units of the measured effects
+  effect_q05, effect_q95
+                    5th and 95th percentiles of the distribution, in the same units (a 90% interval)
+  enriched_score    ranking score for "a hit that increases the readout": q95 + 0.25 * (q95 - q05)
+  depleted_score    ranking score for "a hit that decreases the readout": -q05
+  hit_score         ranking score for a hit in either direction: max(q95, -q05) + 0.25 * (q95 - q05)
+                    (q05 and q95 standardised by the measured effects and oriented so that positive means the
+                    perturbation increases the readout; these are the scores evaluated in the paper)
   call              one class per gene: `enriched` for the top N genes of the enriched ranking, `depleted` for
                     the top N of the depleted ranking (N = --top, default 50), empty otherwise. A gene on both
                     lists gets the class of its predicted direction.
-  The two scores are in units of the standard deviation of the measured effects. They rank genes within one
-  screen; they are not probabilities and carry no significance threshold. N is a follow-up budget, not a
-  significance cut-off.
+  The scores are in units of the standard deviation of the measured effects. They rank genes within one screen;
+  they are not probabilities and carry no significance threshold. N is a follow-up budget, not a significance
+  cut-off.
 """
 from __future__ import annotations
 
@@ -73,15 +77,16 @@ def read_measured(path: str | Path, corpus: Corpus, organism: str) -> Measured:
     return Measured(d.gene_id.to_numpy(np.int64), d.effect.to_numpy(np.float64), d.label.tolist(), report)
 
 
-def assign_calls(enriched, depleted, covered, top: int):
+def assign_calls(enriched, depleted, covered, top: int, direction):
     """One class per gene: the `top` best genes of each ranking, a gene on both lists going to one of them.
 
-    A gene on both lists is called by its predicted direction: `depleted` > 0 means the predicted effect is below
-    the mean of the measured genes, so the gene is called depleted, otherwise enriched. Lists are capped at a
-    quarter of the predicted genes so that small screens are not called wholesale.
+    A gene on both lists is called by its predicted direction: `direction` < 0 (predicted effect below the mean
+    of the measured genes) calls it depleted, otherwise enriched. Lists are capped at a quarter of the predicted
+    genes so that small screens are not called wholesale.
     Returns (calls, n_per_list, indices of the genes that were on both lists).
     """
     enriched, depleted, covered = np.asarray(enriched, float), np.asarray(depleted, float), np.asarray(covered, bool)
+    direction = np.asarray(direction, float)
     n = min(int(top), int(covered.sum()) // 4)
     calls = np.full(len(enriched), "", dtype=object)
     if n <= 0:
@@ -90,10 +95,14 @@ def assign_calls(enriched, depleted, covered, top: int):
     top_d = set(np.argsort(-np.where(covered, depleted, -np.inf), kind="stable")[:n].tolist())
     both = sorted(top_e & top_d, key=lambda i: -enriched[i])
     for i in both:
-        (top_e if depleted[i] > 0 else top_d).discard(i)
+        (top_e if direction[i] < 0 else top_d).discard(i)
     calls[sorted(top_e)] = "enriched"
     calls[sorted(top_d)] = "depleted"
     return calls, n, both
+
+
+Q05, Q95 = 49, 949          # indices of the 5th and 95th percentiles among H's 999 quantile levels (0.001..0.999)
+TAIL_WIDTH = 0.25           # weight of the interval width in the enriched and either-direction hit scores
 
 
 def _peak_gpu_gb(device: str):
@@ -109,14 +118,14 @@ class Prediction:
     report: dict
 
 
-def predict(corpus: Corpus, weights: tuple[Weights, Weights, dict], feat: ScreenFeatures, modality_sign: int,
+def predict(corpus: Corpus, weights: tuple[Weights, dict], feat: ScreenFeatures, modality_sign: int,
             measured: Measured, organism: str, *, candidates=None, device: str = "cuda", seed: int = 0,
             max_context: int = DEFAULT_MAX_CONTEXT, top: int = DEFAULT_TOP, effect_sign: str = "perturbation",
             beta: float | None = None,
             fit_rows=None, table_seed: int | None = None, infer_seed: int | None = None,
             context_seed: int = 0) -> Prediction:
-    """Run H and the expert for one screen. The keyword-only arguments after `effect_sign` exist for tests."""
-    h_w, e_w, config = weights
+    """Run H for one screen. The keyword-only arguments after `effect_sign` exist for tests."""
+    h_w, config = weights
     if len(measured.gene_ids) < MIN_MEASURED:
         raise InputError(f"{len(measured.gene_ids)} measured genes were recognised; at least {MIN_MEASURED} are needed")
     if np.unique(measured.effects).size < 3:
@@ -143,31 +152,40 @@ def predict(corpus: Corpus, weights: tuple[Weights, Weights, dict], feat: Screen
     infer_seed = seed_from("infer", seed) if infer_seed is None else infer_seed
     tab = runner.build_table(beta, table_seed)
     covered = np.asarray(tab["covered"], bool)
-    effect_gene = runner.predict_effect(h_w, infer_seed)                     # corpus convention, user units
-    enriched = runner.predict_enriched(e_w, infer_seed, modality_sign)
+    zq = runner.predict_quantiles(h_w, infer_seed).astype(np.float64)       # [genes, 999], standardised, corpus convention
+    mu, sd = runner.mu, runner.sd
+    effect_gene = zq.mean(1) * sd + mu                                       # corpus convention, user units
     predicted = effect_gene * to_gene                                        # back to the user's convention
-    pert = effect_gene * modality_sign                                       # perturbation convention, always
-    mu_p, sd = runner.mu * modality_sign, runner.sd
-    depleted = -(pert - mu_p) / sd
-    for a in (predicted, enriched, depleted):
+    lo_g, hi_g = zq[:, Q05] * sd + mu, zq[:, Q95] * sd + mu                  # 90% interval, corpus convention
+    lo, hi = (lo_g, hi_g) if to_gene > 0 else (-hi_g, -lo_g)                 # ... in the user's convention
+    oq = zq if modality_sign > 0 else -zq[:, ::-1]                           # perturbation convention, still ascending
+    q05, q95 = oq[:, Q05], oq[:, Q95]
+    width = q95 - q05
+    enriched = q95 + TAIL_WIDTH * width
+    depleted = -q05
+    hit = np.maximum(q95, -q05) + TAIL_WIDTH * width
+    direction = oq.mean(1)                                                   # standardised predicted effect
+    for a in (predicted, lo, hi, enriched, depleted, hit):
         a[~covered] = np.nan
 
     sym_q, ens_q = corpus.gene_label(query, organism)
     sym_m, ens_m = corpus.gene_label(measured.gene_ids, organism)
     used = np.zeros(len(measured.gene_ids), bool); used[use] = True
     order = np.argsort(-np.where(np.isfinite(enriched), enriched, -np.inf), kind="stable")     # best enriched first
-    calls, n_list, both = assign_calls(enriched, depleted, covered, top)
+    calls, n_list, both = assign_calls(enriched, depleted, covered, top, direction)
     nan_m, nan_q = np.full(len(sym_m), np.nan), np.full(len(sym_q), np.nan)
     out = pd.DataFrame(dict(
         gene_symbol=np.r_[sym_m, sym_q[order]], ensembl_id=np.r_[ens_m, ens_q[order]],
         status=np.r_[np.where(used, "measured", "measured_not_used"), np.where(covered, "predicted", "no_prior_data")[order]],
         measured_effect=np.r_[measured.effects, nan_q], predicted_effect=np.r_[nan_m, predicted[order]],
+        effect_q05=np.r_[nan_m, lo[order]], effect_q95=np.r_[nan_m, hi[order]],
         enriched_score=np.r_[nan_m, enriched[order]], depleted_score=np.r_[nan_m, depleted[order]],
+        hit_score=np.r_[nan_m, hit[order]],
         call=np.r_[np.full(len(sym_m), "", dtype=object), calls[order]]))
     prior = episode.scr.iloc[np.flatnonzero(episode.elig)]
     report = dict(
         funcmap_version=__version__, model=config.get("model", {}),
-        weights={part: config[part].get("sha256") for part in ("h", "expert") if part in config}, device=device, seconds=round(time.time() - t0, 1),
+        weights=dict(h=config["h"].get("sha256")), device=device, seconds=round(time.time() - t0, 1),
         peak_gpu_memory_gb=_peak_gpu_gb(device),
         measured_genes=dict(measured.report, used_as_context=int(k), max_context=int(max_context),
                             mean=float(measured.effects.mean()), sd=float(measured.effects.std())),
@@ -184,8 +202,12 @@ def predict(corpus: Corpus, weights: tuple[Weights, Weights, dict], feat: Screen
         columns=dict(predicted_effect="predicted effect of the perturbation on the readout, in the units of the "
                                       "measured effects" if effect_sign == "perturbation" else
                                       "predicted gene-promotes-readout effect, in the units of the measured effects",
-                     enriched_score="ranking score for hits that increase the readout (higher = more likely)",
-                     depleted_score="ranking score for hits that decrease the readout (higher = more likely)",
+                     effect_q05="5th percentile of the predicted effect (same units and convention)",
+                     effect_q95="95th percentile of the predicted effect (same units and convention)",
+                     enriched_score="ranking score for hits that increase the readout: q95 + 0.25 * (q95 - q05), "
+                                    "standardised, perturbation convention (higher = more likely)",
+                     depleted_score="ranking score for hits that decrease the readout: -q05 (higher = more likely)",
+                     hit_score="ranking score for a hit in either direction: max(q95, -q05) + 0.25 * (q95 - q05)",
                      call="one class per gene: enriched, depleted, or empty (not among the top genes of either ranking)"),
     )
     return Prediction(out, report)

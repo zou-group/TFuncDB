@@ -14,21 +14,21 @@ authors:
     given-names: Harrison
   - family-names: Wu
     given-names: Sean
+  - family-names: Lee
+    given-names: Bum Seok
   - family-names: Hartman
     given-names: Austin
   - family-names: Choi
     given-names: Yejin
   - family-names: Marson
     given-names: Alexander
-  - family-names: Prichard
-    given-names: Jonathan
   - family-names: Roth
     given-names: Theo
   - family-names: Zou
     given-names: James
 preferred-citation:
   type: article
-  title: "Predicting T-cell Function beyond the Transcriptome"
+  title: "Predicting T Cell Functions Beyond the Transcriptome"
   status: preprint
   year: 2026
   authors:
@@ -42,14 +42,14 @@ preferred-citation:
       given-names: Harrison
     - family-names: Wu
       given-names: Sean
+    - family-names: Lee
+      given-names: Bum Seok
     - family-names: Hartman
       given-names: Austin
     - family-names: Choi
       given-names: Yejin
     - family-names: Marson
       given-names: Alexander
-    - family-names: Prichard
-      given-names: Jonathan
     - family-names: Roth
       given-names: Theo
     - family-names: Zou
