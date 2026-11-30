@@ -10,9 +10,9 @@ Panels
   d  Task 3 (unseen study),  K = 10 and K = 50 revealed genes
 
 Data (all inside the repository, nothing else is read)
-  ../funcmap/benchmark/results/summary/summary.csv   bar height = mean over the five runs (mean_over_runs),
+  source_data/figure4/summary.csv   bar height = mean over the five runs (mean_over_runs),
                                                      error line = s.d. over the five runs (sd_over_runs, ddof 1)
-  ../funcmap/benchmark/results/summary/paired.csv    significance: per study FuncMap - baseline averaged over the runs,
+  source_data/figure4/paired.csv    significance: per study FuncMap - baseline averaged over the runs,
                                                      two-sided sign-flip permutation test over studies, Benjamini-Hochberg
                                                      q within the 111 contrasts of this figure family (column q_bh);
                                                      95% percentile study bootstrap (ci_low, ci_high)
@@ -49,7 +49,7 @@ from matplotlib.patches import Rectangle  # noqa: E402
 plt.rcParams["savefig.bbox"] = "standard"
 plt.rcParams.update({"svg.fonttype": "none", "pdf.fonttype": 42})
 
-RESULTS = HERE.parent / "funcmap" / "benchmark" / "results" / "summary"
+RESULTS = HERE / "source_data" / "figure4"     # written by maintainer/figure4_source_data.py
 
 W, H = 180.0, 168.0                  # figure size (mm)
 AXIS_H = 28.0                        # height of every bar panel (mm)

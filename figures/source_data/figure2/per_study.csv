@@ -1,0 +1,181 @@
+study,arm,metric,value
+belk,curator_v16,F1,0.984
+belk,curator_v16,Precision,0.984
+belk,curator_v16,Recall,0.984
+belk,curator_v16,Exact field accuracy,1.0
+belk,curator_v16,Descriptive field accuracy,0.987012987012987
+belk,curator_v16,Cost,1.95
+blaeschke,curator_v16,F1,0.8998
+blaeschke,curator_v16,Precision,0.8998
+blaeschke,curator_v16,Recall,0.8998
+blaeschke,curator_v16,Exact field accuracy,0.9772727272727273
+blaeschke,curator_v16,Descriptive field accuracy,0.8848484848484849
+blaeschke,curator_v16,Cost,6.68
+carnevale,curator_v16,F1,0.9848
+carnevale,curator_v16,Precision,0.9848
+carnevale,curator_v16,Recall,0.9848
+carnevale,curator_v16,Exact field accuracy,1.0
+carnevale,curator_v16,Descriptive field accuracy,0.9696969696969697
+carnevale,curator_v16,Cost,2.84
+freimer,curator_v16,F1,0.8934
+freimer,curator_v16,Precision,0.8934
+freimer,curator_v16,Recall,0.8934
+freimer,curator_v16,Exact field accuracy,0.9772727272727273
+freimer,curator_v16,Descriptive field accuracy,0.8636363636363636
+freimer,curator_v16,Cost,1.06
+garcia,curator_v16,F1,1.0
+garcia,curator_v16,Precision,1.0
+garcia,curator_v16,Recall,1.0
+garcia,curator_v16,Exact field accuracy,1.0
+garcia,curator_v16,Descriptive field accuracy,1.0
+garcia,curator_v16,Cost,0.88
+henriksson,curator_v16,F1,0.9887
+henriksson,curator_v16,Precision,0.9887
+henriksson,curator_v16,Recall,0.9887
+henriksson,curator_v16,Exact field accuracy,1.0
+henriksson,curator_v16,Descriptive field accuracy,1.0
+henriksson,curator_v16,Cost,1.2
+legut,curator_v16,F1,0.9773
+legut,curator_v16,Precision,0.9773
+legut,curator_v16,Recall,0.9773
+legut,curator_v16,Exact field accuracy,1.0
+legut,curator_v16,Descriptive field accuracy,1.0
+legut,curator_v16,Cost,0.75
+roth,curator_v16,F1,0.8117
+roth,curator_v16,Precision,0.7102
+roth,curator_v16,Recall,0.947
+roth,curator_v16,Exact field accuracy,0.9242424242424242
+roth,curator_v16,Descriptive field accuracy,0.9696969696969697
+roth,curator_v16,Cost,1.12
+schmidt,curator_v16,F1,0.918
+schmidt,curator_v16,Precision,0.918
+schmidt,curator_v16,Recall,0.918
+schmidt,curator_v16,Exact field accuracy,0.9797979797979798
+schmidt,curator_v16,Descriptive field accuracy,0.898989898989899
+schmidt,curator_v16,Cost,2.0
+shifrut,curator_v16,F1,0.8716
+shifrut,curator_v16,Precision,0.9588
+shifrut,curator_v16,Recall,0.799
+shifrut,curator_v16,Exact field accuracy,0.9636363636363636
+shifrut,curator_v16,Descriptive field accuracy,0.9636363636363636
+shifrut,curator_v16,Cost,1.55
+belk,claude_opus_4_8,F1,0.8901
+belk,claude_opus_4_8,Precision,0.8901
+belk,claude_opus_4_8,Recall,0.8901
+belk,claude_opus_4_8,Exact field accuracy,0.974025974025974
+belk,claude_opus_4_8,Descriptive field accuracy,0.868421052631579
+belk,claude_opus_4_8,Cost,9.889805
+blaeschke,claude_opus_4_8,F1,0.8619
+blaeschke,claude_opus_4_8,Precision,0.8557
+blaeschke,claude_opus_4_8,Recall,0.8681
+blaeschke,claude_opus_4_8,Exact field accuracy,0.9666666666666667
+blaeschke,claude_opus_4_8,Descriptive field accuracy,0.8787878787878788
+blaeschke,claude_opus_4_8,Cost,14.024555
+carnevale,claude_opus_4_8,F1,0.9771
+carnevale,claude_opus_4_8,Precision,0.9771
+carnevale,claude_opus_4_8,Recall,0.9771
+carnevale,claude_opus_4_8,Exact field accuracy,1.0
+carnevale,claude_opus_4_8,Descriptive field accuracy,0.9696969696969697
+carnevale,claude_opus_4_8,Cost,9.17864
+freimer,claude_opus_4_8,F1,0.8377
+freimer,claude_opus_4_8,Precision,0.8377
+freimer,claude_opus_4_8,Recall,0.8377
+freimer,claude_opus_4_8,Exact field accuracy,0.9318181818181818
+freimer,claude_opus_4_8,Descriptive field accuracy,0.8409090909090909
+freimer,claude_opus_4_8,Cost,5.80218
+garcia,claude_opus_4_8,F1,0.4653
+garcia,claude_opus_4_8,Precision,0.3078
+garcia,claude_opus_4_8,Recall,0.9527
+garcia,claude_opus_4_8,Exact field accuracy,1.0
+garcia,claude_opus_4_8,Descriptive field accuracy,1.0
+garcia,claude_opus_4_8,Cost,8.897735
+henriksson,claude_opus_4_8,F1,0.8343
+henriksson,claude_opus_4_8,Precision,0.8343
+henriksson,claude_opus_4_8,Recall,0.8343
+henriksson,claude_opus_4_8,Exact field accuracy,0.8
+henriksson,claude_opus_4_8,Descriptive field accuracy,1.0
+henriksson,claude_opus_4_8,Cost,5.829135
+legut,claude_opus_4_8,F1,0.2206
+legut,claude_opus_4_8,Precision,0.1294
+legut,claude_opus_4_8,Recall,0.7472
+legut,claude_opus_4_8,Exact field accuracy,0.8181818181818182
+legut,claude_opus_4_8,Descriptive field accuracy,0.7272727272727273
+legut,claude_opus_4_8,Cost,6.660485
+roth,claude_opus_4_8,F1,0.7802
+roth,claude_opus_4_8,Precision,0.686
+roth,claude_opus_4_8,Recall,0.9043
+roth,claude_opus_4_8,Exact field accuracy,0.9848484848484849
+roth,claude_opus_4_8,Descriptive field accuracy,0.9242424242424242
+roth,claude_opus_4_8,Cost,7.327145
+schmidt,claude_opus_4_8,F1,0.7737
+schmidt,claude_opus_4_8,Precision,0.7737
+schmidt,claude_opus_4_8,Recall,0.7737
+schmidt,claude_opus_4_8,Exact field accuracy,0.8686868686868687
+schmidt,claude_opus_4_8,Descriptive field accuracy,0.696969696969697
+schmidt,claude_opus_4_8,Cost,7.870435
+shifrut,claude_opus_4_8,F1,0.8464
+shifrut,claude_opus_4_8,Precision,0.931
+shifrut,claude_opus_4_8,Recall,0.7758
+shifrut,claude_opus_4_8,Exact field accuracy,0.9818181818181818
+shifrut,claude_opus_4_8,Descriptive field accuracy,0.9272727272727272
+shifrut,claude_opus_4_8,Cost,8.42433
+belk,gpt_5_5,F1,0.9477
+belk,gpt_5_5,Precision,0.9477
+belk,gpt_5_5,Recall,0.9477
+belk,gpt_5_5,Exact field accuracy,1.0
+belk,gpt_5_5,Descriptive field accuracy,0.9675324675324676
+belk,gpt_5_5,Cost,2.63416375
+blaeschke,gpt_5_5,F1,0.3354
+blaeschke,gpt_5_5,Precision,0.2108
+blaeschke,gpt_5_5,Recall,0.8201
+blaeschke,gpt_5_5,Exact field accuracy,0.9090909090909091
+blaeschke,gpt_5_5,Descriptive field accuracy,0.8136363636363636
+blaeschke,gpt_5_5,Cost,3.981965
+carnevale,gpt_5_5,F1,0.9768
+carnevale,gpt_5_5,Precision,0.9768
+carnevale,gpt_5_5,Recall,0.9768
+carnevale,gpt_5_5,Exact field accuracy,1.0
+carnevale,gpt_5_5,Descriptive field accuracy,0.9696969696969697
+carnevale,gpt_5_5,Cost,2.58495
+freimer,gpt_5_5,F1,0.7741
+freimer,gpt_5_5,Precision,0.9031
+freimer,gpt_5_5,Recall,0.6773
+freimer,gpt_5_5,Exact field accuracy,1.0
+freimer,gpt_5_5,Descriptive field accuracy,0.9090909090909091
+freimer,gpt_5_5,Cost,2.27742375
+garcia,gpt_5_5,F1,0.3052
+garcia,gpt_5_5,Precision,0.182
+garcia,gpt_5_5,Recall,0.9446
+garcia,gpt_5_5,Exact field accuracy,1.0
+garcia,gpt_5_5,Descriptive field accuracy,1.0
+garcia,gpt_5_5,Cost,2.7920725
+henriksson,gpt_5_5,F1,0.8546
+henriksson,gpt_5_5,Precision,0.8546
+henriksson,gpt_5_5,Recall,0.8546
+henriksson,gpt_5_5,Exact field accuracy,0.9
+henriksson,gpt_5_5,Descriptive field accuracy,0.9090909090909091
+henriksson,gpt_5_5,Cost,2.38046875
+legut,gpt_5_5,F1,0.2061
+legut,gpt_5_5,Precision,0.1195
+legut,gpt_5_5,Recall,0.7472
+legut,gpt_5_5,Exact field accuracy,0.8181818181818182
+legut,gpt_5_5,Descriptive field accuracy,0.7272727272727273
+legut,gpt_5_5,Cost,2.754955
+roth,gpt_5_5,F1,0.6804
+roth,gpt_5_5,Precision,0.5481
+roth,gpt_5_5,Recall,0.8969
+roth,gpt_5_5,Exact field accuracy,0.9242424242424242
+roth,gpt_5_5,Descriptive field accuracy,0.9393939393939394
+roth,gpt_5_5,Cost,2.45597625
+schmidt,gpt_5_5,F1,0.832
+schmidt,gpt_5_5,Precision,0.9509
+schmidt,gpt_5_5,Recall,0.7396
+schmidt,gpt_5_5,Exact field accuracy,1.0
+schmidt,gpt_5_5,Descriptive field accuracy,1.0
+schmidt,gpt_5_5,Cost,2.92750375
+shifrut,gpt_5_5,F1,0.9077
+shifrut,gpt_5_5,Precision,0.9077
+shifrut,gpt_5_5,Recall,0.9077
+shifrut,gpt_5_5,Exact field accuracy,0.9696969696969697
+shifrut,gpt_5_5,Descriptive field accuracy,0.8787878787878788
+shifrut,gpt_5_5,Cost,3.561765

@@ -9,11 +9,11 @@ Page: 180 x 54 mm (the bottom row of the published 180 x 170 mm figure; panel le
         line = 95% cluster-bootstrap interval; right column = exact one-sided Wilcoxon
         signed-rank P over the 10 per-study values (unadjusted; ** P < 0.01, * P < 0.05).
 
-Data: every number is recomputed at run time from
-    ../curation/benchmark/published/figure2_per_study.json
-with the statistics code that produced the published tables
-(../curation/benchmark/compare.py: pooled metrics, seeded bootstrap, exact Wilcoxon), so the
-plotted values equal Tables 1-2 of ../curation/benchmark/published/FINAL_COMPARISON.md.
+Data: source_data/figure2/panel_c.csv and panel_d.csv (the plotted values; per_study.csv holds the per-study
+values they are computed from). maintainer/figure2_source_data.py writes them from
+../curation/benchmark/published/figure2_per_study.json with the statistics code that produced the published
+tables (../curation/benchmark/compare.py: pooled metrics, seeded bootstrap, exact Wilcoxon), so the plotted
+values equal Tables 1-2 of ../curation/benchmark/published/FINAL_COMPARISON.md.
 GPT-5.5 cost is on the no-cache basis, as in the paper.
 
 Run:  python figures/figure2.py [--out DIR]      (default DIR = figures/out)
@@ -101,6 +101,19 @@ def benchmark_statistics():
             table2[m][y] = (ptx[k] - pty[k], d[int(0.025 * nb)], d[int(0.975 * nb) - 1],
                             cmp.wilcoxon(dx, alt))
     return table1, table2
+
+
+def load_source_data(folder: Path = HERE / "source_data" / "figure2"):
+    """(table1, table2) in the structure of benchmark_statistics(), read from source_data/figure2/."""
+    import csv
+    t1 = {m: {} for m in METRIC_KEY}
+    for r in csv.DictReader(open(folder / "panel_c.csv")):
+        t1[r["metric"]][r["arm"]] = (float(r["estimate"]), float(r["ci_low"]), float(r["ci_high"]))
+    t2 = {m: {} for m in METRIC_KEY}
+    for r in csv.DictReader(open(folder / "panel_d.csv")):
+        t2[r["metric"]][r["baseline"]] = (float(r["difference"]), float(r["ci_low"]), float(r["ci_high"]),
+                                          float(r["p_wilcoxon_one_sided"]))
+    return t1, t2
 
 
 # ───────────────────────────────────────────────────────────────── layout
@@ -207,7 +220,7 @@ def draw_d(fig, T2):
 
 
 def main(out_dir: Path | str = HERE / "out") -> list[Path]:
-    T1, T2 = benchmark_statistics()
+    T1, T2 = load_source_data()
     plt.rcParams["savefig.bbox"] = "standard"      # exact 180 x 54 mm page
     plt.rcParams["savefig.dpi"] = 450
     fig = plt.figure(figsize=(W * ts.MM, H * ts.MM))
