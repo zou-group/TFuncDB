@@ -130,7 +130,7 @@ curator run \
 |---|---|---|
 | default | `curator run …` | `gpt-5.5` for every stage (OpenAI backend). |
 | benchmarked | add `--backend openai --v3 --metadata-model gpt-5.5 --brief prompts/brief_v16.md --scope pooled`, and `export CURATOR_RESOLVE_MODEL=gpt-5.5 CURATOR_RESOLVE_EFFORT=low` | The configuration of the published benchmark. About $2 per study. Pooled screens only, the scope of the benchmark reference. |
-| Claude | add `--backend anthropic` | `claude-opus-4-8` for every stage. The configuration of our most recent corpus curation batch (22 studies, about $7 per study). |
+| Claude | add `--backend anthropic` | `claude-opus-4-8` for every stage. About $7 per study. |
 
 - **Scope.** Functional screens with at least 10 targets, pooled or arrayed. Single-cell and
   other molecular-profiling readouts are recorded as out of scope with a reason.

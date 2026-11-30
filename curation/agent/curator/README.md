@@ -52,7 +52,7 @@ For your own study, point `--sources` at a folder holding its supplementary tabl
 |---|---|---:|---|
 | **default** | `curator run` with no extra flags | ~$2 | OpenAI backend, `gpt-5.5` for the orchestrator and every sub-agent (triage, extraction, gene resolution), the built-in brief, scope = pooled and arrayed functional screens. Needs `OPENAI_API_KEY`. |
 | **benchmarked** | `--backend openai --v3 --metadata-model gpt-5.5 --brief prompts/brief_v16.md --scope pooled --audit`, with `CURATOR_RESOLVE_MODEL=gpt-5.5 CURATOR_RESOLVE_EFFORT=low` | ~$2 | The configuration of the published benchmark ("Curator v16"): `gpt-5.5` for the orchestrator, the metadata sub-agents and gene resolution; the frozen orchestrator brief; pooled screens only. `benchmark/run_benchmark.sh` sets this up (`PRESET=paper`). |
-| Claude | `--backend anthropic` | ~$7 | The default flow on the Anthropic backend: `claude-opus-4-8` for the orchestrator and every sub-agent. The configuration of our most recent corpus curation batch. Needs `ANTHROPIC_API_KEY`. |
+| Claude | `--backend anthropic` | ~$7 | The default flow on the Anthropic backend: `claude-opus-4-8` for the orchestrator and every sub-agent. Needs `ANTHROPIC_API_KEY`. |
 | v3 on Claude | `--backend anthropic --v3`, with `CURATOR_RESOLVE_MODEL=claude-sonnet-5-5 CURATOR_RESOLVE_EFFORT=low` | ~$2–4 | `claude-opus-4-8` for structure and mappings, `claude-sonnet-5-5` for metadata. Not the benchmarked configuration. |
 
 `--v3` changes the flow: the paper is inventoried first (every screen × readout × condition,
