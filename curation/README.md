@@ -1,3 +1,4 @@
+
 # Immune Screen Standardization
 
 **A metadata standard for CRISPR screens in immune cells, an LLM agent that curates published
@@ -25,13 +26,13 @@ every gene to Ensembl, and writes a queryable database of screens and per-gene e
 
 ## What is in this repository
 
-| | |
-|---|---|
-| **[`SCHEMA.md`](SCHEMA.md)** | The metadata standard (version 0.2.0): seven blocks (`screen`, `cellular_system`, `intervention`, `assay`, `phenotype`, `target`, `effect`), with each field's required-ness, type and closed vocabulary. The agent reads it at run time, so editing the schema changes what the agent curates. |
-| **[`agent/curator/`](agent/curator/)** | **The curation agent.** One study in, one schema-conformant database out. |
-| **[`benchmark/`](benchmark/)** | **The benchmark**: a hand-curated reference for 11 published T-cell screen studies (127 readout records in 55 screens), a scorer, the published comparison against two general-purpose agents, and a one-command runner. |
-| [`agent/retrieval/`](agent/retrieval/) | Fetches a known study (DOI or PMID) with its openly accessible supplements. Optional. |
-| [`agent/discovery/`](agent/discovery/) | Finds candidate studies in PubMed, Europe PMC and OpenAlex. Optional. |
+|                                               |                                                                                                                                                                                                                                                                                                               |
+| --------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **[`SCHEMA.md`](SCHEMA.md)**           | The metadata standard (version 0.2.0): seven blocks (`screen`, `cellular_system`, `intervention`, `assay`, `phenotype`, `target`, `effect`), with each field's required-ness, type and closed vocabulary. The agent reads it at run time, so editing the schema changes what the agent curates. |
+| **[`agent/curator/`](agent/curator/)** | **The curation agent.** One study in, one schema-conformant database out.                                                                                                                                                                                                                               |
+| **[`benchmark/`](benchmark/)**         | **The benchmark**: a hand-curated reference for 11 published T-cell screen studies (127 readout records in 55 screens), a scorer, the published comparison against two general-purpose agents, and a one-command runner.                                                                                |
+| [`agent/retrieval/`](agent/retrieval/)       | Fetches a known study (DOI or PMID) with its openly accessible supplements. Optional.                                                                                                                                                                                                                         |
+| [`agent/discovery/`](agent/discovery/)       | Finds candidate studies in PubMed, Europe PMC and OpenAlex. Optional.                                                                                                                                                                                                                                         |
 
 ## 1. Install
 
@@ -58,9 +59,9 @@ chmod 600 ~/.immune_screen_keys.sh
 nano ~/.immune_screen_keys.sh        # replace REPLACE_ME
 ```
 
-| key | needed for |
-|---|---|
-| `OPENAI_API_KEY` | the curator's default backend (`gpt-5.5`), which is also the backend benchmarked in the paper |
+| key                   | needed for                                                                                                        |
+| --------------------- | ----------------------------------------------------------------------------------------------------------------- |
+| `OPENAI_API_KEY`    | the curator's default backend (`gpt-5.5`), which is also the backend benchmarked in the paper                   |
 | `ANTHROPIC_API_KEY` | the benchmark's judge; the discovery and retrieval agents' model stages; the curator with `--backend anthropic` |
 
 In every new shell, `source agent/curator/env.sh` activates the environment, loads your keys and
@@ -126,11 +127,11 @@ curator run \
   --out        runs/mystudy
 ```
 
-| configuration | command | notes |
-|---|---|---|
-| default | `curator run …` | `gpt-5.5` for every stage (OpenAI backend). |
-| benchmarked | add `--backend openai --v3 --metadata-model gpt-5.5 --brief prompts/brief_v16.md --scope pooled`, and `export CURATOR_RESOLVE_MODEL=gpt-5.5 CURATOR_RESOLVE_EFFORT=low` | The configuration of the published benchmark. About $2 per study. Pooled screens only, the scope of the benchmark reference. |
-| Claude | add `--backend anthropic` | `claude-opus-4-8` for every stage. About $7 per study. |
+| configuration | command                                                                                                                                                                     | notes                                                                                                                             |
+| ------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
+| default       | `curator run …`                                                                                                                                                          | `gpt-5.5` for every stage (OpenAI backend).                                                                                     |
+| benchmarked   | add `--backend openai --v3 --metadata-model gpt-5.5 --brief prompts/brief_v16.md --scope pooled`, and `export CURATOR_RESOLVE_MODEL=gpt-5.5 CURATOR_RESOLVE_EFFORT=low` | The configuration of the published benchmark. About $2 per study. Pooled screens only, the scope of the benchmark reference.      |
+| Claude        | add `--backend anthropic`                                                                                                                                                 | `claude-opus-4-8` for every stage. About $7 per study. |
 
 - **Scope.** Functional screens with at least 10 targets, pooled or arrayed. Single-cell and
   other molecular-profiling readouts are recorded as out of scope with a reason.
@@ -150,12 +151,12 @@ curator run \
 
 ### Read the results
 
-| file in `runs/mystudy/` | what it is |
-|---|---|
-| `screens.duckdb`, `tables/*.parquet` | the curated study: one table per schema block |
-| `curated.json` | every field with the quote from the paper that supports it |
-| `run.json` | outcome, build report, the agent's plain-English summary, and cost |
-| `logs/transcript.jsonl` | every model request and response |
+| file in `runs/mystudy/`                | what it is                                                         |
+| ---------------------------------------- | ------------------------------------------------------------------ |
+| `screens.duckdb`, `tables/*.parquet` | the curated study: one table per schema block                      |
+| `curated.json`                         | every field with the quote from the paper that supports it         |
+| `run.json`                             | outcome, build report, the agent's plain-English summary, and cost |
+| `logs/transcript.jsonl`                | every model request and response                                   |
 
 ```python
 import duckdb
@@ -190,13 +191,13 @@ Ten of the benchmark studies, one run per study, scored against the reference
 ([`benchmark/published/FINAL_COMPARISON.md`](benchmark/published/FINAL_COMPARISON.md) has the
 intervals and the paired tests):
 
-| | Curator | Claude Opus 4.8 tool loop | GPT-5.5 tool loop |
-|---|---:|---:|---:|
-| Micro-averaged F1 | **0.915** | 0.814 | 0.459 |
-| Micro-averaged precision | **0.911** | 0.771 | 0.315 |
-| Micro-averaged recall | **0.919** | 0.862 | 0.843 |
-| Exact (closed-vocabulary) field accuracy | **0.980** | 0.953 | 0.937 |
-| Cost per study (USD) | **2.00** | 8.39 | 2.84 |
+|                                          |         Curator | Claude Opus 4.8 tool loop | GPT-5.5 tool loop |
+| ---------------------------------------- | --------------: | ------------------------: | ----------------: |
+| Micro-averaged F1                        | **0.915** |                     0.814 |             0.459 |
+| Micro-averaged precision                 | **0.911** |                     0.771 |             0.315 |
+| Micro-averaged recall                    | **0.919** |                     0.862 |             0.843 |
+| Exact (closed-vocabulary) field accuracy | **0.980** |                     0.953 |             0.937 |
+| Cost per study (USD)                     |  **2.00** |                      8.39 |              2.84 |
 
 - **The curator's advantage is mostly precision.** It finds the screens a paper reports without
   adding records the reference does not have. The general-purpose agents also record arrayed and
@@ -311,12 +312,12 @@ code, please open an issue.
 
 ## License
 
-| what | licence |
-|---|---|
-| the code, [`SCHEMA.md`](SCHEMA.md), and the documentation | [MIT](LICENSE) |
-| the benchmark reference (`benchmark/groundtruth/`) and the published per-study results (`benchmark/published/`), which are our own work | [MIT](LICENSE) |
-| `benchmark/studies/carnevale/` and `benchmark/studies/henriksson/`: the articles and their supplementary files | CC BY 4.0, © their authors; see each folder's `SOURCES.md`. Not covered by the MIT licence. |
-| the other nine benchmark studies | not included; `SOURCES.md` lists where to obtain them |
+| what                                                                                                                                        | licence                                                                                        |
+| ------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
+| the code, [`SCHEMA.md`](SCHEMA.md), and the documentation                                                                                  | [MIT](LICENSE)                                                                                  |
+| the benchmark reference (`benchmark/groundtruth/`) and the published per-study results (`benchmark/published/`), which are our own work | [MIT](LICENSE)                                                                                  |
+| `benchmark/studies/carnevale/` and `benchmark/studies/henriksson/`: the articles and their supplementary files                          | CC BY 4.0, © their authors; see each folder's `SOURCES.md`. Not covered by the MIT licence. |
+| the other nine benchmark studies                                                                                                            | not included; `SOURCES.md` lists where to obtain them                                        |
 
 The reference contains short field values and study titles taken from the cited publications as
 facts about those studies.
