@@ -1,10 +1,14 @@
 """MAINTAINER-ONLY: regenerate figures/source_data/figure1/ from the curated database.
 
 Reviewers do not need this file: figures/figure1.py reads only the shipped files in
-figures/source_data/figure1/. This script needs the Stanford cluster paths below and the
-`duckdb` Python package, which are not part of the public release.
+figures/source_data/figure1/. This script needs the `duckdb` Python package and the released
+database, downloaded into the repository folder (from the repository root):
 
-Database (read-only): corpus_2026-11-20_auditfix_rulings3.duckdb. Every effect query uses the
+  huggingface-cli download ymao17/TFuncDB --repo-type dataset --include "database/*" --local-dir t_cell_db
+
+Set TFUNCDB_DB to use a copy elsewhere.
+
+Database (read-only): corpus_2026-11-20_v1.duckdb. Every effect query uses the
 `effect_active` view (drops superseded studies and rejected / duplicate effect rows). Tables
 joined: functional_assay_instance, screen, cellular_system, intervention, assay_context,
 phenotype_readout.
@@ -19,32 +23,33 @@ Writes
   panel_a_record.json             fields of the highlighted record (panel a card)
   panel_e_prolif_vs_persistence.csv
                                   per-gene knockout proliferation vs persistence scores (panel e).
-                                  COPIED from the pipeline file below: no script that wrote it was
-                                  found. It predates the audited database (built on
-                                  corpus_2026-11-20_metafix); see the pipeline README
-                                  manuscript_figures/audit/figure1/README.md ("Panel e data").
+                                  NOT written by this script: the shipped file is the input of
+                                  record. It was copied from the analysis pipeline, where no script
+                                  that wrote it was found, and it predates the audited database
+                                  (built on corpus_2026-11-20_metafix).
 
-Run (Sherlock):
-  LD_LIBRARY_PATH=/share/software/user/open/python/3.12.1/lib:/share/software/user/open/openssl/3.0.7/lib64 \
-  /home/groups/jamesz/ymao/venvs/curator312/bin/python -I figures/maintainer/figure1_source_data.py
+Run (from the repository root):
+  python figures/maintainer/figure1_source_data.py
 """
 from __future__ import annotations
 
 import json
+import os
 from pathlib import Path
 
 import duckdb
 import pandas as pd
 
-OUT = Path(__file__).resolve().parents[1] / "source_data" / "figure1"
-DB = Path("/oak/stanford/groups/jamesz/ymao/functional_db_project/db/t_cell/corpus/"
-          "corpus_2026-11-20_auditfix_rulings3.duckdb")
-PANEL_E_SRC = Path("/oak/stanford/groups/jamesz/ymao/manuscript_figures/audit/figure1/panel_e/"
-                   "prolif_vs_persistence_data.tsv")
+REPO = Path(__file__).resolve().parents[2]
+OUT = REPO / "figures" / "source_data" / "figure1"
+DB = Path(os.environ.get("TFUNCDB_DB", REPO / "t_cell_db" / "database" / "corpus_2026-11-20_v1.duckdb"))
 SPECIES = {"NCBITaxon:9606": "Human", "NCBITaxon:10090": "Mouse", "NCBITaxon:10116": "Rat"}
 
 
 def main() -> None:
+    if not DB.exists():
+        raise SystemExit(f"database not found: {DB}\nDownload it from the repository root with\n  huggingface-cli download "
+                         "ymao17/TFuncDB --repo-type dataset --include 'database/*' --local-dir t_cell_db")
     OUT.mkdir(parents=True, exist_ok=True)
     con = duckdb.connect(str(DB), read_only=True)
 
@@ -154,8 +159,7 @@ def main() -> None:
     )
     json.dump(rec, open(OUT / "panel_a_record.json", "w"), indent=1)
 
-    # ── panel e: copied (see module docstring)
-    pd.read_csv(PANEL_E_SRC, sep="\t").to_csv(OUT / "panel_e_prolif_vs_persistence.csv", index=False)
+    # panel e: the shipped panel_e_prolif_vs_persistence.csv is the input of record (see module docstring)
     print("wrote", *sorted(p.name for p in OUT.iterdir()), sep="\n  ")
 
 

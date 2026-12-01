@@ -25,6 +25,7 @@ figure's family of contrasts (`q_bh` in `paired.csv`). Figure 2 uses its own boo
 and Wilcoxon tests (fixed seeds) as described in the figure legend.
 
 `_style/` holds the plotting style and the bundled TeX Gyre Heros font (GUST Font License).
-`maintainer/` rebuilds `source_data/`: `figure2_source_data.py` and `figure4_source_data.py` from files in this
-repository; `make_source_data.py` and the Figure 1, 5 and 6 scripts from the authors' cluster copy of the data.
-None of them is needed to draw the figures.
+`maintainer/` rebuilds `source_data/` from files in this repository: Figures 2 and 4 from the benchmark files,
+Figure 5 from `../funcmap/benchmark/results/strata/`, Figure 6 from `maintainer/inputs/figure6/`, and Figure 1
+from the released database (download it into `t_cell_db/` first; see `maintainer/figure1_source_data.py`).
+`make_source_data.py` runs the Figure 1, 5 and 6 scripts. None of them is needed to draw the figures.

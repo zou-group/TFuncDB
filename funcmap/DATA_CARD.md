@@ -1,6 +1,6 @@
 ---
 license: cc-by-4.0
-pretty_name: FuncMap T-cell screen database
+pretty_name: TFuncDB
 tags:
   - biology
   - genetics
@@ -10,7 +10,7 @@ size_categories:
   - 1M<n<10M
 ---
 
-# FuncMap T-cell screen database
+# TFuncDB
 
 This repository holds two things:
 
@@ -21,20 +21,20 @@ This repository holds two things:
   33 published studies, harmonised to one table of gene-by-screen effects, plus the gene features the model
   uses.
 
-Code and usage: the `t-cell-function-corpus` GitHub repository. Paper: *Predicting T Cell Functions Beyond the
+Code and usage: the `TFuncDB` GitHub repository. Paper: *Predicting T Cell Functions Beyond the
 Transcriptome* (Mao et al., 2026).
 
-Both come from the audited corpus of 20 November 2026 (`corpus_2026-11-20_auditfix_rulings3`). For that audit,
+Both come from the audited corpus of 20 November 2026 (`corpus_2026-11-20_v1`). For that audit,
 every screen was checked against the full text and supplements of its publication. The paper's prediction
 benchmark (Figures 4 to 6) was run on these same model tables.
 
 ## `database/`: the curated database
 
-`corpus_2026-11-20_auditfix_rulings3.duckdb` (78 MB). Open it with DuckDB (`pip install duckdb`):
+`corpus_2026-11-20_v1.duckdb` (78 MB). Open it with DuckDB (`pip install duckdb`):
 
 ```python
 import duckdb
-db = duckdb.connect("database/corpus_2026-11-20_auditfix_rulings3.duckdb", read_only=True)
+db = duckdb.connect("database/corpus_2026-11-20_v1.duckdb", read_only=True)
 db.sql("select * from screen limit 5").df()
 ```
 
@@ -55,7 +55,7 @@ but empty in this release.
 
 ### How the database relates to the model tables
 
-The model tables were built from this database file (`BUILD_AUDITFIX.json` records its SHA-256), keeping what
+The model tables were built from this database file (`BUILD_v1.json` records its SHA-256), keeping what
 passes the model's inclusion rules:
 
 - **38 studies have effect data** in the database; **33 are in the model tables**. The other five: Fumagalli 2026,
@@ -78,7 +78,7 @@ passes the model's inclusion rules:
 | Genes | 26,590 identifiers (uppercased gene symbol, shared across species), 26,580 of them measured in at least one screen |
 
 `funcmap download` places these files under one folder. `MANIFEST.json` lists every file with its size and
-SHA-256, and `BUILD_AUDITFIX.json` records how they were built from the database.
+SHA-256, and `BUILD_v1.json` records how they were built from the database.
 
 ### `corpus/`: the screens
 
@@ -130,45 +130,6 @@ Effects and metadata were extracted from the supplementary tables and text of ea
 to one schema: values were copied from the authors' tables, not recomputed, and the sign was set from the
 authors' description of the contrast. Mouse and rat genes share an identifier with the human gene of the same
 uppercased symbol.
-
-## Things to know
-
-- Two screens of Carnevale 2022 (screens 5 and 63) are computed from the same sequencing data as two screens of
-  Shifrut 2018 (screens 27 and 113), analysed differently; their gene-level effects correlate at 0.85. The two
-  studies are not independent of each other when one is held out.
-- Blaeschke 2023 contributes 30 of the 146 screens but only 3,000 of the effects: its library is 100 knock-in
-  transcription-factor constructs, and the 30 screens are the arms in which that library was combined with four
-  antigen receptors across the study's conditions. Many are timepoints rather than independent experiments: the
-  five "Stim" arms of each of three receptors are the five successive stimulations of one repetitive-stimulation
-  culture, and "Day 8", "Day 12" and "Day 16" are three harvests of one tonic-signalling culture. The study's
-  surface-receptor and combinatorial libraries are not in the model tables.
-- Hit labels come from three rules (authors' calls, adjusted p-value, p-value; see `hit` above), so a hit does not
-  mean the same thing in every screen.
-- Effects are in each screen's own units (log fold changes, scores or z-statistics) and are comparable across
-  screens only after standardising within the screen.
-- 26 gene symbols of Liu 2026 (104 rows over its 4 screens) are numbers such as `45356`. They are gene names that
-  a spreadsheet program turned into dates in the published supplement (the MARCHF and SEPTIN families). They are
-  kept as published; the model treats them as separate genes.
-
-## Compared with earlier builds
-
-The model tables keep every identifier of the earlier builds: the same gene, screen, readout and study ids, and
-the same benchmark folds. The audit of 20 November 2026 changed the following, and the paper's Figures 4 to 6
-were rerun on the result:
-
-- **Effects.** 1,235,305 rows, 3,259 fewer than the build of 30 October 2026. Of the removed rows, 3,174 are
-  Henriksson 2019 zeros for genes the authors did not measure; 60 are the reporter genes GFP and RFP of
-  Blaeschke 2023, stored as genes; 7 are the control pool of Belk 2022's mini-pool screens, stored as gene
-  `CTRL`; and 18 are from Hong 2023 and Chen 2025.
-- **Signs.** Two Datlinger 2025 screens (69 and 89) had the opposite sign in earlier builds; the audit corrected
-  them. No other screen changed sign.
-- **Hit labels.** The authors' own hit rules replace the generic thresholds wherever a study states one (see
-  `hit` above).
-- **Metadata.** Statistic, `in_vivo`, harvest, cell group and compartment are derived with corrected rules
-  (for example, intracellular cytokine stains are `intracellular`, not `secreted`), 12 readouts were renamed to
-  what was measured, and the protocol text of 122 screens was re-embedded.
-
-`BUILD_AUDITFIX.json` lists the source of every file and the renamed readouts.
 
 ## Sources
 

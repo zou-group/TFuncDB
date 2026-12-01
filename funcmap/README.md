@@ -6,11 +6,11 @@ as few as ten genes, and the model returns, for every other gene, the predicted 
 likely the gene is to be a hit.
 
 It is the model of *Predicting T Cell Functions Beyond the Transcriptome* (Mao et al., 2026). The released weights
-are **H**: adapters on the NVIDIA Kumo Tabular in-context model, trained on a database of 146 published
-functional screens from 33 studies. For every gene, H predicts a distribution of the effect; the predicted effect,
-its interval and the hit scores all come from that distribution.
+are **H**, a tabular transformer built on the NVIDIA Kumo Tabular model, trained on a database of 146
+published functional screens from 33 studies. For every gene, H predicts a distribution of the effect; the
+predicted effect, its interval and the hit scores all come from that distribution.
 
-This folder is one part of the `t-cell-function-corpus` repository; the curated database and the curator agent
+This folder is one part of the `TFuncDB` repository; the curated database and the curator agent
 are described in the [top-level README](../README.md).
 
 ## Install
@@ -19,7 +19,7 @@ FuncMap needs Python 3.11 or later and an NVIDIA GPU. A genome-wide prediction u
 memory and took about a minute and a half on an NVIDIA L40S, so an 8 GB GPU is enough.
 
 ```bash
-git clone <repository URL> t-cell-function-corpus && cd t-cell-function-corpus/funcmap
+git clone <repository URL> TFuncDB && cd TFuncDB/funcmap
 pip install -c requirements-tested.txt -e .                # the versions the release was tested with
 pip install --no-deps -r requirements-base-model.txt       # NVIDIA structured-data-models (the base model's package)
 ```
@@ -36,7 +36,7 @@ funcmap download
 ```
 
 The files come from the Hugging Face model [`ymao17/funcmap`](https://huggingface.co/ymao17/funcmap) and dataset
-[`ymao17/funcmap`](https://huggingface.co/datasets/ymao17/funcmap). To use other copies, set `FUNCMAP_MODEL_REPO`
+[`ymao17/TFuncDB`](https://huggingface.co/datasets/ymao17/TFuncDB). To use other copies, set `FUNCMAP_MODEL_REPO`
 and `FUNCMAP_DATA_REPO`, or point `FUNCMAP_ASSETS` at a folder that already has the files.
 
 ## Use

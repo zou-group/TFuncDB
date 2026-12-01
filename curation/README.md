@@ -3,7 +3,7 @@
 **A metadata standard for CRISPR screens in immune cells, an LLM agent that curates published
 screens into it, and a benchmark of 11 published studies that measures how well it does.**
 
-This folder is one part of the `t-cell-function-corpus` repository; FuncMap and the released database are
+This folder is one part of the `TFuncDB` repository; FuncMap and the released database are
 described in the [top-level README](../README.md).
 
 Give the curator agent a paper and its supplementary tables. It works out which screens the
@@ -39,8 +39,8 @@ You need Linux or macOS with **Python ≥ 3.10** (we used 3.12) and internet acc
 model APIs and for [mygene.info](https://mygene.info), which maps gene symbols to Ensembl IDs.
 
 ```bash
-git clone <repository URL> t-cell-function-corpus
-cd t-cell-function-corpus/curation
+git clone <repository URL> TFuncDB
+cd TFuncDB/curation
 git lfs install && git lfs pull      # 2 large benchmark files (https://git-lfs.com)
 ./setup.sh                           # creates .venv/, installs the curator, runs its tests
 ```

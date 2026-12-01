@@ -13,6 +13,7 @@ weights, and are the numbers in the paper's figures.
 | `results/summary/summary.csv` | mean and s.d. over the five runs, per task, setting, metric and method |
 | `results/summary/runs.csv` | the study-equal mean of each run |
 | `results/summary/paired.csv` | FuncMap minus each method: paired difference over studies, interval, Benjamini-Hochberg q |
+| `results/strata/by_phenotype.csv`, `directional_by_phenotype.csv` | results by the target screen's phenotype category (Fig. 5d); written by the authors' strata scoring, not by `summarize.py` |
 | `summarize.py` | rebuilds `results/summary/` from the per-run tables |
 
 ```bash

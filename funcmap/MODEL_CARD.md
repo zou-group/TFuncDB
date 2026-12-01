@@ -3,7 +3,7 @@ license: mit
 library_name: funcmap
 base_model: nvidia/Kumo-Tabular
 datasets:
-  - ymao17/funcmap
+  - ymao17/TFuncDB
 tags:
   - biology
   - genetics
@@ -17,7 +17,7 @@ tags:
 
 FuncMap predicts the outcome of a pooled genetic screen in T cells from a few measured genes. Given a
 description of the screen and the measured effect of at least ten genes, it returns for every other gene a
-predicted effect with a 90% interval, and hit scores for enriched and depleted hits. Code and usage: the `t-cell-function-corpus` GitHub repository. Paper: *Predicting
+predicted effect with a 90% interval, and hit scores for enriched and depleted hits. Code and usage: the `TFuncDB` GitHub repository. Paper: *Predicting
 T Cell Functions Beyond the Transcriptome* (Mao et al., 2026).
 
 ## What is in this repository

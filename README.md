@@ -1,4 +1,4 @@
-# T cell function corpus
+# TFuncDB
 
 Code, data and models of *Predicting T Cell Functions Beyond the Transcriptome* (Mao et al., 2026):
 
@@ -32,12 +32,12 @@ To query it yourself:
 
 ```bash
 pip install duckdb huggingface_hub
-huggingface-cli download ymao17/funcmap --repo-type dataset --include "database/*" --local-dir t_cell_db
+huggingface-cli download ymao17/TFuncDB --repo-type dataset --include "database/*" --local-dir t_cell_db
 ```
 
 ```python
 import duckdb
-db = duckdb.connect("t_cell_db/database/corpus_2026-11-20_auditfix_rulings3.duckdb", read_only=True)
+db = duckdb.connect("t_cell_db/database/corpus_2026-11-20_v1.duckdb", read_only=True)
 db.sql("select * from screen limit 5").df()
 ```
 
@@ -48,7 +48,7 @@ The tables follow [`curation/SCHEMA.md`](curation/SCHEMA.md). The data card list
 Needs Python ≥ 3.11 and an NVIDIA GPU with 8 GB of memory.
 
 ```bash
-git clone <repository URL> t-cell-function-corpus && cd t-cell-function-corpus/funcmap
+git clone <repository URL> TFuncDB && cd TFuncDB/funcmap
 pip install -c requirements-tested.txt -e .
 pip install --no-deps -r requirements-base-model.txt
 export FUNCMAP_ASSETS=$HOME/funcmap_assets && funcmap download        # about 1.7 GB
@@ -65,7 +65,7 @@ Needs Python ≥ 3.10 and an OpenAI API key (`gpt-5.5`, the configuration of the
 Anthropic models are supported with `--backend anthropic`.
 
 ```bash
-cd t-cell-function-corpus/curation
+cd TFuncDB/curation
 ./setup.sh
 cp secrets.example.sh ~/.immune_screen_keys.sh && nano ~/.immune_screen_keys.sh   # your keys
 source agent/curator/env.sh
@@ -93,7 +93,7 @@ To rerun the curation benchmark itself (API calls, about $2 per study):
 
 | What | Where | Size |
 |---|---|---|
-| Curated database (DuckDB) | Hugging Face dataset [`ymao17/funcmap`](https://huggingface.co/datasets/ymao17/funcmap), folder `database/` | 78 MB |
+| Curated database (DuckDB) | Hugging Face dataset [`ymao17/TFuncDB`](https://huggingface.co/datasets/ymao17/TFuncDB), folder `database/` | 78 MB |
 | FuncMap model tables: screens, gene features | the same dataset repo, folders `corpus/` and `features/` | 1.1 GB |
 | FuncMap weights (H) | Hugging Face model [`ymao17/funcmap`](https://huggingface.co/ymao17/funcmap) | 75 MB |
 

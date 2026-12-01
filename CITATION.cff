@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you use the database, the curator agent, the benchmark or FuncMap, please cite the paper below."
-title: "T cell function corpus: curated T-cell screen database, curator agent and FuncMap"
+title: "TFuncDB: curated T-cell screen database, curator agent and FuncMap"
 type: software
 license: MIT
 authors:

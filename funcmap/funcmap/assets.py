@@ -18,7 +18,7 @@ from pathlib import Path
 
 # Hugging Face repositories of the release. Override with FUNCMAP_MODEL_REPO / FUNCMAP_DATA_REPO.
 MODEL_REPO = os.environ.get("FUNCMAP_MODEL_REPO", "ymao17/funcmap")
-DATA_REPO = os.environ.get("FUNCMAP_DATA_REPO", "ymao17/funcmap")         # a dataset repository
+DATA_REPO = os.environ.get("FUNCMAP_DATA_REPO", "ymao17/TFuncDB")         # a dataset repository
 TEXT_REPO = "NeuML/pubmedbert-base-embeddings"
 TEXT_REVISION = "b79526d6ef3645e0df4530322e266f24c829f5ef"
 

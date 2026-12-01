@@ -9,7 +9,7 @@
   2018,
   2026
  ],
- "db": "corpus_2026-11-20_auditfix_rulings3.duckdb",
+ "db": "corpus_2026-11-20_v1.duckdb",
  "queries": {
   "Q1_headline": "select count(distinct study_id) studies, count(distinct screen_id) screens, count(distinct functional_assay_instance_id) fai, count(distinct upper(target_name)) genes, count(distinct target_id) gene_ids, count(*) effects from effect_active",
   "Q2_per_assay": "select e.functional_assay_instance_id fai, e.screen_id, e.study_id, cast(s.screen_publication_year as int) \"year\", c.organism_ontology_term_id org, c.cellular_system_AIRR_class receptor, i.intervention_mode modality, p.phenotype_category phenotype_category, coalesce(a.assay_selection_pressure_category, 'unspecified') selection_pressure, count(*) n_effects from effect_active e join functional_assay_instance fa using (functional_assay_instance_id) join screen s on s.screen_id = e.screen_id left join cellular_system c on c.cellular_system_id = fa.cellular_system_id left join intervention i on i.intervention_id = fa.intervention_id left join phenotype_readout p on p.phenotype_id = fa.phenotype_id left join assay_context a on a.assay_context_id = fa.assay_context_id group by all"

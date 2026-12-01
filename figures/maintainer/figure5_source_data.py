@@ -1,14 +1,14 @@
 #!/usr/bin/env python3
-"""MAINTAINER ONLY -- regenerates figures/source_data/figure5/ from the cluster copy of the benchmark.
+"""MAINTAINER ONLY -- regenerates figures/source_data/figure5/ from the benchmark strata in this repository.
 
-Reviewers do not need this script: figure5.py reads only files inside the repository.  It needs read access
-to the Stanford Sherlock project directories and is kept to document where the shipped CSV comes from.
+Reviewers do not need this script: figure5.py reads only files inside the repository. This script reads
+funcmap/benchmark/results/strata/ (also in the repository) and documents where the shipped CSV comes from.
 
 Panels a-c of Figure 5 read ../funcmap/benchmark/results/summary/{summary,paired}.csv directly (figure ==
 "directional"); those tables are written by funcmap/benchmark/summarize.py.
 
 Panel d (FuncMap by the target screen's phenotype category) needs the phenotype strata, which are not part of
-the benchmark folder.  They come from the strata scoring of the H-alone build (FuncMap = H alone, 2026-11-28;
+the benchmark folder.  They come from the strata scoring of the H-alone build, copied into funcmap/benchmark/results/strata/ (FuncMap = H alone, 2026-11-28;
 h_alone_figures_20261128/code/score_strata_halone.py and score_strata_directional_halone.py):
     results/strata/directional_by_phenotype.csv   hit AUROC, enriched (E) and depleted (D) hits
     results/strata/by_phenotype.csv               Spearman rho of the effect (FuncMap rows)
@@ -20,14 +20,13 @@ the figure shows (Task 1 pooled, Task 2 K = 50, Task 3 K = 50; five phenotype ca
 """
 from __future__ import annotations
 
-import os
 from pathlib import Path
 
 import pandas as pd
 
-OAK = Path(os.environ.get("OAK", "/oak/stanford/groups/jamesz"))
-STRATA = OAK / "ymao/cd4_func/funcmap_camera_ready_experiment/h_alone_figures_20261128/results/strata"
-OUT = Path(__file__).resolve().parents[1] / "source_data" / "figure5"
+REPO = Path(__file__).resolve().parents[2]
+STRATA = REPO / "funcmap" / "benchmark" / "results" / "strata"
+OUT = REPO / "figures" / "source_data" / "figure5"
 
 PHENO = ["proliferation", "persistence", "differentiation", "protein_expression", "trafficking"]
 CELLS = [(1, "pooled"), (2, "K50"), (3, "K50")]

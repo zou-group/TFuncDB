@@ -1,15 +1,15 @@
 #!/usr/bin/env python3
-"""MAINTAINER ONLY -- regenerates figures/source_data/figure6/ from the cluster pipeline outputs.
+"""MAINTAINER ONLY -- regenerates figures/source_data/figure6/ from the pipeline outputs in maintainer/inputs/figure6/.
 
 Reviewers do not need this script: figure6.py reads only the files it writes, which are shipped in the repo.
-It needs read access to the authors' Sherlock storage ($OAK) and is kept for provenance.
+Its inputs are copies of the pipeline outputs, kept in this repository; it documents how the shipped files were made.
 
 Camera-ready Figure 6 = Figure6_Halone_v2_k200_b_bars (FuncMap = H alone, controls-revealed Liu run, k = 200),
 drawn by h_alone_figures_20261128/code/figure6_halone.py --b bars from the files below, which
 h_alone_figures_20261128/code/prepare_figure6_halone.py wrote (the E_P200 / E_R200 rows of the study metrics are
 the per-run means over the four Liu screens of Figure6_Liu_assay_k200.csv, mean and s.d. over the five runs).
 
-Inputs ($OAK/ymao/cd4_func/funcmap_camera_ready_experiment/h_alone_figures_20261128/figure6/source/)
+Inputs (figures/maintainer/inputs/figure6/, copied from the pipeline folder h_alone_figures_20261128/figure6/source/)
   Figure6_Liu_study_metrics.csv     mean and s.d. over the five runs of every method's metrics on the Liu study
   Figure6_Liu_genes.csv.gz          per-gene predictions for the four Liu screens (query genes), five runs
   Figure6_Liu_revealed_hits.csv     enriched hits that were among the revealed genes, scored at their held-out
@@ -27,14 +27,12 @@ Outputs
 """
 from __future__ import annotations
 
-import os
 from pathlib import Path
 
 import pandas as pd
 
 HERE = Path(__file__).resolve().parent.parent          # figures/
-OAK = Path(os.environ.get("OAK", "/oak/stanford/groups/jamesz"))
-SRC = OAK / "ymao/cd4_func/funcmap_camera_ready_experiment/h_alone_figures_20261128/figure6/source"
+SRC = HERE / "maintainer" / "inputs" / "figure6"
 OUT = HERE / "source_data/figure6"
 RUN = 0
 METRICS = ["E_AUROC", "signed_rho", "E_P200", "E_R200"]
@@ -62,3 +60,7 @@ def main() -> None:
     t.to_csv(OUT / "panels_cde_genes.csv.gz", index=False, compression={"method": "gzip", "mtime": 0})
 
     print("wrote", OUT / "panel_b_metrics.csv", OUT / "panels_cde_genes.csv.gz", sep="\n")
+
+
+if __name__ == "__main__":
+    main()
