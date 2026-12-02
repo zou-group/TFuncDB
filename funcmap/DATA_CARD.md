@@ -26,26 +26,28 @@ Transcriptome* (Mao et al., 2026).
 
 Both come from the audited corpus of 20 November 2026 (`corpus_2026-11-20_v1`). For that audit,
 every screen was checked against the full text and supplements of its publication. The paper's prediction
-benchmark (Figures 4 to 6) was run on these same model tables.
+benchmark (Figures 4 to 6) was run on these same model tables. The database file released here,
+`corpus_2026-12-02`, is that corpus with four corrections to its screen inventory, made after a second audit
+counted the screens of every study (see [below](#how-the-database-relates-to-the-model-tables)).
 
 ## `database/`: the curated database
 
-`corpus_2026-11-20_v1.duckdb` (78 MB). Open it with DuckDB (`pip install duckdb`):
+`corpus_2026-12-02.duckdb` (78 MB). Open it with DuckDB (`pip install duckdb`):
 
 ```python
 import duckdb
-db = duckdb.connect("database/corpus_2026-11-20_v1.duckdb", read_only=True)
+db = duckdb.connect("database/corpus_2026-12-02.duckdb", read_only=True)
 db.sql("select * from screen limit 5").df()
 ```
 
 | Table | Rows | Contents |
 |---|---|---|
 | `publication`, `study` | 57 | the source publications |
-| `screen` | 151 | one row per screen: library, perturbation type, scale. 121 are `curated`; 30 are `identified_not_curated`, with the reason in `screen_not_curated_reason` |
-| `cellular_system`, `intervention` | 151 | cells, organism, donor, antigen receptor; the perturbation |
+| `screen` | 153 | one row per screen: library, perturbation type, scale. 122 are `curated`; 31 are `identified_not_curated`, with the reason in `screen_not_curated_reason` |
+| `cellular_system`, `intervention` | 153 | cells, organism, donor, antigen receptor; the perturbation |
 | `assay_context`, `functional_assay_instance`, `phenotype_readout` | 240 | each measured readout: what was measured, how and when |
 | `target` | 60,232 | perturbed genes, with Ensembl identifiers |
-| `effect_active` (view) | 1,256,561 | the gene-level effects in use, one row per target per readout (113 screens of 38 studies) |
+| `effect_active` (view) | 1,237,673 | the gene-level effects in use, one row per target per readout (114 screens of 38 studies) |
 | `effect_observation` | 1,450,565 | every extracted effect row, including the ones retired by later curation (`effect_active` filters them out) |
 | `author_hit_definition` | 5 | each study's own hit rule, where the paper states one |
 
@@ -55,15 +57,26 @@ but empty in this release.
 
 ### How the database relates to the model tables
 
-The model tables were built from this database file (`BUILD_v1.json` records its SHA-256), keeping what
-passes the model's inclusion rules:
+The model tables were built from `corpus_2026-11-20_v1` (`BUILD_v1.json` records its SHA-256), keeping what
+passes the model's inclusion rules. `corpus_2026-12-02` differs from that file in four corrections, made on
+2 December 2026 after every study's screens were counted against its publication:
+
+- **Henriksson 2019** was one screen record holding readouts from three different mouse lines (an Il4 reporter,
+  an Il13 reporter and a Cas9 line read out by antibody staining). It is now three screens; no effect changed.
+- **Shifrut 2018**'s "integrated" record was the authors' joint re-analysis of samples already held in the
+  study's other two records. Its 18,888 effects are retired as duplicates (`effect_active` no longer returns
+  them) and the record is kept as `identified_not_curated`. The model tables still contain this readout.
+- **Dai 2023**: the reason for not curating now says that enrichment is published per crRNA and has not been
+  aggregated to genes. **Shang 2018** and **Gordon 2022**: the reason now also notes the Jurkat cell line.
+
+How the two compare:
 
 - **38 studies have effect data** in the database; **33 are in the model tables**. The other five: Fumagalli 2026,
   Gurusamy 2020 and LaFleur 2019 measured fewer than 100 genes in every readout (the model needs at least 100);
   Rathore 2026 was curated after the model's screen set was fixed; Ye 2019 has no signed effect score.
 - **19 further studies (36 screens) are catalogued without effect data**, with the reason in
   `screen_not_curated_reason` where one applies.
-- **"Screen" means different things.** In the database, a screen is one experiment of a publication (151 in
+- **"Screen" means different things.** In the database, a screen is one experiment of a publication (153 in
   total). In the model tables, a screen is one readout of one experimental arm (146). The counts are not
   comparable.
 

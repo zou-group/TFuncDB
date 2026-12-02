@@ -3,7 +3,7 @@
 Code, data and models of *Predicting T Cell Functions Beyond the Transcriptome* (Mao et al., 2026):
 
 - **A curated database** of published functional CRISPR screens in T cells, in one metadata schema. It
-  catalogues 57 studies and 151 screens, and holds 1.26 million gene-level effects from 113 screens of
+  catalogues 57 studies and 153 screens, and holds 1.24 million gene-level effects from 114 screens of
   38 studies.
 - **The curator agent**, an LLM agent that reads a paper and its supplementary tables and writes its screens
   into that schema. There is also a benchmark of the agent against a hand-curated reference.
@@ -37,7 +37,7 @@ hf download ymao17/TFuncDB --repo-type dataset --include "database/*" --local-di
 
 ```python
 import duckdb
-db = duckdb.connect("t_cell_db/database/corpus_2026-11-20_v1.duckdb", read_only=True)
+db = duckdb.connect("t_cell_db/database/corpus_2026-12-02.duckdb", read_only=True)
 db.sql("select * from screen limit 5").df()
 ```
 

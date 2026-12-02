@@ -9,7 +9,7 @@ database, downloaded into the repository folder (from the repository root):
 
 Set TFUNCDB_DB to use a copy elsewhere.
 
-Database (read-only): corpus_2026-11-20_v1.duckdb. Every effect query uses the
+Database (read-only): corpus_2026-12-02.duckdb. Every effect query uses the
 `effect_active` view (drops superseded studies and rejected / duplicate effect rows). Tables
 joined: functional_assay_instance, screen, cellular_system, intervention, assay_context,
 phenotype_readout.
@@ -43,7 +43,7 @@ import pandas as pd
 
 REPO = Path(__file__).resolve().parents[2]
 OUT = REPO / "figures" / "source_data" / "figure1"
-DB = Path(os.environ.get("TFUNCDB_DB", REPO / "t_cell_db" / "database" / "corpus_2026-11-20_v1.duckdb"))
+DB = Path(os.environ.get("TFUNCDB_DB", REPO / "t_cell_db" / "database" / "corpus_2026-12-02.duckdb"))
 SPECIES = {"NCBITaxon:9606": "Human", "NCBITaxon:10090": "Mouse", "NCBITaxon:10116": "Rat"}
 
 
