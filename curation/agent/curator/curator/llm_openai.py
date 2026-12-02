@@ -207,7 +207,8 @@ class LLMOpenAI:
                   effort: str = "high", max_tokens: int = 32000,
                   stop_when: Optional[Callable[[list[Step]], bool]] = None,
                   max_turns: int = 200, ttl: Optional[str] = None,
-                  mask: Optional[dict] = None, model: Optional[str] = None) -> Run:
+                  mask: Optional[dict] = None, model: Optional[str] = None,
+                  nudge: Optional[str] = None, max_nudges: int = 2) -> Run:
         """Responses tool loop. Tool results are returned WHOLE, as on the Anthropic path.
 
         `previous_response_id` carries the conversation server-side, so each turn sends only
@@ -232,6 +233,7 @@ class LLMOpenAI:
                       prompt_system=[self._blob("prompts", system)],
                       prompt_user=self._blob("prompts", user))
 
+        nudges = 0
         for turn in range(max_turns):
             t_turn = time.time()
             kwargs: dict[str, Any] = dict(model=mdl, instructions=system, tools=oa_tools,
@@ -276,6 +278,15 @@ class LLMOpenAI:
                 stop = getattr(resp, "status", None) or "end_turn"
                 if stop == "completed":
                     stop = "end_turn"
+                # A model that stops talking before `stop_when` is satisfied (e.g. writes its
+                # summary instead of calling `finish`) is reminded, at most `max_nudges` times.
+                if (nudge and stop == "end_turn" and stop_when and not stop_when(steps)
+                        and nudges < max_nudges):
+                    nudges += 1
+                    self._log("nudge", stage=stage, turn=turn, n=nudges)
+                    messages.append({"role": "assistant", "content": text})
+                    pending = [{"role": "user", "content": nudge}]
+                    continue
                 break
 
             pending = []

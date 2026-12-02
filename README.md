@@ -31,8 +31,8 @@ https://yuncongmao.github.io/t-cell-function-corpus-site/explore.html
 To query it yourself:
 
 ```bash
-pip install duckdb huggingface_hub
-huggingface-cli download ymao17/TFuncDB --repo-type dataset --include "database/*" --local-dir t_cell_db
+pip install --prefer-binary duckdb huggingface_hub    # --prefer-binary: older Linux has no wheel for the newest duckdb
+hf download ymao17/TFuncDB --repo-type dataset --include "database/*" --local-dir t_cell_db
 ```
 
 ```python
@@ -79,9 +79,9 @@ See [`curation/README.md`](curation/README.md) for options, cost and output.
 These commands need no API keys and no GPU:
 
 ```bash
+pip install -r figures/requirements.txt     # numpy, pandas, matplotlib
 python curation/benchmark/compare.py        # curation benchmark tables (Fig 2)
 python funcmap/benchmark/summarize.py       # prediction benchmark summary and paired tests (Figs 4–5)
-pip install -r figures/requirements.txt
 python figures/make_all.py                  # redraw Figs 1, 2, 4–6 into figures/out/
 ```
 

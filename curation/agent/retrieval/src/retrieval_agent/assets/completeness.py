@@ -17,7 +17,7 @@ from dataclasses import dataclass, field
 from typing import Iterable, Optional
 
 from .models import AssetGap, ExpectedInventory, ResearchAsset
-from .normalize import normalize_label
+from .normalize import normalize_label, parent_label
 
 # Text mentions of supplementary items: "Table S1", "Supplementary Table 2", "Data S1",
 # "Figure S3a", "Extended Data Fig 4", "Movie S2", "mmc3". A bare "Figure 3" (main figure,
@@ -34,14 +34,41 @@ _MENTION_RE = re.compile(
 
 
 def extract_label_mentions(text: str) -> set[str]:
-    """Return the set of normalized supplement labels mentioned in ``text``."""
+    """Return the set of normalized supplement labels mentioned in ``text``.
+
+    A figure-panel mention ("Extended Data Fig. 1a") counts as its whole figure ("extdatafigs1"):
+    panels are never separate files.
+    """
     out: set[str] = set()
     if not text:
         return out
     for m in _MENTION_RE.finditer(text):
         norm = normalize_label(m.group(0))
         if norm:
-            out.add(norm)
+            out.add(parent_label(norm) or norm)
+    return out
+
+
+# A figure caption at the start of a line ("Extended Data Fig. 3 | ...", "## Extended Data Fig. 6 |",
+# "Supplementary Figure 2. ...", "Figure S4: ..."). A caption in a retrieved document means the
+# figure itself is in that document: Nature-family papers print every Extended Data figure in the
+# article PDF and never offer them as separate files.
+_CAPTION_RE = re.compile(
+    r"^[\s#>*_]*(?:"
+    r"(?P<ext>extended\s+data\s+fig(?:ure)?\.?\s*)"
+    r"|(?:supp(?:l(?:ementary|emental)?)?\.?\s+fig(?:ure)?\.?\s*s?\s*)"
+    r"|(?:fig(?:ure)?\.?\s*s\s*)"
+    r")(?P<num>\d+)\s*[|:.]",
+    re.IGNORECASE | re.MULTILINE,
+)
+
+
+def embedded_figure_labels(text: str) -> set[str]:
+    """Normalized labels of supplementary / Extended Data figures whose caption appears in ``text``."""
+    out: set[str] = set()
+    for m in _CAPTION_RE.finditer(text or ""):
+        stem = "extdatafigs" if m.group("ext") else "figs"
+        out.add(f"{stem}{int(m.group('num'))}")
     return out
 
 
@@ -141,14 +168,23 @@ def _fetched_signatures(assets: Iterable[ResearchAsset]) -> tuple[set[str], set[
     return labels, types
 
 
-def compute_gaps(expected: ExpectedInventory, assets: Iterable[ResearchAsset]) -> list[AssetGap]:
-    """Return the gaps: expected labels/asset-types not present among ``assets``."""
+def compute_gaps(expected: ExpectedInventory, assets: Iterable[ResearchAsset],
+                 embedded_labels: Iterable[str] = ()) -> list[AssetGap]:
+    """Return the gaps: expected labels/asset-types not present among ``assets``.
+
+    ``embedded_labels`` are figures printed inside a retrieved document (see
+    :func:`embedded_figure_labels`); they count as present. A panel label is present when its
+    whole figure is.
+    """
     assets = list(assets)
     fetched_labels, fetched_types = _fetched_signatures(assets)
+    have = fetched_labels | set(embedded_labels)
     label_sources = _label_sources(expected)
 
     gaps: list[AssetGap] = []
-    for label in sorted(expected.expected_labels - fetched_labels):
+    for label in sorted(expected.expected_labels - have):
+        if parent_label(label) in have:
+            continue
         srcs = label_sources.get(label, [])
         # Strong sources (JATS tag / caption) missing a labelled item is high severity.
         severity = "high" if any(s in ("jats", "caption") for s in srcs) else "medium"

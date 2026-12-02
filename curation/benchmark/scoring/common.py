@@ -41,7 +41,19 @@ RUNS = WORK / "runs"
 BLIND = WORK / "blind"
 
 # Tokens that must never appear in a blinded arm's transcript. A hit discards the run.
-FORBIDDEN = (REPO.name, "groundtruth")
+# The repository's absolute path (both spellings), not its folder name: the benchmark lives in
+# `curation/`, a word that SCHEMA.md and OUTPUT_FORMAT.md use, so a folder-name token flagged every
+# run that read its own inputs.
+def _repo_paths() -> tuple:
+    forms = {str(REPO)}
+    try:
+        forms.add(str(REPO.resolve()))
+    except OSError:
+        pass
+    return tuple(sorted(forms, key=len, reverse=True))
+
+
+FORBIDDEN = (*_repo_paths(), "groundtruth")
 
 
 # --------------------------------------------------------------------------------------

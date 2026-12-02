@@ -1935,6 +1935,12 @@ def run(llm, schema, *, sources_dir: str | Path, manuscript: str | Path,
                             execute=execute, effort=effort,
                             max_tokens=int(os.environ.get("CURATOR_MAX_TOKENS", "64000")),
                             stop_when=lambda steps: state.finished,
+                            # Only `finish` ends a run successfully; a model that writes its
+                            # summary as text instead is asked once more to call it.
+                            nudge=("You ended your turn without calling a tool, so the run has not "
+                                   "finished. If the curation is complete, call `finish` now with "
+                                   "your summary and every unfilled mandatory field; otherwise "
+                                   "continue with the next tool call."),
                             ttl=cache_ttl,
                             mask=mask if mask is not None else
                             {"keep_last_turns": 3, "min_chars": 3000,

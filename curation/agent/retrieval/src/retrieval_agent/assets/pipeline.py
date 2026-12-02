@@ -30,6 +30,7 @@ from .completeness import (
     Contribution,
     build_expected_inventory,
     compute_gaps,
+    embedded_figure_labels,
     extract_label_mentions,
     manuscript_gap,
     retrieval_floor_gap,
@@ -221,13 +222,15 @@ class AssetPipeline:
             if a.local_path:
                 validate_asset(a, content_type=mime_by_path.get(a.local_path))
 
-        # 11. Expected inventory.
+        # 11. Expected inventory (+ figures printed inside a retrieved document, e.g. every
+        # Extended Data figure in a Nature article PDF, which are never separate files).
+        embedded = embedded_figure_labels(f"{corpus}\n{section_text}")
         expected = self._build_expected(jats_result, harvest_assets, corpus, section_text,
                                          data_availability, candidates)
 
         # 12. Gaps (+ explicit manuscript-presence check the per-source inventory misses, so a
         # missing full text is always flagged rather than passing as silently "complete").
-        gaps = compute_gaps(expected, assets)
+        gaps = compute_gaps(expected, assets, embedded_labels=embedded)
         require_manuscript = self.opts.get("require_manuscript", True)
         mg = manuscript_gap(assets) if require_manuscript else None
         if mg:
@@ -258,7 +261,7 @@ class AssetPipeline:
                     assets + recovered, allow_llm_type_override=self.llm.allow_type_override)
                 expected = self._build_expected(jats_result, harvest_assets, corpus, section_text,
                                                 data_availability, candidates)
-                gaps = compute_gaps(expected, assets)
+                gaps = compute_gaps(expected, assets, embedded_labels=embedded)
                 mg = manuscript_gap(assets) if require_manuscript else None
                 if mg:
                     gaps.append(mg)

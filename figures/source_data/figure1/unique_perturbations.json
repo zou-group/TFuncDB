@@ -1,11 +1,11 @@
 {
  "unique_perturbations": 109273,
  "by_type": {
+  "CRISPRa": 18735,
   "CRISPRi": 18727,
   "CRISPRn": 60110,
-  "CRISPRa": 18735,
-  "overexpression": 11601,
-  "knock-in": 100
+  "knock-in": 100,
+  "overexpression": 11601
  },
- "query": "select i.intervention_mode modality, count(distinct e.target_id) n from effect_active e join functional_assay_instance fa using (functional_assay_instance_id) join intervention i on i.intervention_id = fa.intervention_id where e.target_id is not null group by 1"
+ "query": "select i.intervention_mode modality, count(distinct e.target_id) n from effect_active e join functional_assay_instance fa using (functional_assay_instance_id) join intervention i on i.intervention_id = fa.intervention_id where e.target_id is not null group by 1 order by 1"
 }

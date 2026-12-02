@@ -31,7 +31,8 @@ from .normalize import asset_id_for, canonical_url, filename_from_url
 _SUPP_EXT = ("xlsx", "xls", "csv", "tsv", "txt", "zip", "tar", "gz", "tgz", "pdf",
              "docx", "doc", "pptx", "h5", "h5ad", "mtx", "rds", "fasta", "fastq")
 _SUPP_EXT_RE = re.compile(r"\.(" + "|".join(_SUPP_EXT) + r")(?:$|\?|#)", re.IGNORECASE)
-_SUPP_HINT_RE = re.compile(r"(supp|supplement|source[\s_-]?data|dataset|media/|/bin/)",
+# "supp(?!ort)": a publisher's "Contact us" link (support.nature.com) is not a supplement.
+_SUPP_HINT_RE = re.compile(r"(supp(?!ort)|supplement|source[\s_-]?data|dataset|media/|/bin/)",
                            re.IGNORECASE)
 _URL_RE = re.compile(r"https?://[^\s\"'<>\\]+", re.IGNORECASE)
 

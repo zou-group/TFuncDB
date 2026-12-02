@@ -4,7 +4,8 @@ Reviewers do not need this file: figures/figure1.py reads only the shipped files
 figures/source_data/figure1/. This script needs the `duckdb` Python package and the released
 database, downloaded into the repository folder (from the repository root):
 
-  huggingface-cli download ymao17/TFuncDB --repo-type dataset --include "database/*" --local-dir t_cell_db
+  pip install --prefer-binary duckdb huggingface_hub
+  hf download ymao17/TFuncDB --repo-type dataset --include "database/*" --local-dir t_cell_db
 
 Set TFUNCDB_DB to use a copy elsewhere.
 
@@ -48,7 +49,7 @@ SPECIES = {"NCBITaxon:9606": "Human", "NCBITaxon:10090": "Mouse", "NCBITaxon:101
 
 def main() -> None:
     if not DB.exists():
-        raise SystemExit(f"database not found: {DB}\nDownload it from the repository root with\n  huggingface-cli download "
+        raise SystemExit(f"database not found: {DB}\nDownload it from the repository root with\n  hf download "
                          "ymao17/TFuncDB --repo-type dataset --include 'database/*' --local-dir t_cell_db")
     OUT.mkdir(parents=True, exist_ok=True)
     con = duckdb.connect(str(DB), read_only=True)
@@ -101,7 +102,7 @@ def main() -> None:
             from effect_active e
             join functional_assay_instance fa using (functional_assay_instance_id)
             join intervention i on i.intervention_id = fa.intervention_id
-            where e.target_id is not null group by 1"""
+            where e.target_id is not null group by 1 order by 1"""
     P = con.sql(qp).df().set_index("modality").n
     json.dump({"unique_perturbations": int(P.sum()), "by_type": {k: int(v) for k, v in P.items()},
                "query": " ".join(qp.split())}, open(OUT / "unique_perturbations.json", "w"), indent=1)

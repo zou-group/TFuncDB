@@ -353,7 +353,8 @@ class LLM:
                   effort: str = "high", max_tokens: int = 32000,
                   stop_when: Optional[Callable[[list[Step]], bool]] = None,
                   max_turns: int = 200, ttl: Optional[str] = None,
-                  mask: Optional[dict] = None, model: Optional[str] = None) -> Run:
+                  mask: Optional[dict] = None, model: Optional[str] = None,
+                  nudge: Optional[str] = None, max_nudges: int = 2) -> Run:
         """Manual `while stop_reason == "tool_use"` loop.
 
         Tool results are returned WHOLE — no clipping. A tool that produces a large
@@ -375,6 +376,7 @@ class LLM:
                       prompt_user=self._blob("prompts", user))
 
         masked_total = 0
+        nudges = 0
         for turn in range(max_turns):
             t_turn = time.time()
             if mask:
@@ -426,6 +428,15 @@ class LLM:
                 break
             if msg.stop_reason != "tool_use":
                 stop = msg.stop_reason or "end_turn"
+                # A model that stops talking before `stop_when` is satisfied (e.g. writes its
+                # summary instead of calling `finish`) is reminded, at most `max_nudges` times.
+                if (nudge and stop == "end_turn" and stop_when and not stop_when(steps)
+                        and nudges < max_nudges):
+                    nudges += 1
+                    self._log("nudge", stage=stage, turn=turn, n=nudges)
+                    messages.append({"role": "assistant", "content": msg.content})
+                    messages.append({"role": "user", "content": nudge})
+                    continue
                 break
 
             messages.append({"role": "assistant", "content": msg.content})

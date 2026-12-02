@@ -19,6 +19,32 @@ from .models import (
     ResearchAsset,
     RetrievalManifest,
 )
+from .normalize import filename_from_url, normalize_filename
+
+
+def _file_key(a: ResearchAsset) -> Optional[str]:
+    return normalize_filename(filename_from_url(a.url))
+
+
+def _is_bundle(a: ResearchAsset) -> bool:
+    """A mirror's all-supplements archive (Europe PMC ``/supplementaryFiles``)."""
+    return bool(a.url and a.url.rstrip("/").endswith("/supplementaryFiles")) or any(
+        "archive_bundle" in (e.detail or "") for e in (a.evidence or []))
+
+
+def redundant_failures(assets: list[ResearchAsset], label_gaps: list[AssetGap]) -> list[ResearchAsset]:
+    """Failed downloads that lose nothing: another validated asset is the same file (a mirror
+    blocked by a captcha, say), or the failed asset is a mirror's supplement archive and every
+    expected supplement was fetched individually."""
+    have = {_file_key(a) for a in assets if a.validated is True and a.local_path}
+    have.discard(None)
+    out = []
+    for a in assets:
+        if a.validated is not False:
+            continue
+        if _file_key(a) in have or (_is_bundle(a) and not label_gaps):
+            out.append(a)
+    return out
 
 
 def compute_status(
@@ -31,8 +57,9 @@ def compute_status(
     """Derive the overall retrieval status (see docs/DESIGN.md "retrieval statuses")."""
     if not assets:
         return "failed"
-    validation_failures = sum(1 for a in assets if a.validated is False)
     label_gaps = [g for g in gaps if g.missing_label]
+    redundant = {id(a) for a in redundant_failures(assets, label_gaps)}
+    validation_failures = sum(1 for a in assets if a.validated is False and id(a) not in redundant)
     high_gaps = [g for g in gaps if g.severity == "high"]
     type_gaps = [g for g in gaps if g.missing_asset_type]
     screen_warn = bool(screen_check and screen_check.get("warnings"))
@@ -78,6 +105,14 @@ def build_manifest(
     for a in assets:
         if a.access_status in ("controlled_access", "embargoed", "requires_authorization"):
             warnings.append(f"asset '{a.label or a.accession or a.url}' is {a.access_status}")
+
+    redundant = redundant_failures(assets, [g for g in gaps if g.missing_label])
+    if redundant:
+        warnings.append(
+            f"{len(redundant)} failed download(s) ignored for status: each is a copy of a file that "
+            "was retrieved, or a mirror's supplement archive when every supplement was retrieved "
+            f"({', '.join(sorted({a.url for a in redundant if a.url})[:3])}"
+            f"{', ...' if len(redundant) > 3 else ''})")
 
     status = compute_status(assets, gaps, expected, screen_check)
 

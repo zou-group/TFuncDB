@@ -2,3 +2,4 @@
 matplotlib==3.9.2
 numpy==2.2.6
 pandas==2.2.3
+pillow==12.2.0      # newer Pillow has no wheel for older Linux (glibc 2.17); pinned so pip does not build it

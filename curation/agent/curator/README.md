@@ -34,9 +34,10 @@ curator run \
   --out        runs/carnevale
 ```
 
-With the default configuration this took 16 minutes and cost $2.26 (2026-11-29). It found the study's seven
-screens, curated six of them with 105,515 gene-level effects, and recorded the seventh as not curated with its
-reason. The study's large supplementary table is stored with Git LFS: clone with `git lfs` installed, or run
+With the default configuration a run takes about 15 minutes and costs about $2.50 ($2.26 on 2026-11-29, $2.66
+on 2026-12-01). It curates the study's six pooled screens with 105,515 gene-level effects and records the
+screens it cannot curate as not curated, each with its reason; how many of those it records varies between runs
+(one on 2026-11-29; six on 2026-12-01, including the condition-specific comparisons and the arrayed minipool). The study's large supplementary table is stored with Git LFS: clone with `git lfs` installed, or run
 `git lfs pull` (see [Troubleshooting](../../README.md#troubleshooting) in the curation README).
 
 To run and score benchmark studies in the configuration of the paper, use

@@ -47,9 +47,12 @@ _MODIFIER_TOKEN = {"sourcedata": "sourcedata", "extendeddata": "extdata"}
 _LABEL_PARSE_RE = re.compile(
     r"(?P<kind>table|tbl|dataset|data|figure|fig|movie|video|"
     r"audio|appendix|exhibit|file|mmc)\s*"
-    r"s?\s*"
-    r"(?P<num>\d+)\s*"
-    r"(?P<suffix>[a-z])?",
+    r"(?P<s>s)?\s*"
+    r"(?P<num>\d+)"
+    # A panel letter must touch the number and stand alone ("Fig. 3a"): the "d" of a link's
+    # trailing "(download XLSX)" is not a panel, so "Supplementary Table 1 (download XLSX)"
+    # stays "tables1" and matches the paper's "Supplementary Table 1".
+    r"(?P<suffix>[a-z](?![a-z]))?",
     re.IGNORECASE,
 )
 
@@ -59,12 +62,13 @@ def normalize_label(label: Optional[str]) -> Optional[str]:
 
     ``"Supplementary Table 1"`` -> ``"tables1"``; ``"Table S1"`` -> ``"tables1"``;
     ``"Data S2"`` -> ``"datas2"``; ``"Source Data Fig. 3"`` -> ``"sourcedatafigs3"``;
-    ``"Extended Data Fig 4"`` -> ``"extdatafigs4"``; ``"mmc4"`` -> ``"mmcs4"``. Returns
-    ``None`` if nothing recognizable is present.
+    ``"Extended Data Fig 4"`` -> ``"extdatafigs4"``; ``"mmc4"`` -> ``"mmcs4"``; a main
+    ``"Figure 2"`` -> ``"fig2"``. Returns ``None`` if nothing recognizable is present.
     """
     if not label:
         return None
     text = label.strip().lower()
+    supplementary = bool(_SUPP_WORD_RE.search(text))
     # Drop a leading "supplementary"/"supplemental" qualifier so it doesn't change identity.
     text = _SUPP_WORD_RE.sub(" ", text)
     text = _LABEL_NOISE_RE.sub(" ", text).strip()
@@ -85,7 +89,20 @@ def normalize_label(label: Optional[str]) -> Optional[str]:
     kind = _KIND_SYNONYMS.get(m.group("kind").lower(), m.group("kind").lower())
     num = str(int(m.group("num")))  # strip leading zeros
     suffix = (m.group("suffix") or "").lower()
+    if kind == "fig" and not (supplementary or modifier or m.group("s")):
+        # A plain "Figure 1" is the main figure: keep it apart from "Supplementary Figure 1"
+        # ("figs1"), otherwise dedup merges the two files and the gap check confuses them.
+        return f"fig{num}{suffix}"
     return f"{modifier}{kind}s{num}{suffix}"
+
+
+_PANEL_RE = re.compile(r"^(.*figs?\d+)[a-z]$")
+
+
+def parent_label(label: Optional[str]) -> Optional[str]:
+    """The whole-figure label for a panel label (``"extdatafigs1a"`` -> ``"extdatafigs1"``), else None."""
+    m = _PANEL_RE.match(label or "")
+    return m.group(1) if m else None
 
 
 _FNAME_NOISE_RE = re.compile(r"[\s._\-]+")
