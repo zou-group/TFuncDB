@@ -1,6 +1,6 @@
 """Figure 1 — the T-cell functional-screen corpus.
 
-Redraws the camera-ready Figure 1 (pipeline version "Figure1_audit_v7") from the tables in
+Redraws the camera-ready Figure 1 (pipeline version "Figure1_audit_v8", database corpus_2026-12-02) from the tables in
 figures/source_data/figure1/. Nothing is read from outside the repository.
 
   a  a gene x assay slice of the corpus (effect heatmap) and the record card of one highlighted
