@@ -12,7 +12,7 @@ python figures/figure4.py --out DIR # one figure
 | Figure | Script | Data read |
 |---|---|---|
 | 1 Corpus overview | `figure1.py` | `source_data/figure1/` (aggregates of the curated database) |
-| 2c–d T-Cell Curator benchmark | `figure2.py` | `source_data/figure2/panel_c.csv`, `panel_d.csv` (plotted values) and `per_study.csv` (the per-study values they come from); built from `../curation/benchmark/published/figure2_per_study.json` with `../curation/benchmark/compare.py` |
+| 2c–d T cell Curator benchmark | `figure2.py` | `source_data/figure2/panel_c.csv`, `panel_d.csv` (plotted values) and `per_study.csv` (the per-study values they come from); built from `../curation/benchmark/published/figure2_per_study.json` with `../curation/benchmark/compare.py` |
 | 4 FuncMap benchmark, effects and hits | `figure4.py` | `source_data/figure4/{summary,runs,paired}.csv` (bar values, per-run means, paired tests; the `overall` rows of `../funcmap/benchmark/results/summary/`) |
 | 5 FuncMap benchmark, directional hits | `figure5.py` | `../funcmap/benchmark/results/summary/{summary,paired}.csv` (rows `figure == "directional"`: `AUROC`, `P_at_200`, `recall_at_200`); `source_data/figure5/panel_d_phenotype.csv` (FuncMap by phenotype category) |
 | 6b–e Liu in vivo screens | `figure6.py` | `source_data/figure6/panel_b_metrics.csv` (b: AUROC, Spearman ρ, precision@200, recall@200); `source_data/figure6/panels_cde_genes.csv.gz` (c-e: run 0 per-gene FuncMap scores, plus the revealed enriched hits at their held-out percentile) |

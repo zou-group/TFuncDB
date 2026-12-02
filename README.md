@@ -3,8 +3,9 @@
 Code, data and models of *Predicting T Cell Functions Beyond the Transcriptome* (Mao et al., 2026):
 
 - **A curated database** of published functional CRISPR screens in T cells, in one metadata schema. It
-  catalogues 57 studies and 153 screens, and holds 1.24 million gene-level effects from 114 screens of
-  38 studies.
+  catalogues 49 studies and 137 screen records, and holds 1.24 million gene-level effects from 114 screen
+  records of 38 studies (93 screens when counted with the schema's definition of a screen; Supplementary
+  Table 4 of the paper).
 - **The curator agent**, an LLM agent that reads a paper and its supplementary tables and writes its screens
   into that schema. There is also a benchmark of the agent against a hand-curated reference.
 - **FuncMap**, a model that predicts the outcome of a pooled T-cell screen, for every gene, from as few as ten

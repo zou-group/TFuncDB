@@ -42,8 +42,8 @@ db.sql("select * from screen limit 5").df()
 
 | Table | Rows | Contents |
 |---|---|---|
-| `publication`, `study` | 57 | the source publications |
-| `screen` | 153 | one row per screen: library, perturbation type, scale. 122 are `curated`; 31 are `identified_not_curated`, with the reason in `screen_not_curated_reason` |
+| `publication`, `study` | 57 | the source publications: 49 current studies, plus 8 duplicate records of those studies (empty shells or copies of another record, kept for lineage; `study.superseded_by` names the record each defers to) |
+| `screen` | 153 | one row per screen record: library, perturbation type, scale. 137 belong to the 49 current studies (114 `curated`, 23 `identified_not_curated` with the reason in `screen_not_curated_reason`); 16 belong to the 8 superseded study records |
 | `cellular_system`, `intervention` | 153 | cells, organism, donor, antigen receptor; the perturbation |
 | `assay_context`, `functional_assay_instance`, `phenotype_readout` | 240 | each measured readout: what was measured, how and when |
 | `target` | 60,232 | perturbed genes, with Ensembl identifiers |
@@ -74,11 +74,13 @@ How the two compare:
 - **38 studies have effect data** in the database; **33 are in the model tables**. The other five: Fumagalli 2026,
   Gurusamy 2020 and LaFleur 2019 measured fewer than 100 genes in every readout (the model needs at least 100);
   Rathore 2026 was curated after the model's screen set was fixed; Ye 2019 has no signed effect score.
-- **19 further studies (36 screens) are catalogued without effect data**, with the reason in
-  `screen_not_curated_reason` where one applies.
-- **"Screen" means different things.** In the database, a screen is one experiment of a publication (153 in
-  total). In the model tables, a screen is one readout of one experimental arm (146). The counts are not
-  comparable.
+- **11 further studies (20 screens) are catalogued without effect data**, with the reason in
+  `screen_not_curated_reason`. Three more screens without effect data belong to studies that have some.
+- **"Screen" means different things.** In the database, a screen record is one experiment of a publication
+  (137 for the current studies; 114 with effect data). Counted with the schema's definition of a screen (one
+  library in one cellular system with one intervention), those 114 records are 93 screens (Supplementary
+  Table 4 of the paper). In the model tables, a screen is one readout of one experimental arm (146). The
+  counts are not comparable.
 
 ## Model tables
 

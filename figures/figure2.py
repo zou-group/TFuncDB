@@ -1,9 +1,9 @@
-"""Figure 2 -- T-Cell Curator benchmark against general-purpose agents: panels c and d.
+"""Figure 2 -- T cell Curator benchmark against general-purpose agents: panels c and d.
 
 Panels a and b of the paper (pipeline schematics) are artwork and are not part of this repository.
 Page: 180 x 54 mm (the bottom row of the published 180 x 170 mm figure; panel letters as in the paper).
 
-  c     Pooled performance of T-Cell Curator, Claude Opus 4.8 and GPT-5.5 on the 10-study
+  c     Pooled performance of T cell Curator, Claude Opus 4.8 and GPT-5.5 on the 10-study
         benchmark, with 95% cluster-bootstrap intervals over studies (10,000 resamples).
   d     Paired differences, Curator minus each baseline: point = pooled difference,
         line = 95% cluster-bootstrap interval; right column = exact one-sided Wilcoxon
