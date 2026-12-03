@@ -24,12 +24,6 @@ This repository holds two things:
 Code and usage: the `TFuncDB` GitHub repository. Paper: *Predicting T Cell Functions Beyond the
 Transcriptome* (Mao et al., 2026).
 
-Both come from the audited corpus of 20 November 2026 (`corpus_2026-11-20_v1`). For that audit,
-every screen was checked against the full text and supplements of its publication. The paper's prediction
-benchmark (Figures 4 to 6) was run on these same model tables. The database file released here,
-`corpus_2026-12-02`, is that corpus with four corrections to its screen inventory, made after a second audit
-counted the screens of every study (see [below](#how-the-database-relates-to-the-model-tables)).
-
 ## `database/`: the curated database
 
 `corpus_2026-12-02.duckdb` (78 MB). Open it with DuckDB (`pip install duckdb`):
@@ -51,23 +45,10 @@ db.sql("select * from screen limit 5").df()
 | `effect_observation` | 1,450,565 | every extracted effect row, including the ones retired by later curation (`effect_active` filters them out) |
 | `author_hit_definition` | 5 | each study's own hit rule, where the paper states one |
 
-`author_hit_patch_audit` and `blaeschke_backfill_log` record two curation fixes. The `addgene_*`,
-`perturbation_reagent`, `plasmid_design_evidence` and `statistical_contrast` tables are part of the schema
-but empty in this release.
-
 ### How the database relates to the model tables
 
 The model tables were built from `corpus_2026-11-20_v1` (`BUILD_v1.json` records its SHA-256), keeping what
-passes the model's inclusion rules. `corpus_2026-12-02` differs from that file in four corrections, made on
-2 December 2026 after every study's screens were counted against its publication:
-
-- **Henriksson 2019** was one screen record holding readouts from three different mouse lines (an Il4 reporter,
-  an Il13 reporter and a Cas9 line read out by antibody staining). It is now three screens; no effect changed.
-- **Shifrut 2018**'s "integrated" record was the authors' joint re-analysis of samples already held in the
-  study's other two records. Its 18,888 effects are retired as duplicates (`effect_active` no longer returns
-  them) and the record is kept as `identified_not_curated`. The model tables still contain this readout.
-- **Dai 2023**: the reason for not curating now says that enrichment is published per crRNA and has not been
-  aggregated to genes. **Shang 2018** and **Gordon 2022**: the reason now also notes the Jurkat cell line.
+passes the model's inclusion rules.
 
 How the two compare:
 

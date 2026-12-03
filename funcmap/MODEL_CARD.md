@@ -43,9 +43,6 @@ The pretrained base model is not included. The `sdm` package downloads `nvidia/K
   - depleted-hit score = −q05
   - hit score in either direction = max(q95, −q05) + 0.25 · w
 
-  The weight 0.25 of the width term was chosen with pre-registered criteria on 20 studies, excluding Liu 2026,
-  the in vivo study of the paper's Figure 6.
-
 ## Training
 
 - **Data.** 146 pooled functional screens in T cells from 33 published studies (95 human, 40 mouse, 11 rat),
@@ -81,8 +78,6 @@ separately with the scores above.
 ## Intended use and limits
 
 - Prioritising genes for follow-up in pooled T-cell screens, from a pilot or a partial screen.
-- The scores rank genes within one screen. They are not probabilities and carry no significance threshold.
-- The 90% interval was about right in the benchmark with 50 or more measured genes, and too narrow with 10.
 - The corpus is T-cell screens, mostly CRISPR knockout. Other cell types, and readouts unlike any in the
   corpus, are outside what the model has seen. Gain-of-function screens (CRISPRa, knock-in, overexpression)
   are accepted but were predicted close to chance in the benchmark.
