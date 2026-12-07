@@ -94,7 +94,7 @@ To rerun the curation benchmark itself (API calls, about $2 per study):
 
 | What | Where | Size |
 |---|---|---|
-| Curated database (DuckDB) | Hugging Face dataset [`ymao17/TFuncDB`](https://huggingface.co/datasets/ymao17/TFuncDB), folder `database/` | 78 MB |
+| Curated database (DuckDB) | Hugging Face dataset [`ymao17/TFuncDB`](https://huggingface.co/datasets/ymao17/TFuncDB), folder `database/` | 57 MB |
 | FuncMap model tables: screens, gene features | the same dataset repo, folders `corpus/` and `features/` | 1.1 GB |
 | FuncMap weights (H) | Hugging Face model [`ymao17/funcmap`](https://huggingface.co/ymao17/funcmap) | 75 MB |
 

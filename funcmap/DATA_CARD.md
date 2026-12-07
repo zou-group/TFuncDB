@@ -26,7 +26,7 @@ Transcriptome* (Mao et al., 2026).
 
 ## `database/`: the curated database
 
-`corpus_2026-12-02.duckdb` (78 MB). Open it with DuckDB (`pip install duckdb`):
+`corpus_2026-12-02.duckdb` (57 MB). Open it with DuckDB (`pip install duckdb`):
 
 ```python
 import duckdb
