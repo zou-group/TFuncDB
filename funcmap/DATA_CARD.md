@@ -73,7 +73,7 @@ How the two compare:
 | Genes | 26,590 identifiers (uppercased gene symbol, shared across species), 26,580 of them measured in at least one screen |
 
 `funcmap download` places these files under one folder. `MANIFEST.json` lists every file with its size and
-SHA-256, and `BUILD_AUDITFIX.json` records how they were built.
+SHA-256, and `BUILD_v1.json` records how they were built.
 
 ### `corpus/`: the screens
 
