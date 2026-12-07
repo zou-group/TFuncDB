@@ -102,10 +102,6 @@ To rerun the curation benchmark itself (API calls, about $2 per study):
 NVIDIA Kumo Tabular, downloads on first use. The data card (`funcmap/DATA_CARD.md`) and the model card
 (`funcmap/MODEL_CARD.md`) are the READMEs of the two Hugging Face repositories.
 
-The database and the model tables are the audited corpus of 20 November 2026. For that audit, every screen was
-checked against the full text and supplements of its publication. Figures 4–6 were computed on these tables, and
-the released weights were trained on them.
-
 ## Citation
 
 > Mao, Y., Dann, E., Zou, J., Zhang, H., Wu, S., Lee, B. S., Hartman, A., Choi, Y., Marson, A.,

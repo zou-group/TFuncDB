@@ -161,8 +161,8 @@ copies; how the public scripts were checked against those:
 - **H.** Both scripts print the same training and inner-validation split and the same step-0 validation
   (Spearman 0.15174, AUROC 0.78186). A training-step comparison of the two needs an 80 GB GPU and was not run.
 
-The released weights were trained on an NVIDIA A100 80GB with these scripts, on the audited database of the
-release. The stages were run as the separate commands below, which is what `training/train.py` runs:
+The released weights were trained on an NVIDIA A100 80GB with these scripts. The stages were run as the
+separate commands below, which is what `training/train.py` runs:
 
 ```bash
 python training/train_h.py --out runs --top 6

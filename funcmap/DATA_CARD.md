@@ -47,8 +47,7 @@ db.sql("select * from screen limit 5").df()
 
 ### How the database relates to the model tables
 
-The model tables were built from `corpus_2026-11-20_v1` (`BUILD_v1.json` records its SHA-256), keeping what
-passes the model's inclusion rules.
+The model tables hold what passes the model's inclusion rules.
 
 How the two compare:
 
@@ -74,7 +73,7 @@ How the two compare:
 | Genes | 26,590 identifiers (uppercased gene symbol, shared across species), 26,580 of them measured in at least one screen |
 
 `funcmap download` places these files under one folder. `MANIFEST.json` lists every file with its size and
-SHA-256, and `BUILD_v1.json` records how they were built from the database.
+SHA-256, and `BUILD_AUDITFIX.json` records how they were built.
 
 ### `corpus/`: the screens
 
@@ -152,7 +151,7 @@ Every value in `corpus/` comes from one of these studies. Please cite the origin
 | Knudsen 2025 | 6 | human | [10.1038/s41586-025-09489-8](https://doi.org/10.1038/s41586-025-09489-8) |
 | Kumar 2021 | 1 | mouse | [10.1158/2159-8290.CD-20-1144](https://doi.org/10.1158/2159-8290.CD-20-1144) |
 | Legut 2022 | 1 | human | [10.1038/s41586-022-04494-7](https://doi.org/10.1038/s41586-022-04494-7) |
-| Lin 2024 | 3 | mouse | [10.1016/j.ccell.2024.02.006](https://doi.org/10.1016/j.ccell.2024.02.006) |
+| Lin 2024 | 3 | mouse | [10.1016/j.ccell.2024.02.016](https://doi.org/10.1016/j.ccell.2024.02.016) |
 | Liu 2026 | 4 | human | [10.1038/s41586-026-10906-9](https://doi.org/10.1038/s41586-026-10906-9) |
 | Long 2021 | 4 | mouse | [10.1038/s41586-021-04109-7](https://doi.org/10.1038/s41586-021-04109-7) |
 | Loo 2020 | 2 | mouse | [10.1016/j.immuni.2020.07.010](https://doi.org/10.1016/j.immuni.2020.07.010) |

@@ -47,8 +47,7 @@ The pretrained base model is not included. The `sdm` package downloads `nvidia/K
 
 - **Data.** 146 pooled functional screens in T cells from 33 published studies (95 human, 40 mouse, 11 rat),
   1.24 million gene-by-screen effects, harmonised so that a positive value means the gene promotes the readout.
-  The database is released with the model. It is the audited corpus of 20 November 2026, and the paper's
-  benchmark (Figures 4 to 6) was run on the same tables.
+  The model tables are released with the model.
 - **H.** Trained with a quantile (pinball) loss on episodes that sample a screen, 10 to 1,000 of its genes as
   measured genes and up to 512 others as queries, with prior data restricted to other studies. The
   configuration (16-point fractional-factorial search) and the stopping step were selected on held-out

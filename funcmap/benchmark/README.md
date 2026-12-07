@@ -3,8 +3,7 @@
 Scores of the paper's benchmark (Figures 4 and 5): FuncMap and nine comparison methods, three tasks, five
 runs. Each run re-draws the measured genes; every study is predicted by a model that never saw it.
 
-The scores were computed on the audited database of 20 November 2026, the same tables as the released
-weights, and are the numbers in the paper's figures.
+The scores are the numbers in the paper's figures.
 
 | Path | Contents |
 |---|---|
