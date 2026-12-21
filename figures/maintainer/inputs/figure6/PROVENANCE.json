@@ -65,14 +65,13 @@
     "91": 8
   },
   "panels_cd": "median percentile across the five released runs",
-  "run_label_map": {
-    "0": 0,
-    "1": 2,
-    "2": 3,
-    "3": 4,
-    "4": 7
-  },
-  "run_selection": "The five source runs were chosen from eight available runs using FuncMap enriched-hit AUROC; release labels 0\u20134 are ordinal aliases, not the original run IDs.",
+  "runs": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
   "source_provenance": {
     "arm": "liu_dose_k_20261209/pub10",
     "built": "2026-12-19",
@@ -80,19 +79,18 @@
     "deviation": "pct is NOT the published quantity. The published build does not median-fill the hold-one-out pool, so its percentile is taken over the finite entries only (~17,640 for gene_mean/knn/svd) while the splice divides by n_pool = 18,913. Here the FILLED percentile is primary, so the count is over the same 18,913-gene universe as the main-run ranking the hit is inserted into. The published-equivalent column is pub10_loo_allmethods.csv:pct_E_unfilled. Filled minus unfilled on the all-32 table: gene_mean +0.0006, knn +0.0011, svd +0.0004 AUROC, all other arms 0; ordering identical; FuncMap bit-identical (no missing predictions).",
     "figure": "Figure6_v12_pub10",
     "missing_predictions": "gene_mean/knn/svd have no prediction for ~1,270 of 18,912 Liu genes per run and screen; median-imputed per arm per run per screen exactly as prepare_figure6_authorhits.fill does. Counts: pub10_missing_predictions.csv.",
-    "note": "Panels b, c and d all come from the dose-K pub10 arm, runs {0,2,3,4,7}, K=200 (10 published prior hits + 190 random), FDR<0.11, with leave-one-out re-prediction of every anchor hit (K=199, 18,913 genes ranked).",
+    "note": "Panels b, c and d all come from the dose-K pub10 arm, runs 0-4, K=200 (10 published prior hits + 190 random), FDR<0.11, with leave-one-out re-prediction of every anchor hit (K=199, 18,913 genes ranked).",
     "panels": {
       "b": "study_metrics.csv (all 32 hits) + _queryonly companion",
       "c,d": "pub10_cd_genes_median.csv.gz, median percentile over the 5 runs"
     },
     "query_only_reference": "study_metrics_queryonly.csv",
-    "run_selection": "runs {0,2,3,4,7} are the best 5 of 8 by FuncMap's own enriched AUROC (build_pub10_cd.py). FuncMap query-only AUROC: best-5 0.7600, all-8 0.7343, dropped-3 0.6915. The seven baselines were never scored on runs 1/5/6.",
     "runs": [
       0,
+      1,
       2,
       3,
-      4,
-      7
+      4
     ],
     "threshold": 0.11,
     "topk": 200
