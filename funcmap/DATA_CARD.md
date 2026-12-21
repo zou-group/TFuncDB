@@ -21,7 +21,7 @@ This repository holds two things:
   33 published studies, harmonised to one table of gene-by-screen effects, plus the gene features the model
   uses.
 
-Code and usage: the `TFuncDB` GitHub repository. Paper: *Predicting T Cell Functions Beyond the
+Code and usage: the `TFuncDB` GitHub repository. Paper: *Predicting T Cell Function Beyond the
 Transcriptome* (Mao et al., 2026).
 
 ## `database/`: the curated database
@@ -59,7 +59,7 @@ How the two compare:
 - **"Screen" means different things.** In the database, a screen record is one experiment of a publication
   (137 for the current studies; 114 with effect data). Counted with the schema's definition of a screen (one
   library in one cellular system with one intervention), those 114 records are 93 screens (Supplementary
-  Table 4 of the paper). In the model tables, a screen is one readout of one experimental arm (146). The
+  Table 5 of the paper). In the model tables, a screen is one readout of one experimental arm (146). The
   counts are not comparable.
 
 ## Model tables
@@ -188,7 +188,7 @@ database (see [Citation](#citation)).
 
 ```bibtex
 @article{mao2026tcellfunction,
-  title  = {Predicting T Cell Functions Beyond the Transcriptome},
+  title  = {Predicting T Cell Function Beyond the Transcriptome},
   author = {Mao, Yuncong and Dann, Emma and Zou, Jiaru and Zhang, Harrison and Wu, Sean and
             Lee, Bum Seok and Hartman, Austin and Choi, Yejin and Marson, Alexander and
             Roth, Theo and Zou, James},

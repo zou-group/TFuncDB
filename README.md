@@ -1,6 +1,6 @@
 # TFuncDB
 
-Code, data and models of *Predicting T Cell Functions Beyond the Transcriptome* (Mao et al., 2026):
+Code, data and models of *Predicting T Cell Function Beyond the Transcriptome* (Mao et al., 2026):
 
 - **A curated database** of published functional CRISPR screens in T cells, in one metadata schema. It
   catalogues 49 studies and 137 screen records, and holds 1.24 million gene-level effects from 114 screen
@@ -105,7 +105,7 @@ NVIDIA Kumo Tabular, downloads on first use. The data card (`funcmap/DATA_CARD.m
 ## Citation
 
 > Mao, Y., Dann, E., Zou, J., Zhang, H., Wu, S., Lee, B. S., Hartman, A., Choi, Y., Marson, A.,
-> Roth, T. & Zou, J. Predicting T Cell Functions Beyond the Transcriptome. Preprint (2026).
+> Roth, T. & Zou, J. Predicting T Cell Function Beyond the Transcriptome. Preprint (2026).
 
 Please also cite the original studies when you use their data; the data card lists them with DOIs.
 

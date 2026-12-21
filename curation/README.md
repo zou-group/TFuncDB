@@ -293,11 +293,11 @@ Run outputs and databases are not included.
 If you use the schema, the agent or the benchmark, please cite:
 
 > Mao, Y., Dann, E., Zou, J., Zhang, H., Wu, S., Lee, B. S., Hartman, A., Choi, Y., Marson, A.,
-> Roth, T. & Zou, J. Predicting T Cell Functions Beyond the Transcriptome. Preprint (2026).
+> Roth, T. & Zou, J. Predicting T Cell Function Beyond the Transcriptome. Preprint (2026).
 
 ```bibtex
 @article{mao2026tcellfunction,
-  title  = {Predicting T Cell Functions Beyond the Transcriptome},
+  title  = {Predicting T Cell Function Beyond the Transcriptome},
   author = {Mao, Yuncong and Dann, Emma and Zou, Jiaru and Zhang, Harrison and Wu, Sean and
             Lee, Bum Seok and Hartman, Austin and Choi, Yejin and Marson, Alexander and
             Roth, Theo and Zou, James},

@@ -18,7 +18,7 @@ tags:
 FuncMap predicts the outcome of a pooled genetic screen in T cells from a few measured genes. Given a
 description of the screen and the measured effect of at least ten genes, it returns for every other gene a
 predicted effect with a 90% interval, and hit scores for enriched and depleted hits. Code and usage: the `TFuncDB` GitHub repository. Paper: *Predicting
-T Cell Functions Beyond the Transcriptome* (Mao et al., 2026).
+T Cell Function Beyond the Transcriptome* (Mao et al., 2026).
 
 ## What is in this repository
 
@@ -93,7 +93,7 @@ OpenMDW 1.1, from NVIDIA. The text encoder `NeuML/pubmedbert-base-embeddings` is
 
 ```bibtex
 @article{mao2026tcellfunction,
-  title  = {Predicting T Cell Functions Beyond the Transcriptome},
+  title  = {Predicting T Cell Function Beyond the Transcriptome},
   author = {Mao, Yuncong and Dann, Emma and Zou, Jiaru and Zhang, Harrison and Wu, Sean and
             Lee, Bum Seok and Hartman, Austin and Choi, Yejin and Marson, Alexander and
             Roth, Theo and Zou, James},
