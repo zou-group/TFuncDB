@@ -1,161 +1,161 @@
 repeat,screen,assay,gene,role,control,log2fc,funcmap_enriched_score,rank,n_ranked,percentile,tier
-0,66,IFN-gamma high vs low,CBLB,anchor_loo,1,0.5219,7.906862,1,18913,1,top 1%
-0,66,IFN-gamma high vs low,RASA2,anchor_loo,1,0.51143,5.703817,4,18913,0.9998414,top 1%
-0,66,IFN-gamma high vs low,DGKZ,anchor_loo,1,0.5176,4.826968,13,18913,0.9993655,top 1%
-0,66,IFN-gamma high vs low,TNFAIP3,anchor_loo,1,0.55925,4.227279,23,18913,0.9988368,top 1%
-0,66,IFN-gamma high vs low,GNA13,query,0,0.4094,4.053313,41,18912,0.9978849,top 1%
-0,66,IFN-gamma high vs low,STUB1,query,0,0.47269,3.27462,215,18912,0.9886844,top 1-10%
-0,66,IFN-gamma high vs low,SPTLC2,query,0,0.75091,2.797861,756,18912,0.9600783,top 1-10%
-0,66,IFN-gamma high vs low,STT3B,query,0,0.66325,2.507131,1946,18912,0.8971552,below top 10%
-0,66,IFN-gamma high vs low,GNAS,query,0,0.51041,2.387528,2907,18912,0.8463409,below top 10%
-0,66,IFN-gamma high vs low,PPIAL4D,query,0,0.49167,2.03686,9015,18912,0.5233714,below top 10%
-0,66,IFN-gamma high vs low,LRIG3,query,0,0.42535,1.964379,11020,18912,0.4173541,below top 10%
-0,66,IFN-gamma high vs low,FAM76A,query,0,0.35496,1.897159,12896,18912,0.3181578,below top 10%
-0,91,spleen abundance,ATXN7L3,query,0,0.82876,3.895031,16,18912,0.9992069,top 1%
-0,91,spleen abundance,CIC,query,0,1.0564,3.013757,116,18912,0.9939192,top 1%
-0,91,spleen abundance,TNFAIP3,anchor_loo,1,0.72703,2.470711,160,18913,0.9915931,top 1%
-0,91,spleen abundance,USP22,query,0,0.96768,2.840443,189,18912,0.9900592,top 1%
-0,91,spleen abundance,MEF2D,query,0,0.34414,2.708802,291,18912,0.9846658,top 1-10%
-0,91,spleen abundance,PIK3CD,query,0,0.94463,2.206413,2107,18912,0.8886421,below top 10%
-0,91,spleen abundance,SBNO2,query,0,0.99687,2.001291,5657,18912,0.7009306,below top 10%
-0,91,spleen abundance,MAPK14,query,0,0.53626,1.793944,10537,18912,0.4428934,below top 10%
-0,100,tumor abundance,ZC3H12A,anchor_loo,1,0.36387,4.95544,4,18913,0.9998414,top 1%
-0,100,tumor abundance,SOCS1,query,0,0.70027,4.475496,5,18912,0.9997885,top 1%
-0,100,tumor abundance,TNFAIP3,anchor_loo,1,0.58172,2.352873,120,18913,0.993708,top 1%
-0,100,tumor abundance,GNA13,query,0,0.41895,2.561554,121,18912,0.9936548,top 1%
-0,100,tumor abundance,SATB1,query,0,0.60083,2.241235,470,18912,0.9752009,top 1-10%
-0,100,tumor abundance,NR1H2,query,0,0.46843,2.11989,902,18912,0.9523583,top 1-10%
-0,100,tumor abundance,PTGER4,query,0,0.5122,1.992537,1740,18912,0.9080478,top 1-10%
-0,100,tumor abundance,DUSP9,query,0,0.48124,1.939133,2333,18912,0.876692,below top 10%
-0,100,tumor abundance,RBFOX2,query,0,0.47858,1.902193,2848,18912,0.8494607,below top 10%
-0,100,tumor abundance,P2RY8,query,0,0.71815,1.826224,4245,18912,0.7755922,below top 10%
-0,100,tumor abundance,ADPRHL1,anchor_loo,0,0.58415,1.742412,5836,18913,0.691482,below top 10%
-0,100,tumor abundance,FAM3A,query,0,0.67686,1.537599,13152,18912,0.3046214,below top 10%
-1,66,IFN-gamma high vs low,CBLB,anchor_loo,1,0.5219,7.132798,1,18913,1,top 1%
-1,66,IFN-gamma high vs low,RASA2,anchor_loo,1,0.51143,5.011191,6,18913,0.9997356,top 1%
-1,66,IFN-gamma high vs low,DGKZ,anchor_loo,1,0.5176,4.868835,7,18913,0.9996828,top 1%
-1,66,IFN-gamma high vs low,TNFAIP3,anchor_loo,1,0.55925,3.778691,30,18913,0.9984667,top 1%
-1,66,IFN-gamma high vs low,GNA13,query,0,0.4094,3.764254,61,18912,0.9968274,top 1%
-1,66,IFN-gamma high vs low,STT3B,query,0,0.66325,2.811983,593,18912,0.9686971,top 1-10%
-1,66,IFN-gamma high vs low,STUB1,query,0,0.47269,2.450017,2113,18912,0.8883249,below top 10%
-1,66,IFN-gamma high vs low,PPIAL4D,query,0,0.49167,2.429283,2269,18912,0.8800761,below top 10%
-1,66,IFN-gamma high vs low,SPTLC2,query,0,0.75091,2.29584,3634,18912,0.8078997,below top 10%
-1,66,IFN-gamma high vs low,LRIG3,query,0,0.42535,2.02559,8123,18912,0.5705372,below top 10%
-1,66,IFN-gamma high vs low,GNAS,query,0,0.51041,1.915549,10437,18912,0.448181,below top 10%
-1,66,IFN-gamma high vs low,FAM76A,query,0,0.35496,1.757615,13801,18912,0.2703046,below top 10%
-1,91,spleen abundance,USP22,query,0,0.96768,3.444894,12,18912,0.9994184,top 1%
-1,91,spleen abundance,ATXN7L3,query,0,0.82876,3.073059,34,18912,0.9982551,top 1%
-1,91,spleen abundance,MEF2D,query,0,0.34414,3.056776,37,18912,0.9980964,top 1%
-1,91,spleen abundance,TNFAIP3,anchor_loo,1,0.72703,2.338745,67,18913,0.9965103,top 1%
-1,91,spleen abundance,CIC,query,0,1.0564,2.563381,191,18912,0.9899535,top 1-10%
-1,91,spleen abundance,SBNO2,query,0,0.99687,2.031548,8566,18912,0.5471129,below top 10%
-1,91,spleen abundance,MAPK14,query,0,0.53626,1.950657,12957,18912,0.3149323,below top 10%
-1,91,spleen abundance,PIK3CD,query,0,0.94463,1.609254,16795,18912,0.1119924,below top 10%
-1,100,tumor abundance,SOCS1,query,0,0.70027,4.169213,1,18912,1,top 1%
-1,100,tumor abundance,ZC3H12A,anchor_loo,1,0.36387,3.449345,4,18913,0.9998414,top 1%
-1,100,tumor abundance,GNA13,query,0,0.41895,2.67833,17,18912,0.999154,top 1%
-1,100,tumor abundance,TNFAIP3,anchor_loo,1,0.58172,2.037677,247,18913,0.9869931,top 1-10%
-1,100,tumor abundance,NR1H2,query,0,0.46843,2.121347,274,18912,0.9855647,top 1-10%
-1,100,tumor abundance,DUSP9,query,0,0.48124,1.945712,1783,18912,0.9057741,top 1-10%
-1,100,tumor abundance,RBFOX2,query,0,0.47858,1.670614,7582,18912,0.5991434,below top 10%
-1,100,tumor abundance,PTGER4,query,0,0.5122,1.657987,7935,18912,0.580478,below top 10%
-1,100,tumor abundance,SATB1,query,0,0.60083,1.644449,8395,18912,0.5561548,below top 10%
-1,100,tumor abundance,FAM3A,query,0,0.67686,1.557301,10965,18912,0.4202623,below top 10%
-1,100,tumor abundance,ADPRHL1,query,0,0.58415,1.527282,11734,18912,0.3796003,below top 10%
-1,100,tumor abundance,P2RY8,query,0,0.71815,1.470077,12988,18912,0.3132931,below top 10%
-2,66,IFN-gamma high vs low,CBLB,anchor_loo,1,0.5219,7.21254,1,18913,1,top 1%
-2,66,IFN-gamma high vs low,RASA2,anchor_loo,1,0.51143,4.907805,7,18913,0.9996828,top 1%
-2,66,IFN-gamma high vs low,DGKZ,anchor_loo,1,0.5176,4.547256,17,18913,0.999154,top 1%
-2,66,IFN-gamma high vs low,GNA13,query,0,0.4094,3.69364,92,18912,0.9951882,top 1%
-2,66,IFN-gamma high vs low,TNFAIP3,anchor_loo,1,0.55925,3.349273,123,18913,0.9935494,top 1%
-2,66,IFN-gamma high vs low,STUB1,query,0,0.47269,2.802074,1107,18912,0.9415186,top 1-10%
-2,66,IFN-gamma high vs low,GNAS,query,0,0.51041,2.545836,2838,18912,0.8499894,below top 10%
-2,66,IFN-gamma high vs low,LRIG3,query,0,0.42535,2.456316,4717,18912,0.7506345,below top 10%
-2,66,IFN-gamma high vs low,FAM76A,query,0,0.35496,2.327754,6435,18912,0.6597927,below top 10%
-2,66,IFN-gamma high vs low,PPIAL4D,anchor_loo,0,0.49167,2.056837,11094,18913,0.4134722,below top 10%
-2,66,IFN-gamma high vs low,STT3B,query,0,0.66325,1.840333,15499,18912,0.1805203,below top 10%
-2,66,IFN-gamma high vs low,SPTLC2,query,0,0.75091,1.551372,18447,18912,0.02464044,below top 10%
-2,91,spleen abundance,USP22,query,0,0.96768,3.16244,73,18912,0.9961929,top 1%
-2,91,spleen abundance,ATXN7L3,query,0,0.82876,3.001069,124,18912,0.9934962,top 1%
-2,91,spleen abundance,SBNO2,query,0,0.99687,2.340173,1975,18912,0.8956218,below top 10%
-2,91,spleen abundance,MEF2D,query,0,0.34414,2.316333,2953,18912,0.8439086,below top 10%
-2,91,spleen abundance,MAPK14,query,0,0.53626,2.204744,4349,18912,0.7700931,below top 10%
-2,91,spleen abundance,CIC,query,0,1.0564,2.204145,4362,18912,0.7694057,below top 10%
-2,91,spleen abundance,PIK3CD,query,0,0.94463,2.199664,4436,18912,0.7654928,below top 10%
-2,91,spleen abundance,TNFAIP3,anchor_loo,1,0.72703,1.889025,12724,18913,0.3272881,below top 10%
-2,100,tumor abundance,SOCS1,query,0,0.70027,5.107028,1,18912,1,top 1%
-2,100,tumor abundance,ZC3H12A,anchor_loo,1,0.36387,4.508486,4,18913,0.9997885,top 1%
-2,100,tumor abundance,GNA13,query,0,0.41895,3.000337,51,18912,0.9973562,top 1%
-2,100,tumor abundance,TNFAIP3,anchor_loo,1,0.58172,2.516146,59,18913,0.9969333,top 1%
-2,100,tumor abundance,NR1H2,query,0,0.46843,2.330376,416,18912,0.9780563,top 1-10%
-2,100,tumor abundance,SATB1,query,0,0.60083,2.176096,791,18912,0.9582276,top 1-10%
-2,100,tumor abundance,DUSP9,query,0,0.48124,2.027641,1674,18912,0.9115376,top 1-10%
-2,100,tumor abundance,RBFOX2,query,0,0.47858,1.947958,2513,18912,0.8671743,below top 10%
-2,100,tumor abundance,PTGER4,query,0,0.5122,1.910862,3077,18912,0.8373519,below top 10%
-2,100,tumor abundance,P2RY8,query,0,0.71815,1.816694,4850,18912,0.7436019,below top 10%
-2,100,tumor abundance,ADPRHL1,query,0,0.58415,1.656769,10217,18912,0.4598139,below top 10%
-2,100,tumor abundance,FAM3A,query,0,0.67686,1.499045,14752,18912,0.220019,below top 10%
-3,66,IFN-gamma high vs low,CBLB,anchor_loo,1,0.5219,7.674446,1,18913,1,top 1%
-3,66,IFN-gamma high vs low,RASA2,anchor_loo,1,0.51143,4.886302,7,18913,0.9996828,top 1%
-3,66,IFN-gamma high vs low,DGKZ,anchor_loo,1,0.5176,4.83097,8,18913,0.9996299,top 1%
-3,66,IFN-gamma high vs low,TNFAIP3,anchor_loo,1,0.55925,3.840943,30,18913,0.9984667,top 1%
-3,66,IFN-gamma high vs low,GNA13,query,0,0.4094,3.864727,42,18912,0.9978321,top 1%
-3,66,IFN-gamma high vs low,GNAS,query,0,0.51041,2.795281,708,18912,0.9626163,top 1-10%
-3,66,IFN-gamma high vs low,STUB1,query,0,0.47269,2.580985,1447,18912,0.9235406,top 1-10%
-3,66,IFN-gamma high vs low,PPIAL4D,query,0,0.49167,2.25947,4305,18912,0.7724196,below top 10%
-3,66,IFN-gamma high vs low,LRIG3,query,0,0.42535,1.89134,12725,18912,0.3271997,below top 10%
-3,66,IFN-gamma high vs low,SPTLC2,query,0,0.75091,1.81856,14310,18912,0.2433904,below top 10%
-3,66,IFN-gamma high vs low,FAM76A,query,0,0.35496,1.674638,16915,18912,0.1056472,below top 10%
-3,66,IFN-gamma high vs low,STT3B,query,0,0.66325,1.452618,18525,18912,0.02051607,below top 10%
-3,91,spleen abundance,TNFAIP3,anchor_loo,1,0.72703,2.513669,63,18913,0.9967218,top 1%
-3,91,spleen abundance,ATXN7L3,query,0,0.82876,2.809809,106,18912,0.994448,top 1%
-3,91,spleen abundance,MEF2D,query,0,0.34414,2.587771,203,18912,0.989319,top 1-10%
-3,91,spleen abundance,USP22,query,0,0.96768,2.471735,302,18912,0.9840842,top 1-10%
-3,91,spleen abundance,MAPK14,query,0,0.53626,2.378552,417,18912,0.9780034,top 1-10%
-3,91,spleen abundance,CIC,query,0,1.0564,1.961867,2524,18912,0.8665926,below top 10%
-3,91,spleen abundance,SBNO2,query,0,0.99687,1.954613,2610,18912,0.8620453,below top 10%
-3,91,spleen abundance,PIK3CD,query,0,0.94463,1.592295,11409,18912,0.3967851,below top 10%
-3,100,tumor abundance,SOCS1,query,0,0.70027,4.018456,2,18912,0.9999471,top 1%
-3,100,tumor abundance,ZC3H12A,anchor_loo,1,0.36387,3.612999,4,18913,0.9998414,top 1%
-3,100,tumor abundance,NR1H2,query,0,0.46843,2.565751,129,18912,0.9932318,top 1%
-3,100,tumor abundance,GNA13,query,0,0.41895,2.520185,150,18912,0.9921214,top 1%
-3,100,tumor abundance,TNFAIP3,anchor_loo,1,0.58172,2.355024,240,18913,0.9873632,top 1-10%
-3,100,tumor abundance,ADPRHL1,query,0,0.58415,2.170259,1249,18912,0.9340102,top 1-10%
-3,100,tumor abundance,DUSP9,query,0,0.48124,2.035147,2998,18912,0.8415292,below top 10%
-3,100,tumor abundance,PTGER4,query,0,0.5122,1.952143,4929,18912,0.7394247,below top 10%
-3,100,tumor abundance,RBFOX2,query,0,0.47858,1.792349,11043,18912,0.4161379,below top 10%
-3,100,tumor abundance,P2RY8,query,0,0.71815,1.788184,11194,18912,0.4081536,below top 10%
-3,100,tumor abundance,SATB1,query,0,0.60083,1.759868,12084,18912,0.3610935,below top 10%
-3,100,tumor abundance,FAM3A,query,0,0.67686,1.70197,13669,18912,0.2772843,below top 10%
-4,66,IFN-gamma high vs low,CBLB,anchor_loo,1,0.5219,7.460293,1,18913,1,top 1%
-4,66,IFN-gamma high vs low,DGKZ,anchor_loo,1,0.5176,5.03026,32,18913,0.9983609,top 1%
-4,66,IFN-gamma high vs low,RASA2,anchor_loo,1,0.51143,5.010313,32,18913,0.9983609,top 1%
-4,66,IFN-gamma high vs low,GNA13,query,0,0.4094,4.738537,49,18912,0.9974619,top 1%
-4,66,IFN-gamma high vs low,TNFAIP3,anchor_loo,1,0.55925,3.551062,763,18913,0.9597103,top 1-10%
-4,66,IFN-gamma high vs low,STUB1,query,0,0.47269,2.577875,2741,18912,0.8551184,below top 10%
-4,66,IFN-gamma high vs low,GNAS,query,0,0.51041,2.322155,3940,18912,0.7917195,below top 10%
-4,66,IFN-gamma high vs low,STT3B,query,0,0.66325,1.923254,8542,18912,0.548382,below top 10%
-4,66,IFN-gamma high vs low,PPIAL4D,query,0,0.49167,1.697555,11700,18912,0.3813981,below top 10%
-4,66,IFN-gamma high vs low,SPTLC2,query,0,0.75091,1.637598,12675,18912,0.3298435,below top 10%
-4,66,IFN-gamma high vs low,LRIG3,query,0,0.42535,1.4097,16497,18912,0.1277496,below top 10%
-4,66,IFN-gamma high vs low,FAM76A,query,0,0.35496,1.385887,16816,18912,0.110882,below top 10%
-4,91,spleen abundance,MEF2D,query,0,0.34414,3.201585,67,18912,0.9965102,top 1%
-4,91,spleen abundance,USP22,query,0,0.96768,2.794015,165,18912,0.9913283,top 1%
-4,91,spleen abundance,ATXN7L3,query,0,0.82876,2.716717,216,18912,0.9886316,top 1-10%
-4,91,spleen abundance,MAPK14,query,0,0.53626,2.532329,392,18912,0.9793253,top 1-10%
-4,91,spleen abundance,CIC,query,0,1.0564,2.410308,599,18912,0.9683799,top 1-10%
-4,91,spleen abundance,SBNO2,query,0,0.99687,2.272412,1047,18912,0.9446912,top 1-10%
-4,91,spleen abundance,PIK3CD,query,0,0.94463,2.057299,3137,18912,0.8341794,below top 10%
-4,91,spleen abundance,TNFAIP3,anchor_loo,1,0.72703,1.756717,12616,18913,0.3329985,below top 10%
-4,100,tumor abundance,SOCS1,query,0,0.70027,4.382151,38,18912,0.9980436,top 1%
-4,100,tumor abundance,ZC3H12A,anchor_loo,1,0.36387,3.790884,56,18913,0.9970919,top 1%
-4,100,tumor abundance,TNFAIP3,anchor_loo,1,0.58172,2.783129,92,18913,0.9951885,top 1%
-4,100,tumor abundance,GNA13,query,0,0.41895,2.557259,197,18912,0.9896362,top 1-10%
-4,100,tumor abundance,NR1H2,query,0,0.46843,2.114696,668,18912,0.9647314,top 1-10%
-4,100,tumor abundance,RBFOX2,query,0,0.47858,1.999585,969,18912,0.9488156,top 1-10%
-4,100,tumor abundance,DUSP9,query,0,0.48124,1.753086,2360,18912,0.8752644,below top 10%
-4,100,tumor abundance,PTGER4,query,0,0.5122,1.661813,3386,18912,0.8210131,below top 10%
-4,100,tumor abundance,ADPRHL1,query,0,0.58415,1.580595,4644,18912,0.7544945,below top 10%
-4,100,tumor abundance,SATB1,query,0,0.60083,1.345824,10235,18912,0.4588621,below top 10%
-4,100,tumor abundance,P2RY8,query,0,0.71815,1.249463,13780,18912,0.271415,below top 10%
-4,100,tumor abundance,FAM3A,query,0,0.67686,1.049925,17916,18912,0.05271785,below top 10%
+0,66,IFN-gamma high vs low,CBLB,anchor_loo,1,0.5219,7.830521,1,18913,1,top 1%
+0,66,IFN-gamma high vs low,RASA2,anchor_loo,1,0.51143,5.695149,4,18913,0.9998414,top 1%
+0,66,IFN-gamma high vs low,DGKZ,anchor_loo,1,0.5176,4.773129,13,18913,0.9993655,top 1%
+0,66,IFN-gamma high vs low,TNFAIP3,anchor_loo,1,0.55925,4.241979,20,18913,0.9989425,top 1%
+0,66,IFN-gamma high vs low,GNA13,query,0,0.4094,4.00071,51,18912,0.9973562,top 1%
+0,66,IFN-gamma high vs low,STUB1,query,0,0.47269,3.498322,156,18912,0.9918041,top 1%
+0,66,IFN-gamma high vs low,SPTLC2,query,0,0.75091,2.931038,615,18912,0.9675338,top 1-10%
+0,66,IFN-gamma high vs low,GNAS,query,0,0.51041,2.503309,2259,18912,0.8806049,below top 10%
+0,66,IFN-gamma high vs low,STT3B,query,0,0.66325,2.43469,2830,18912,0.8504124,below top 10%
+0,66,IFN-gamma high vs low,FAM76A,query,0,0.35496,1.979576,11011,18912,0.4178299,below top 10%
+0,66,IFN-gamma high vs low,LRIG3,query,0,0.42535,1.973431,11198,18912,0.407942,below top 10%
+0,66,IFN-gamma high vs low,PPIAL4D,query,0,0.49167,1.972389,11225,18912,0.4065144,below top 10%
+0,91,spleen abundance,ATXN7L3,query,0,0.82876,3.45359,26,18912,0.9986781,top 1%
+0,91,spleen abundance,USP22,query,0,0.96768,2.733731,128,18912,0.9932847,top 1%
+0,91,spleen abundance,TNFAIP3,anchor_loo,1,0.72703,2.331086,130,18913,0.9931793,top 1%
+0,91,spleen abundance,CIC,query,0,1.0564,2.635695,175,18912,0.9907995,top 1%
+0,91,spleen abundance,MEF2D,query,0,0.34414,2.591008,213,18912,0.9887902,top 1-10%
+0,91,spleen abundance,PIK3CD,query,0,0.94463,2.059742,2671,18912,0.8588198,below top 10%
+0,91,spleen abundance,SBNO2,query,0,0.99687,1.979855,4344,18912,0.7703574,below top 10%
+0,91,spleen abundance,MAPK14,query,0,0.53626,1.894702,7494,18912,0.6037965,below top 10%
+0,100,tumor abundance,ZC3H12A,anchor_loo,1,0.36387,4.667018,2,18913,0.9998943,top 1%
+0,100,tumor abundance,SOCS1,query,0,0.70027,4.375241,3,18912,0.9998942,top 1%
+0,100,tumor abundance,GNA13,query,0,0.41895,2.560065,80,18912,0.9958228,top 1%
+0,100,tumor abundance,TNFAIP3,anchor_loo,1,0.58172,2.247947,186,18913,0.9902184,top 1%
+0,100,tumor abundance,SATB1,query,0,0.60083,2.228474,409,18912,0.9784264,top 1-10%
+0,100,tumor abundance,NR1H2,query,0,0.46843,2.181583,526,18912,0.9722398,top 1-10%
+0,100,tumor abundance,RBFOX2,query,0,0.47858,1.989702,1750,18912,0.907519,top 1-10%
+0,100,tumor abundance,DUSP9,query,0,0.48124,1.926089,2607,18912,0.8622039,below top 10%
+0,100,tumor abundance,PTGER4,query,0,0.5122,1.890704,3261,18912,0.8276227,below top 10%
+0,100,tumor abundance,P2RY8,query,0,0.71815,1.869448,3694,18912,0.8047272,below top 10%
+0,100,tumor abundance,ADPRHL1,anchor_loo,0,0.58415,1.696153,9272,18913,0.5098081,below top 10%
+0,100,tumor abundance,FAM3A,query,0,0.67686,1.582877,13079,18912,0.3084814,below top 10%
+1,66,IFN-gamma high vs low,CBLB,anchor_loo,1,0.5219,6.961727,1,18913,1,top 1%
+1,66,IFN-gamma high vs low,RASA2,anchor_loo,1,0.51143,4.547594,20,18913,0.9989425,top 1%
+1,66,IFN-gamma high vs low,DGKZ,anchor_loo,1,0.5176,4.309564,33,18913,0.998308,top 1%
+1,66,IFN-gamma high vs low,TNFAIP3,anchor_loo,1,0.55925,3.532373,107,18913,0.9943954,top 1%
+1,66,IFN-gamma high vs low,GNA13,query,0,0.4094,3.466984,141,18912,0.9925973,top 1%
+1,66,IFN-gamma high vs low,GNAS,query,0,0.51041,2.858188,1090,18912,0.9424175,top 1-10%
+1,66,IFN-gamma high vs low,STUB1,query,0,0.47269,2.781233,1430,18912,0.9244395,top 1-10%
+1,66,IFN-gamma high vs low,PPIAL4D,anchor_loo,0,0.49167,2.304007,6458,18913,0.6585946,below top 10%
+1,66,IFN-gamma high vs low,LRIG3,query,0,0.42535,2.121771,10447,18912,0.4476523,below top 10%
+1,66,IFN-gamma high vs low,FAM76A,query,0,0.35496,1.963988,13336,18912,0.2948921,below top 10%
+1,66,IFN-gamma high vs low,STT3B,query,0,0.66325,1.8975,14400,18912,0.2386316,below top 10%
+1,66,IFN-gamma high vs low,SPTLC2,query,0,0.75091,1.517656,18211,18912,0.03711929,below top 10%
+1,91,spleen abundance,USP22,query,0,0.96768,3.360548,33,18912,0.998308,top 1%
+1,91,spleen abundance,ATXN7L3,query,0,0.82876,2.942737,108,18912,0.9943422,top 1%
+1,91,spleen abundance,CIC,query,0,1.0564,2.372805,2135,18912,0.8871616,below top 10%
+1,91,spleen abundance,MEF2D,query,0,0.34414,2.34989,2238,18912,0.8817153,below top 10%
+1,91,spleen abundance,SBNO2,query,0,0.99687,2.124033,4650,18912,0.7541772,below top 10%
+1,91,spleen abundance,PIK3CD,query,0,0.94463,2.114384,4808,18912,0.7458228,below top 10%
+1,91,spleen abundance,MAPK14,query,0,0.53626,2.036373,6556,18912,0.6533947,below top 10%
+1,91,spleen abundance,TNFAIP3,anchor_loo,1,0.72703,1.960864,8141,18913,0.5696082,below top 10%
+1,100,tumor abundance,SOCS1,query,0,0.70027,5.111052,1,18912,1,top 1%
+1,100,tumor abundance,ZC3H12A,anchor_loo,1,0.36387,4.328716,4,18913,0.9997885,top 1%
+1,100,tumor abundance,TNFAIP3,anchor_loo,1,0.58172,2.510428,60,18913,0.9968805,top 1%
+1,100,tumor abundance,GNA13,query,0,0.41895,2.936697,62,18912,0.9967745,top 1%
+1,100,tumor abundance,NR1H2,query,0,0.46843,2.427735,254,18912,0.9866223,top 1-10%
+1,100,tumor abundance,SATB1,query,0,0.60083,2.121863,863,18912,0.9544205,top 1-10%
+1,100,tumor abundance,RBFOX2,query,0,0.47858,1.946124,2047,18912,0.8918147,below top 10%
+1,100,tumor abundance,PTGER4,query,0,0.5122,1.928574,2236,18912,0.8818211,below top 10%
+1,100,tumor abundance,DUSP9,query,0,0.48124,1.869512,3012,18912,0.8407889,below top 10%
+1,100,tumor abundance,P2RY8,query,0,0.71815,1.780029,4700,18912,0.7515334,below top 10%
+1,100,tumor abundance,ADPRHL1,query,0,0.58415,1.673764,8423,18912,0.5546743,below top 10%
+1,100,tumor abundance,FAM3A,query,0,0.67686,1.507011,13788,18912,0.270992,below top 10%
+2,66,IFN-gamma high vs low,CBLB,anchor_loo,1,0.5219,7.664318,1,18913,1,top 1%
+2,66,IFN-gamma high vs low,RASA2,anchor_loo,1,0.51143,4.843421,6,18913,0.9997356,top 1%
+2,66,IFN-gamma high vs low,DGKZ,anchor_loo,1,0.5176,4.671854,8,18913,0.999577,top 1%
+2,66,IFN-gamma high vs low,TNFAIP3,anchor_loo,1,0.55925,3.703392,36,18913,0.9980965,top 1%
+2,66,IFN-gamma high vs low,GNA13,query,0,0.4094,3.792494,55,18912,0.9971447,top 1%
+2,66,IFN-gamma high vs low,GNAS,query,0,0.51041,2.914163,586,18912,0.9690673,top 1-10%
+2,66,IFN-gamma high vs low,STUB1,query,0,0.47269,2.781352,895,18912,0.9527284,top 1-10%
+2,66,IFN-gamma high vs low,PPIAL4D,query,0,0.49167,2.301915,4148,18912,0.7807212,below top 10%
+2,66,IFN-gamma high vs low,LRIG3,query,0,0.42535,1.886917,13013,18912,0.3119712,below top 10%
+2,66,IFN-gamma high vs low,FAM76A,query,0,0.35496,1.756228,15721,18912,0.1687817,below top 10%
+2,66,IFN-gamma high vs low,STT3B,query,0,0.66325,1.729897,16221,18912,0.1423435,below top 10%
+2,66,IFN-gamma high vs low,SPTLC2,query,0,0.75091,1.683436,16918,18912,0.1054886,below top 10%
+2,91,spleen abundance,MEF2D,query,0,0.34414,2.730547,94,18912,0.9950825,top 1%
+2,91,spleen abundance,ATXN7L3,query,0,0.82876,2.53745,154,18912,0.9919099,top 1%
+2,91,spleen abundance,TNFAIP3,anchor_loo,1,0.72703,2.234104,267,18913,0.9858827,top 1-10%
+2,91,spleen abundance,USP22,query,0,0.96768,2.270671,414,18912,0.978162,top 1-10%
+2,91,spleen abundance,MAPK14,query,0,0.53626,2.197639,597,18912,0.9684856,top 1-10%
+2,91,spleen abundance,SBNO2,query,0,0.99687,1.987682,1794,18912,0.9051925,top 1-10%
+2,91,spleen abundance,CIC,query,0,1.0564,1.890205,3181,18912,0.8318528,below top 10%
+2,91,spleen abundance,PIK3CD,query,0,0.94463,1.766013,6103,18912,0.6773477,below top 10%
+2,100,tumor abundance,SOCS1,query,0,0.70027,4.048516,2,18912,0.9999471,top 1%
+2,100,tumor abundance,ZC3H12A,anchor_loo,1,0.36387,3.732466,4,18913,0.9997885,top 1%
+2,100,tumor abundance,GNA13,query,0,0.41895,2.508714,198,18912,0.9895833,top 1-10%
+2,100,tumor abundance,NR1H2,query,0,0.46843,2.501755,208,18912,0.9890546,top 1-10%
+2,100,tumor abundance,TNFAIP3,anchor_loo,1,0.58172,2.340625,321,18913,0.9830804,top 1-10%
+2,100,tumor abundance,ADPRHL1,query,0,0.58415,2.289951,697,18912,0.963198,top 1-10%
+2,100,tumor abundance,PTGER4,query,0,0.5122,1.987923,4289,18912,0.7732657,below top 10%
+2,100,tumor abundance,DUSP9,query,0,0.48124,1.973136,4648,18912,0.754283,below top 10%
+2,100,tumor abundance,SATB1,query,0,0.60083,1.951863,5176,18912,0.7263642,below top 10%
+2,100,tumor abundance,RBFOX2,query,0,0.47858,1.876251,7288,18912,0.6146891,below top 10%
+2,100,tumor abundance,P2RY8,query,0,0.71815,1.765577,10780,18912,0.4300444,below top 10%
+2,100,tumor abundance,FAM3A,query,0,0.67686,1.672356,14126,18912,0.2531197,below top 10%
+3,66,IFN-gamma high vs low,CBLB,anchor_loo,1,0.5219,7.38076,1,18913,1,top 1%
+3,66,IFN-gamma high vs low,RASA2,anchor_loo,1,0.51143,5.291008,9,18913,0.9995241,top 1%
+3,66,IFN-gamma high vs low,DGKZ,anchor_loo,1,0.5176,5.192795,17,18913,0.999154,top 1%
+3,66,IFN-gamma high vs low,GNA13,query,0,0.4094,4.72046,40,18912,0.9979378,top 1%
+3,66,IFN-gamma high vs low,TNFAIP3,anchor_loo,1,0.55925,3.700244,612,18913,0.9676942,top 1-10%
+3,66,IFN-gamma high vs low,STUB1,query,0,0.47269,2.423613,3034,18912,0.8396256,below top 10%
+3,66,IFN-gamma high vs low,GNAS,query,0,0.51041,2.274286,3818,18912,0.7981705,below top 10%
+3,66,IFN-gamma high vs low,STT3B,query,0,0.66325,2.063696,6340,18912,0.664816,below top 10%
+3,66,IFN-gamma high vs low,SPTLC2,query,0,0.75091,1.960259,7552,18912,0.6007297,below top 10%
+3,66,IFN-gamma high vs low,PPIAL4D,query,0,0.49167,1.833891,9133,18912,0.517132,below top 10%
+3,66,IFN-gamma high vs low,FAM76A,query,0,0.35496,1.402483,16625,18912,0.1209814,below top 10%
+3,66,IFN-gamma high vs low,LRIG3,query,0,0.42535,1.347269,17414,18912,0.07926184,below top 10%
+3,91,spleen abundance,USP22,query,0,0.96768,3.330046,40,18912,0.9979378,top 1%
+3,91,spleen abundance,ATXN7L3,query,0,0.82876,3.25774,45,18912,0.9976734,top 1%
+3,91,spleen abundance,MEF2D,query,0,0.34414,3.216898,52,18912,0.9973033,top 1%
+3,91,spleen abundance,CIC,query,0,1.0564,2.703368,252,18912,0.986728,top 1-10%
+3,91,spleen abundance,MAPK14,query,0,0.53626,2.283594,1031,18912,0.9455372,top 1-10%
+3,91,spleen abundance,SBNO2,query,0,0.99687,2.255101,1157,18912,0.9388748,top 1-10%
+3,91,spleen abundance,PIK3CD,query,0,0.94463,1.855354,7674,18912,0.5942788,below top 10%
+3,91,spleen abundance,TNFAIP3,anchor_loo,1,0.72703,1.595916,15612,18913,0.1745889,below top 10%
+3,100,tumor abundance,SOCS1,query,0,0.70027,4.05552,40,18912,0.9979378,top 1%
+3,100,tumor abundance,ZC3H12A,anchor_loo,1,0.36387,3.818983,45,18913,0.9976207,top 1%
+3,100,tumor abundance,TNFAIP3,anchor_loo,1,0.58172,2.774465,80,18913,0.9957701,top 1%
+3,100,tumor abundance,GNA13,query,0,0.41895,2.372804,243,18912,0.9872039,top 1-10%
+3,100,tumor abundance,NR1H2,query,0,0.46843,2.017545,711,18912,0.9624577,top 1-10%
+3,100,tumor abundance,RBFOX2,query,0,0.47858,1.963778,873,18912,0.9538917,top 1-10%
+3,100,tumor abundance,ADPRHL1,query,0,0.58415,1.614907,3397,18912,0.8204315,below top 10%
+3,100,tumor abundance,DUSP9,query,0,0.48124,1.601732,3612,18912,0.809063,below top 10%
+3,100,tumor abundance,SATB1,query,0,0.60083,1.515995,5119,18912,0.7293782,below top 10%
+3,100,tumor abundance,PTGER4,query,0,0.5122,1.409531,7774,18912,0.5889911,below top 10%
+3,100,tumor abundance,P2RY8,query,0,0.71815,1.277085,12652,18912,0.3310596,below top 10%
+3,100,tumor abundance,FAM3A,query,0,0.67686,1.105895,17004,18912,0.1009412,below top 10%
+4,66,IFN-gamma high vs low,CBLB,anchor_loo,1,0.5219,8.567728,1,18913,1,top 1%
+4,66,IFN-gamma high vs low,RASA2,anchor_loo,1,0.51143,5.347725,6,18913,0.9997356,top 1%
+4,66,IFN-gamma high vs low,DGKZ,anchor_loo,1,0.5176,5.042698,9,18913,0.9995241,top 1%
+4,66,IFN-gamma high vs low,TNFAIP3,anchor_loo,1,0.55925,3.916026,33,18913,0.9982552,top 1%
+4,66,IFN-gamma high vs low,GNA13,query,0,0.4094,4.25066,37,18912,0.9980964,top 1%
+4,66,IFN-gamma high vs low,GNAS,query,0,0.51041,3.010016,292,18912,0.9846129,top 1-10%
+4,66,IFN-gamma high vs low,STUB1,query,0,0.47269,2.645605,844,18912,0.9554251,top 1-10%
+4,66,IFN-gamma high vs low,STT3B,query,0,0.66325,2.425223,2173,18912,0.8851523,below top 10%
+4,66,IFN-gamma high vs low,SPTLC2,query,0,0.75091,2.340373,3139,18912,0.8340736,below top 10%
+4,66,IFN-gamma high vs low,LRIG3,query,0,0.42535,2.159558,6497,18912,0.6565144,below top 10%
+4,66,IFN-gamma high vs low,PPIAL4D,query,0,0.49167,2.156784,6562,18912,0.6530774,below top 10%
+4,66,IFN-gamma high vs low,FAM76A,query,0,0.35496,1.979357,12880,18912,0.3190038,below top 10%
+4,91,spleen abundance,MEF2D,query,0,0.34414,2.939595,74,18912,0.99614,top 1%
+4,91,spleen abundance,USP22,query,0,0.96768,2.704074,1043,18912,0.9449027,top 1-10%
+4,91,spleen abundance,ATXN7L3,query,0,0.82876,2.360152,1683,18912,0.9110618,top 1-10%
+4,91,spleen abundance,MAPK14,query,0,0.53626,2.139075,3491,18912,0.8154611,below top 10%
+4,91,spleen abundance,CIC,query,0,1.0564,2.117952,3809,18912,0.7986464,below top 10%
+4,91,spleen abundance,SBNO2,query,0,0.99687,2.078151,4530,18912,0.7605224,below top 10%
+4,91,spleen abundance,TNFAIP3,anchor_loo,1,0.72703,2.108659,4811,18913,0.7456776,below top 10%
+4,91,spleen abundance,PIK3CD,query,0,0.94463,1.619447,16419,18912,0.1318739,below top 10%
+4,100,tumor abundance,SOCS1,query,0,0.70027,4.308518,4,18912,0.9998414,top 1%
+4,100,tumor abundance,TNFAIP3,anchor_loo,1,0.58172,2.850741,51,18913,0.9973563,top 1%
+4,100,tumor abundance,ZC3H12A,anchor_loo,1,0.36387,3.225966,58,18913,0.9969333,top 1%
+4,100,tumor abundance,SATB1,query,0,0.60083,2.665301,279,18912,0.9853003,top 1-10%
+4,100,tumor abundance,NR1H2,query,0,0.46843,2.552095,375,18912,0.9802242,top 1-10%
+4,100,tumor abundance,GNA13,query,0,0.41895,2.445107,547,18912,0.9711294,top 1-10%
+4,100,tumor abundance,ADPRHL1,query,0,0.58415,1.962525,3661,18912,0.8064721,below top 10%
+4,100,tumor abundance,RBFOX2,query,0,0.47858,1.947075,3896,18912,0.7940461,below top 10%
+4,100,tumor abundance,PTGER4,anchor_loo,0,0.5122,1.785667,7642,18913,0.5959922,below top 10%
+4,100,tumor abundance,P2RY8,query,0,0.71815,1.668756,10735,18912,0.4324239,below top 10%
+4,100,tumor abundance,DUSP9,query,0,0.48124,1.643959,11306,18912,0.4022314,below top 10%
+4,100,tumor abundance,FAM3A,query,0,0.67686,1.326671,16802,18912,0.1116223,below top 10%

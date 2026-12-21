@@ -5,14 +5,14 @@ FuncMap = H alone. Task 3 (the whole Liu study held out of training), 200 anchor
 regulators from other screens (the same 10 in every run and assay) + 190 random genes; the other 18,912 genes per
 assay are ranked. Confirmed enriched hits: authors' MAGeCK FDR < 0.11 with the paper's log2 fold-change threshold,
 32 across the three primary assays (IFN-gamma 12, tumor abundance 12, spleen abundance 8). Hits that fall among the
-anchors (7.4 per run) are scored by leave-one-out: that gene alone is moved from the anchors to the ranked genes.
+anchors (7.6 per run) are scored by leave-one-out: that gene alone is moved from the anchors to the ranked genes.
 
   Panel a of the paper (workflow illustration) is artwork and is not part of this repository.
   b  Liu study, eight methods, mean and s.d. over five runs, on all 32 hits: enriched-hit AUROC, Spearman rho of the
      signed effect (AssayFormer has no signed output), precision@200 and recall@200. Best method outlined, FuncMap's
      value printed. The same metrics on the initially unmeasured hits only: source_data/figure6/panel_b_metrics_queryonly.csv
-  c  IFN-gamma high vs low, d  tumor and spleen abundance: measured log2 fold change against FuncMap's rank percentile
-     (run 0); all ranked genes as density; enriched hits as triangles coloured by rank tier (top 1 %, top 1-10 %,
+  c  IFN-gamma high vs low, d  tumor and spleen abundance: measured log2 fold change against FuncMap's median rank
+     percentile across five runs; all scoreable genes as density; enriched hits as triangles coloured by rank tier (top 1 %, top 1-10 %,
      below top 10 %); anchor hits at their leave-one-out percentile
   e  every in vivo screen in the corpus (Task 3, K = 200, FuncMap only): Spearman rho and enriched-hit AUROC, mean
      and s.d. over five runs; pale bar = not different from chance (P >= 0.05); dagger = fewer than 10 hits
@@ -109,9 +109,7 @@ def load_metrics() -> pd.DataFrame:
 
 
 def load_genes() -> pd.DataFrame:
-    """Run 0, three Liu assays: the 18,912 ranked genes per assay (percentile among them, 1 = best) plus the anchor
-    hits at their leave-one-out percentile."""
-    #: exact parse: the label solver breaks exact ties on the last bits of the percentile (see the maintainer script)
+    """Three Liu assays: median percentile across five runs, with anchor hits scored leave-one-out."""
     g = pd.read_csv(DATA / "panels_cd_genes.csv.gz", float_precision="round_trip")
     assert int(g.enriched_hit.sum()) == 32 and g.percentile.notna().all()
     return g

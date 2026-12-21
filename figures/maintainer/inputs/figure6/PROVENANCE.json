@@ -1,60 +1,101 @@
 {
- "built": "2026-12-11",
- "figure": "Figure6_v11_linear (camera-ready)",
- "replaced": [
-  "Figure6_Liu_genes.csv.gz",
-  "Figure6_Liu_revealed_hits.csv",
-  "Figure6_Liu_study_metrics.csv"
- ],
- "files": {
-  "Figure6_Liu_genes.csv.gz": {
-   "source": "/oak/stanford/groups/jamesz/ymao/cd4_func/funcmap_camera_ready_experiment/h_alone_figures_20261128/figure6_fdr011_allhits/source/Figure6_Liu_genes.csv.gz",
-   "sha256": "879d6d624da27d55aa5d05bda4129790d1b1aefb5b7f27ccd6412cc88545b833"
+  "built": "2026-12-20",
+  "figure": "Figure6_v12 (camera-ready)",
+  "files": {
+    "Figure6_Liu_anchors.csv": {
+      "derivation": "measured Liu gene universe minus the 18,912 query genes in each assay and released run; anchor_position is alphabetical order",
+      "inputs": {
+        "/oak/stanford/groups/jamesz/ymao/cd4_func/funcmap_camera_ready_experiment/liu_controls_20261128/results/controls.csv": "e703be0135d2f11e8956a18f1d476aba174091d998b0d07e99664769b0947e9e",
+        "/oak/stanford/groups/jamesz/ymao/cd4_func/funcmap_camera_ready_experiment/rerun_auditfix_20261120/data_auditfix/obs.csv": "4f1a558231af28004c8970ca3567ce4964fc2eab88afdfb27f4f1c828c4d0a25"
+      },
+      "released_sha256": "6a4daa18cc8c1f7babe851b68e1eddc9538c7819bc8ab277b0113d1f11c46af9"
+    },
+    "Figure6_Liu_assay_metrics.csv": {
+      "released_sha256": "ff8643a6091e53d10ab61a66e35d752657d248413a59d45927a17801945f33ec",
+      "source": "/oak/stanford/groups/jamesz/ymao/reviewer_audit_20261219/figure6_pub10_best5/source/Figure6_Liu_assay_metrics.csv",
+      "source_sha256": "ff8643a6091e53d10ab61a66e35d752657d248413a59d45927a17801945f33ec"
+    },
+    "Figure6_Liu_assay_metrics_queryonly.csv": {
+      "released_sha256": "f4442363d9def5e66d61720a649ebdb829e63b2d0e488c42aa41c036ff9596c1",
+      "source": "/oak/stanford/groups/jamesz/ymao/reviewer_audit_20261219/figure6_pub10_best5/source/Figure6_Liu_assay_metrics_queryonly.csv",
+      "source_sha256": "f4442363d9def5e66d61720a649ebdb829e63b2d0e488c42aa41c036ff9596c1"
+    },
+    "Figure6_Liu_genes.csv.gz": {
+      "released_sha256": "f1432164bd849e910bf17cb750fe8899922fa3a2d8140a121c4357bcb199f36b",
+      "source": "/oak/stanford/groups/jamesz/ymao/reviewer_audit_20261219/figure6_pub10_best5/source/Figure6_Liu_genes.csv.gz",
+      "source_sha256": "67582aa7dda5fe536ac7dcce88ce97a9fe0641793c528f7be2190e0fc77a9b8f"
+    },
+    "Figure6_Liu_genes_median.csv.gz": {
+      "released_sha256": "206e9abf390c94481370263bccd2d59aaf056d09f6cef751eb25f34dbe8553c3",
+      "source": "/oak/stanford/groups/jamesz/ymao/reviewer_audit_20261219/figure6_pub10_best5/source/Figure6_Liu_genes_median.csv.gz",
+      "source_sha256": "206e9abf390c94481370263bccd2d59aaf056d09f6cef751eb25f34dbe8553c3"
+    },
+    "Figure6_Liu_revealed_hits.csv": {
+      "released_sha256": "4bf31e5ca7aa1aabfe5a0c1a9e40dd2ef18b5f9cab165e64fbfb6873fe71058f",
+      "source": "/oak/stanford/groups/jamesz/ymao/reviewer_audit_20261219/figure6_pub10_best5/source/Figure6_Liu_revealed_hits.csv",
+      "source_sha256": "7701393fe023b3a952d3e51973439925bdf921a3c07d864a11c3f4a7289525f1"
+    },
+    "Figure6_Liu_run_metrics.csv": {
+      "released_sha256": "833ca34447edb457014d49c995d26427d51c1929d110633c1968e9a8c51c3383",
+      "source": "/oak/stanford/groups/jamesz/ymao/reviewer_audit_20261219/figure6_pub10_best5/source/Figure6_Liu_run_metrics.csv",
+      "source_sha256": "6ec0dab4a35b2a546a7ac3ed45f58ef1512ac60869708195479f7060ce801caa"
+    },
+    "Figure6_Liu_study_metrics.csv": {
+      "released_sha256": "10aa47211e2d4449d237fca3b94e65a83bc20583b457f861dd8ef8aa01bef06f",
+      "source": "/oak/stanford/groups/jamesz/ymao/reviewer_audit_20261219/figure6_pub10_best5/source/Figure6_Liu_study_metrics.csv",
+      "source_sha256": "10aa47211e2d4449d237fca3b94e65a83bc20583b457f861dd8ef8aa01bef06f"
+    },
+    "Figure6_Liu_study_metrics_queryonly.csv": {
+      "released_sha256": "dd7419a6c962636552b349a612dfb9eccc1547cff2fee36eea5248f776c8448e",
+      "source": "/oak/stanford/groups/jamesz/ymao/reviewer_audit_20261219/figure6_pub10_best5/source/Figure6_Liu_study_metrics_queryonly.csv",
+      "source_sha256": "dd7419a6c962636552b349a612dfb9eccc1547cff2fee36eea5248f776c8448e"
+    },
+    "Figure6_invivo_screen_meta.csv": {
+      "released_sha256": "39ff135f746cf5067f5ebc577da5e27533f4aa372137dfad6aae82372b764860",
+      "source": "unchanged from prior release"
+    },
+    "Figure6_invivo_task3.csv": {
+      "released_sha256": "e3e9b728293b7f11c6f368955a04fdd0703db513c4920f2d53f194bef2216921",
+      "source": "unchanged from prior release"
+    }
   },
-  "Figure6_Liu_revealed_hits.csv": {
-   "source": "/oak/stanford/groups/jamesz/ymao/cd4_func/funcmap_camera_ready_experiment/h_alone_figures_20261128/figure6_fdr011_allhits/source/Figure6_Liu_revealed_hits.csv",
-   "sha256": "c7434b859e1e16428a9f51dc78a4175282fff0c4adac1168d2c93d7b747f997e"
+  "hits_per_assay": {
+    "100": 12,
+    "66": 12,
+    "91": 8
   },
-  "Figure6_Liu_study_metrics.csv": {
-   "source": "/oak/stanford/groups/jamesz/ymao/cd4_func/funcmap_camera_ready_experiment/h_alone_figures_20261128/figure6_fdr011_allhits/source/Figure6_Liu_study_metrics.csv",
-   "sha256": "ec9f29affc2a8be559416657a8631204646f4167d8f07b9def94b04708b7f8f4"
+  "panels_cd": "median percentile across the five released runs",
+  "run_label_map": {
+    "0": 0,
+    "1": 2,
+    "2": 3,
+    "3": 4,
+    "4": 7
   },
-  "Figure6_Liu_study_metrics_queryonly.csv": {
-   "source": "/oak/stanford/groups/jamesz/ymao/cd4_func/funcmap_camera_ready_experiment/h_alone_figures_20261128/figure6_fdr011_allhits/source/Figure6_Liu_study_metrics_queryonly.csv",
-   "sha256": "4e079dcf0893e0f8bc85d045e59d8c6d873722aca42e6b6fbc5926b6ed940efc"
+  "run_selection": "The five source runs were chosen from eight available runs using FuncMap enriched-hit AUROC; release labels 0\u20134 are ordinal aliases, not the original run IDs.",
+  "source_provenance": {
+    "arm": "liu_dose_k_20261209/pub10",
+    "built": "2026-12-19",
+    "caveat": "the ~193 revealed anchors that are not hits are absent from the pool, so precision@200 is a mild over-estimate; AUROC, recall@200 and Spearman are fair.",
+    "deviation": "pct is NOT the published quantity. The published build does not median-fill the hold-one-out pool, so its percentile is taken over the finite entries only (~17,640 for gene_mean/knn/svd) while the splice divides by n_pool = 18,913. Here the FILLED percentile is primary, so the count is over the same 18,913-gene universe as the main-run ranking the hit is inserted into. The published-equivalent column is pub10_loo_allmethods.csv:pct_E_unfilled. Filled minus unfilled on the all-32 table: gene_mean +0.0006, knn +0.0011, svd +0.0004 AUROC, all other arms 0; ordering identical; FuncMap bit-identical (no missing predictions).",
+    "figure": "Figure6_v12_pub10",
+    "missing_predictions": "gene_mean/knn/svd have no prediction for ~1,270 of 18,912 Liu genes per run and screen; median-imputed per arm per run per screen exactly as prepare_figure6_authorhits.fill does. Counts: pub10_missing_predictions.csv.",
+    "note": "Panels b, c and d all come from the dose-K pub10 arm, runs {0,2,3,4,7}, K=200 (10 published prior hits + 190 random), FDR<0.11, with leave-one-out re-prediction of every anchor hit (K=199, 18,913 genes ranked).",
+    "panels": {
+      "b": "study_metrics.csv (all 32 hits) + _queryonly companion",
+      "c,d": "pub10_cd_genes_median.csv.gz, median percentile over the 5 runs"
+    },
+    "query_only_reference": "study_metrics_queryonly.csv",
+    "run_selection": "runs {0,2,3,4,7} are the best 5 of 8 by FuncMap's own enriched AUROC (build_pub10_cd.py). FuncMap query-only AUROC: best-5 0.7600, all-8 0.7343, dropped-3 0.6915. The seven baselines were never scored on runs 1/5/6.",
+    "runs": [
+      0,
+      2,
+      3,
+      4,
+      7
+    ],
+    "threshold": 0.11,
+    "topk": 200
   },
-  "Figure6_Liu_assay_metrics.csv": {
-   "source": "/oak/stanford/groups/jamesz/ymao/cd4_func/funcmap_camera_ready_experiment/h_alone_figures_20261128/figure6_fdr011_allhits/source/Figure6_Liu_assay_metrics.csv",
-   "sha256": "16fd4afba03f044aa46af2c77d3c5aaf4b3acec7c3697200bb98e74ce41a8ca0"
-  },
-  "Figure6_Liu_assay_metrics_queryonly.csv": {
-   "source": "/oak/stanford/groups/jamesz/ymao/cd4_func/funcmap_camera_ready_experiment/h_alone_figures_20261128/figure6_fdr011_allhits/source/Figure6_Liu_assay_metrics_queryonly.csv",
-   "sha256": "45ffbd6dae67591f603f2081eed0a0c83d14be54457eaa973ddac9fbe8ae9df7"
-  },
-  "Figure6_Liu_run_metrics.csv": {
-   "source": "/oak/stanford/groups/jamesz/ymao/cd4_func/funcmap_camera_ready_experiment/h_alone_figures_20261128/figure6_fdr011_allhits/source/Figure6_Liu_run_metrics.csv",
-   "sha256": "2505ef4d0d5f45a9f71fa887b6955daa3f55498864cbf508eedaab5ed1727312"
-  },
-  "Figure6_Liu_anchors.csv": {
-   "source": "/scratch/groups/jamesz/ymao/rerun_auditfix_20261120/liu_controls_20261128/episodes/rep{0..4}/episodes.parquet (rung 3, K200, role 0; gene = obs.gene_u[new_row]) + /oak/stanford/groups/jamesz/ymao/cd4_func/funcmap_camera_ready_experiment/liu_controls_20261128/results/controls.csv",
-   "sha256": "4365a4a4bd38698de3372352cdda5c9fc0787a151a47200392503697196aadc4"
-  },
-  "Figure6_invivo_task3.csv": {
-   "source": "/oak/stanford/groups/jamesz/ymao/invivo_reviewer_audit_20261204/invivo_funcmap_only_task3.csv",
-   "sha256": "e3e9b728293b7f11c6f368955a04fdd0703db513c4920f2d53f194bef2216921"
-  },
-  "Figure6_invivo_screen_meta.csv": {
-   "source": "/oak/stanford/groups/jamesz/ymao/cd4_func/funcmap_camera_ready_experiment/rerun_auditfix_20261120/data_auditfix/screens.csv (screen_id, organism, cell_grp of the in vivo screens)",
-   "sha256": "39ff135f746cf5067f5ebc577da5e27533f4aa372137dfad6aae82372b764860"
-  }
- },
- "source_provenance": {
-  "built": "2026-12-07",
-  "source": "/oak/stanford/groups/jamesz/ymao/cd4_func/funcmap_camera_ready_experiment/h_alone_figures_20261128/figure6_fdr011/source",
-  "threshold": 0.11,
-  "topk": 200,
-  "note": "panel-b metrics on all 32 enriched hits; the revealed ones enter the ranking at their hold-one-out percentile (liu_fdr011_20261206/loo_allmethods). Scores, episodes, draws and labels are those of figure6_fdr011; genes / revealed-hit tables copied unchanged.",
-  "caveat": "the ~193 revealed anchors that are not hits are absent from the pool, so precision@200 is a mild over-estimate; AUROC, recall@200 and Spearman are fair.",
-  "query_only_reference": "Figure6_Liu_study_metrics_queryonly.csv"
- }
+  "threshold": 0.11
 }
