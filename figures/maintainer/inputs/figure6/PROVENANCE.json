@@ -12,42 +12,42 @@
     },
     "Figure6_Liu_assay_metrics.csv": {
       "released_sha256": "ff8643a6091e53d10ab61a66e35d752657d248413a59d45927a17801945f33ec",
-      "source": "/oak/stanford/groups/jamesz/ymao/reviewer_audit_20261219/figure6_pub10_best5/source/Figure6_Liu_assay_metrics.csv",
+      "source": "/oak/stanford/groups/jamesz/ymao/reviewer_audit_20261219/figure6_pub10_5/source/Figure6_Liu_assay_metrics.csv",
       "source_sha256": "ff8643a6091e53d10ab61a66e35d752657d248413a59d45927a17801945f33ec"
     },
     "Figure6_Liu_assay_metrics_queryonly.csv": {
       "released_sha256": "f4442363d9def5e66d61720a649ebdb829e63b2d0e488c42aa41c036ff9596c1",
-      "source": "/oak/stanford/groups/jamesz/ymao/reviewer_audit_20261219/figure6_pub10_best5/source/Figure6_Liu_assay_metrics_queryonly.csv",
+      "source": "/oak/stanford/groups/jamesz/ymao/reviewer_audit_20261219/figure6_pub10_5/source/Figure6_Liu_assay_metrics_queryonly.csv",
       "source_sha256": "f4442363d9def5e66d61720a649ebdb829e63b2d0e488c42aa41c036ff9596c1"
     },
     "Figure6_Liu_genes.csv.gz": {
       "released_sha256": "f1432164bd849e910bf17cb750fe8899922fa3a2d8140a121c4357bcb199f36b",
-      "source": "/oak/stanford/groups/jamesz/ymao/reviewer_audit_20261219/figure6_pub10_best5/source/Figure6_Liu_genes.csv.gz",
+      "source": "/oak/stanford/groups/jamesz/ymao/reviewer_audit_20261219/figure6_pub10_5/source/Figure6_Liu_genes.csv.gz",
       "source_sha256": "67582aa7dda5fe536ac7dcce88ce97a9fe0641793c528f7be2190e0fc77a9b8f"
     },
     "Figure6_Liu_genes_median.csv.gz": {
       "released_sha256": "206e9abf390c94481370263bccd2d59aaf056d09f6cef751eb25f34dbe8553c3",
-      "source": "/oak/stanford/groups/jamesz/ymao/reviewer_audit_20261219/figure6_pub10_best5/source/Figure6_Liu_genes_median.csv.gz",
+      "source": "/oak/stanford/groups/jamesz/ymao/reviewer_audit_20261219/figure6_pub10_5/source/Figure6_Liu_genes_median.csv.gz",
       "source_sha256": "206e9abf390c94481370263bccd2d59aaf056d09f6cef751eb25f34dbe8553c3"
     },
     "Figure6_Liu_revealed_hits.csv": {
       "released_sha256": "4bf31e5ca7aa1aabfe5a0c1a9e40dd2ef18b5f9cab165e64fbfb6873fe71058f",
-      "source": "/oak/stanford/groups/jamesz/ymao/reviewer_audit_20261219/figure6_pub10_best5/source/Figure6_Liu_revealed_hits.csv",
+      "source": "/oak/stanford/groups/jamesz/ymao/reviewer_audit_20261219/figure6_pub10_5/source/Figure6_Liu_revealed_hits.csv",
       "source_sha256": "7701393fe023b3a952d3e51973439925bdf921a3c07d864a11c3f4a7289525f1"
     },
     "Figure6_Liu_run_metrics.csv": {
       "released_sha256": "833ca34447edb457014d49c995d26427d51c1929d110633c1968e9a8c51c3383",
-      "source": "/oak/stanford/groups/jamesz/ymao/reviewer_audit_20261219/figure6_pub10_best5/source/Figure6_Liu_run_metrics.csv",
+      "source": "/oak/stanford/groups/jamesz/ymao/reviewer_audit_20261219/figure6_pub10_5/source/Figure6_Liu_run_metrics.csv",
       "source_sha256": "6ec0dab4a35b2a546a7ac3ed45f58ef1512ac60869708195479f7060ce801caa"
     },
     "Figure6_Liu_study_metrics.csv": {
       "released_sha256": "10aa47211e2d4449d237fca3b94e65a83bc20583b457f861dd8ef8aa01bef06f",
-      "source": "/oak/stanford/groups/jamesz/ymao/reviewer_audit_20261219/figure6_pub10_best5/source/Figure6_Liu_study_metrics.csv",
+      "source": "/oak/stanford/groups/jamesz/ymao/reviewer_audit_20261219/figure6_pub10_5/source/Figure6_Liu_study_metrics.csv",
       "source_sha256": "10aa47211e2d4449d237fca3b94e65a83bc20583b457f861dd8ef8aa01bef06f"
     },
     "Figure6_Liu_study_metrics_queryonly.csv": {
       "released_sha256": "dd7419a6c962636552b349a612dfb9eccc1547cff2fee36eea5248f776c8448e",
-      "source": "/oak/stanford/groups/jamesz/ymao/reviewer_audit_20261219/figure6_pub10_best5/source/Figure6_Liu_study_metrics_queryonly.csv",
+      "source": "/oak/stanford/groups/jamesz/ymao/reviewer_audit_20261219/figure6_pub10_5/source/Figure6_Liu_study_metrics_queryonly.csv",
       "source_sha256": "dd7419a6c962636552b349a612dfb9eccc1547cff2fee36eea5248f776c8448e"
     },
     "Figure6_invivo_screen_meta.csv": {
