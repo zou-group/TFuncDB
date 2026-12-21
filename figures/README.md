@@ -1,7 +1,7 @@
 # Figures
 
 Scripts that plot the results in the paper's main figures from data files in this repository. Schematic and
-illustration panels (Fig. 2a–b, Fig. 3, Fig. 6a) are artwork, not results, and are not included.
+illustration panels (Fig. 1a–b, Fig. 3, Fig. 6a) are artwork, not results, and are not included.
 
 ```
 pip install -r figures/requirements.txt
@@ -11,8 +11,8 @@ python figures/figure4.py --out DIR # one figure
 
 | Figure | Script | Data read |
 |---|---|---|
-| 1 Corpus overview | `figure1.py` | `source_data/figure1/` (aggregates of the curated database) |
-| 2c–d T cell Curator benchmark | `figure2.py` | `source_data/figure2/panel_c.csv`, `panel_d.csv` (plotted values) and `per_study.csv` (the per-study values they come from); built from `../curation/benchmark/published/figure2_per_study.json` with `../curation/benchmark/compare.py` |
+| 1c TFuncDB structure (gene × assay slice and record card) | `figure1.py` | `source_data/figure1/panel_a_matrix.csv`, `panel_a_record.json`, `headline.json` |
+| 2a–c TFuncDB composition; 2d–e T cell Curator benchmark | `figure2.py` | a–c: `source_data/figure1/{headline.json, unique_perturbations.json, assays.csv}` (aggregates of the curated database); d–e: `source_data/figure2/panel_c.csv`, `panel_d.csv` (plotted values; file names keep an earlier layout's letters) and `per_study.csv` (the per-study values they come from); built from `../curation/benchmark/published/figure2_per_study.json` with `../curation/benchmark/compare.py` |
 | 4 FuncMap benchmark, effects and hits | `figure4.py` | `source_data/figure4/{summary,runs,paired}.csv` (bar values, per-run means, paired tests; the `overall` rows of `../funcmap/benchmark/results/summary/`) |
 | 5 FuncMap benchmark, directional hits | `figure5.py` | `../funcmap/benchmark/results/summary/{summary,paired}.csv` (rows `figure == "directional"`: `AUROC`, `P_at_200`, `recall_at_200`); `source_data/figure5/panel_d_phenotype.csv` (FuncMap by phenotype category) |
 | 6b–e Liu in vivo screens; all in vivo screens | `figure6.py` | `source_data/figure6/panel_b_metrics.csv` (b: AUROC, Spearman ρ, precision@200, recall@200 on all 32 hits); `panels_cd_genes.csv.gz` (c–d: each gene's median percentile across five runs, including leave-one-out scores for revealed hits); `panel_e_invivo.csv` (e: 30 in vivo screens) |

@@ -1,7 +1,7 @@
 # Curation benchmark
 
 Eleven published T-cell CRISPR screen studies, a hand-curated reference of the screens each one
-reports, a scorer, and the comparison published in the paper (Figure 2c,d): the curator agent
+reports, a scorer, and the comparison published in the paper (Figure 2d,e): the curator agent
 against two general-purpose agents.
 
 - [What is here](#what-is-here)

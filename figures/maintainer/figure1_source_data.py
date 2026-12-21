@@ -1,7 +1,7 @@
 """MAINTAINER-ONLY: regenerate figures/source_data/figure1/ from the curated database.
 
-Reviewers do not need this file: figures/figure1.py reads only the shipped files in
-figures/source_data/figure1/. This script needs the `duckdb` Python package and the released
+Reviewers do not need this file: figures/figure1.py (Fig. 1c) and figures/figure2.py (Fig. 2a-c) read only
+the shipped files in figures/source_data/figure1/. This script needs the `duckdb` Python package and the released
 database, downloaded into the repository folder (from the repository root):
 
   pip install --prefer-binary duckdb huggingface_hub
@@ -15,19 +15,14 @@ joined: functional_assay_instance, screen, cellular_system, intervention, assay_
 phenotype_readout.
 
 Writes
-  headline.json                   panel b headline numbers (Q1 totals + year range)
-  unique_perturbations.json       panel b "unique perturbations" tile
+  headline.json                   Fig. 2a headline numbers (Q1 totals + year range)
+  unique_perturbations.json       Fig. 2a "unique perturbations" tile
   assays.csv                      one row per assay instance: year, species, antigen receptor,
                                   perturbation type, library scale, phenotype category,
-                                  selection pressure, number of effects (panels b, c, d)
-  panel_a_matrix.csv              8 genes x 9 assays, effect_signed_score (panel a heatmap)
-  panel_a_record.json             fields of the highlighted record (panel a card)
-  panel_e_prolif_vs_persistence.csv
-                                  per-gene knockout proliferation vs persistence scores (panel e).
-                                  NOT written by this script: the shipped file is the input of
-                                  record. It was copied from the analysis pipeline, where no script
-                                  that wrote it was found, and it predates the audited database
-                                  (built on corpus_2026-11-20_metafix).
+                                  selection pressure, number of effects (Fig. 2a, b, c)
+  panel_a_matrix.csv              8 genes x 9 assays, effect_signed_score (Fig. 1c heatmap)
+  panel_a_record.json             fields of the highlighted record (Fig. 1c card)
+(the panel_a_* names keep the panel letter of an earlier layout)
 
 Run (from the repository root):
   python figures/maintainer/figure1_source_data.py
@@ -160,7 +155,6 @@ def main() -> None:
     )
     json.dump(rec, open(OUT / "panel_a_record.json", "w"), indent=1)
 
-    # panel e: the shipped panel_e_prolif_vs_persistence.csv is the input of record (see module docstring)
     print("wrote", *sorted(p.name for p in OUT.iterdir()), sep="\n  ")
 
 

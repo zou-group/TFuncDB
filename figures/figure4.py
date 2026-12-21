@@ -169,7 +169,7 @@ def grouped_legend(ax, x0: float, y0: float, line: float = 3.05, size: float = 5
 
 
 # ------------------------------------------------------------------------------------------- panel a (schematic)
-SCHEMATIC = ts.diverging()           # the house signed-effect scale (red = gene promotes), as in Figure 1a
+SCHEMATIC = ts.diverging()           # the house signed-effect scale (red = gene promotes), as in Figure 1c
 
 
 def panel_a(fig, top: float = 0.0, height: float = 42.0) -> None:
