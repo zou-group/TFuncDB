@@ -486,7 +486,8 @@
      "n_truth": 14,
      "cost_usd": {
       "billed": 1.95,
-      "nocache": 1.95
+      "nocache": 1.95,
+      "matched_cache": 1.95
      }
     },
     "blaeschke": {
@@ -2486,7 +2487,8 @@
      "n_truth": 60,
      "cost_usd": {
       "billed": 6.68,
-      "nocache": 6.68
+      "nocache": 6.68,
+      "matched_cache": 6.68
      }
     },
     "carnevale": {
@@ -2704,7 +2706,8 @@
      "n_truth": 6,
      "cost_usd": {
       "billed": 2.84,
-      "nocache": 2.84
+      "nocache": 2.84,
+      "matched_cache": 2.84
      }
     },
     "freimer": {
@@ -2856,7 +2859,8 @@
      "n_truth": 4,
      "cost_usd": {
       "billed": 1.06,
-      "nocache": 1.06
+      "nocache": 1.06,
+      "matched_cache": 1.06
      }
     },
     "garcia": {
@@ -2908,7 +2912,8 @@
      "n_truth": 1,
      "cost_usd": {
       "billed": 0.88,
-      "nocache": 0.88
+      "nocache": 0.88,
+      "matched_cache": 0.88
      }
     },
     "goodman": {
@@ -3566,7 +3571,8 @@
      "n_truth": 5,
      "cost_usd": {
       "billed": 1.2,
-      "nocache": 1.2
+      "nocache": 1.2,
+      "matched_cache": 1.2
      }
     },
     "legut": {
@@ -3652,7 +3658,8 @@
      "n_truth": 2,
      "cost_usd": {
       "billed": 0.75,
-      "nocache": 0.75
+      "nocache": 0.75,
+      "matched_cache": 0.75
      }
     },
     "roth": {
@@ -3870,7 +3877,8 @@
      "n_truth": 6,
      "cost_usd": {
       "billed": 1.12,
-      "nocache": 1.12
+      "nocache": 1.12,
+      "matched_cache": 1.12
      }
     },
     "schmidt": {
@@ -4187,7 +4195,8 @@
      "n_truth": 9,
      "cost_usd": {
       "billed": 2.0,
-      "nocache": 2.0
+      "nocache": 2.0,
+      "matched_cache": 2.0
      }
     },
     "shifrut": {
@@ -4372,13 +4381,14 @@
      "n_truth": 6,
      "cost_usd": {
       "billed": 1.55,
-      "nocache": 1.55
+      "nocache": 1.55,
+      "matched_cache": 1.55
      }
     }
    }
   },
   "claude_opus_4_8": {
-   "description": "Claude Opus 4.8 tool loop, prompt cache disabled",
+   "description": "Claude Opus 4.8 tool loop, tool loop",
    "studies": {
     "belk": {
      "tp": 272.3843,
@@ -4855,7 +4865,8 @@
      "n_truth": 14,
      "cost_usd": {
       "billed": 9.889805,
-      "nocache": 9.889805
+      "nocache": 9.889805,
+      "matched_cache": 3.06
      }
     },
     "blaeschke": {
@@ -6855,7 +6866,8 @@
      "n_truth": 60,
      "cost_usd": {
       "billed": 14.024555,
-      "nocache": 14.024555
+      "nocache": 14.024555,
+      "matched_cache": 3.07
      }
     },
     "carnevale": {
@@ -7073,7 +7085,8 @@
      "n_truth": 6,
      "cost_usd": {
       "billed": 9.17864,
-      "nocache": 9.17864
+      "nocache": 9.17864,
+      "matched_cache": 1.6
      }
     },
     "freimer": {
@@ -7225,7 +7238,8 @@
      "n_truth": 4,
      "cost_usd": {
       "billed": 5.80218,
-      "nocache": 5.80218
+      "nocache": 5.80218,
+      "matched_cache": 3.42
      }
     },
     "garcia": {
@@ -7277,7 +7291,8 @@
      "n_truth": 1,
      "cost_usd": {
       "billed": 8.897735,
-      "nocache": 8.897735
+      "nocache": 8.897735,
+      "matched_cache": 1.67
      }
     },
     "goodman": {
@@ -7935,7 +7950,8 @@
      "n_truth": 5,
      "cost_usd": {
       "billed": 5.829135,
-      "nocache": 5.829135
+      "nocache": 5.829135,
+      "matched_cache": 4.77
      }
     },
     "legut": {
@@ -8021,7 +8037,8 @@
      "n_truth": 2,
      "cost_usd": {
       "billed": 6.660485,
-      "nocache": 6.660485
+      "nocache": 6.660485,
+      "matched_cache": 3.07
      }
     },
     "roth": {
@@ -8239,7 +8256,8 @@
      "n_truth": 6,
      "cost_usd": {
       "billed": 7.327145,
-      "nocache": 7.327145
+      "nocache": 7.327145,
+      "matched_cache": 2.01
      }
     },
     "schmidt": {
@@ -8556,7 +8574,8 @@
      "n_truth": 9,
      "cost_usd": {
       "billed": 7.870435,
-      "nocache": 7.870435
+      "nocache": 7.870435,
+      "matched_cache": 1.84
      }
     },
     "shifrut": {
@@ -8741,13 +8760,14 @@
      "n_truth": 6,
      "cost_usd": {
       "billed": 8.42433,
-      "nocache": 8.42433
+      "nocache": 8.42433,
+      "matched_cache": 3.08
      }
     }
    }
   },
   "gpt_5_5": {
-   "description": "GPT-5.5 tool loop, prompt cache disabled",
+   "description": "GPT-5.5 tool loop, tool loop",
    "studies": {
     "belk": {
      "tp": 291.8867,
@@ -9228,7 +9248,8 @@
      "n_truth": 14,
      "cost_usd": {
       "billed": 1.853108,
-      "nocache": 2.63416375
+      "nocache": 2.63416375,
+      "matched_cache": 1.03
      }
     },
     "blaeschke": {
@@ -11228,7 +11249,8 @@
      "n_truth": 60,
      "cost_usd": {
       "billed": 2.306957,
-      "nocache": 3.981965
+      "nocache": 3.981965,
+      "matched_cache": 1.71
      }
     },
     "carnevale": {
@@ -11446,7 +11468,8 @@
      "n_truth": 6,
      "cost_usd": {
       "billed": 1.484214,
-      "nocache": 2.58495
+      "nocache": 2.58495,
+      "matched_cache": 1.05
      }
     },
     "freimer": {
@@ -11565,7 +11588,8 @@
      "n_truth": 4,
      "cost_usd": {
       "billed": 1.571248,
-      "nocache": 2.27742375
+      "nocache": 2.27742375,
+      "matched_cache": 0.82
      }
     },
     "garcia": {
@@ -11617,7 +11641,8 @@
      "n_truth": 1,
      "cost_usd": {
       "billed": 1.868168,
-      "nocache": 2.7920725
+      "nocache": 2.7920725,
+      "matched_cache": 1.2
      }
     },
     "goodman": {
@@ -12145,7 +12170,8 @@
      "n_truth": 5,
      "cost_usd": {
       "billed": 0.844798,
-      "nocache": 2.38046875
+      "nocache": 2.38046875,
+      "matched_cache": 0.87
      }
     },
     "legut": {
@@ -12231,7 +12257,8 @@
      "n_truth": 2,
      "cost_usd": {
       "billed": 0.929829,
-      "nocache": 2.754955
+      "nocache": 2.754955,
+      "matched_cache": 1.17
      }
     },
     "roth": {
@@ -12449,7 +12476,8 @@
      "n_truth": 6,
      "cost_usd": {
       "billed": 1.507304,
-      "nocache": 2.45597625
+      "nocache": 2.45597625,
+      "matched_cache": 0.73
      }
     },
     "schmidt": {
@@ -12700,7 +12728,8 @@
      "n_truth": 9,
      "cost_usd": {
       "billed": 1.738064,
-      "nocache": 2.92750375
+      "nocache": 2.92750375,
+      "matched_cache": 1.67
      }
     },
     "shifrut": {
@@ -12918,7 +12947,8 @@
      "n_truth": 6,
      "cost_usd": {
       "billed": 2.219109,
-      "nocache": 3.561765
+      "nocache": 3.561765,
+      "matched_cache": 1.45
      }
     }
    }

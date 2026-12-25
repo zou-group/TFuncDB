@@ -35,7 +35,6 @@ both recorded here rather than buried:
 from __future__ import annotations
 
 import json
-import os
 import sys
 import time
 from collections import Counter
@@ -88,11 +87,6 @@ def _usd(model: str, usage_total: dict) -> float:
                   + usage_total.get("output_tokens", 0) * p["output"]) / 1e6, 6)
 
 
-#: CURATOR_NO_CACHE=1 removes every cache breakpoint, so each turn pays full input price for
-#: the whole context. Used to measure the true cost of carrying a study's full text and tables.
-NO_CACHE = os.environ.get("CURATOR_NO_CACHE") == "1"
-
-
 def _mark_cache_breakpoints(messages: list) -> None:
     """Roll the message-history cache breakpoints forward, in place.
 
@@ -104,13 +98,6 @@ def _mark_cache_breakpoints(messages: list) -> None:
     Only messages this module builds are touched — the assistant turns are the SDK's own content
     blocks, echoed back unmodified because thinking blocks must survive the round trip.
     """
-    if NO_CACHE:
-        for m in messages:
-            if isinstance(m.get("content"), list):
-                for b in m["content"]:
-                    if isinstance(b, dict):
-                        b.pop("cache_control", None)
-        return
     marks = [i for i, m in enumerate(messages)
              if m.get("role") == "user" and isinstance(m.get("content"), list)]
     keep = set(marks[-MAX_MESSAGE_BREAKPOINTS:])
@@ -145,12 +132,10 @@ def _run_messages(study: str, k: int, cfg: dict, ws: Path, prompt: str, *,
     delegate_fn = None
     if G.DELEGATE_ON:
         from delegate import make_anthropic_delegate
-        delegate_fn = make_anthropic_delegate(client, model, box, events, usage_total,
-                                              no_cache=NO_CACHE)
+        delegate_fn = make_anthropic_delegate(client, model, box, events, usage_total)
     # Breakpoint on the last tool definition: `tools` renders before `system` and `messages`, so
     # this caches the one part of the request that is byte-identical on every single turn.
-    if not NO_CACHE:
-        tools[-1] = {**tools[-1], "cache_control": {"type": "ephemeral"}}
+    tools[-1] = {**tools[-1], "cache_control": {"type": "ephemeral"}}
 
     # No system prompt: arm C sends the task as the sole user message and adds nothing else, so
     # inventing one here would be a scaffold difference wearing a caching costume.

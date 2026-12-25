@@ -18,8 +18,16 @@ Data:
   d-e  source_data/figure2/panel_c.csv and panel_d.csv (the plotted values of d and e; per_study.csv holds the
        per-study values they are computed from). maintainer/figure2_source_data.py writes them from
        ../curation/benchmark/published/figure2_per_study.json with the statistics code that produced the published
-       tables (../curation/benchmark/compare.py: pooled metrics, seeded bootstrap, exact Wilcoxon). GPT-5.5 cost
-       is on the no-cache basis, as in the paper. (The file names keep the panel letters of an earlier layout.)
+       tables (../curation/benchmark/compare.py: pooled metrics, seeded bootstrap, exact Wilcoxon).
+       (The file names keep the panel letters of an earlier layout.)
+
+Cost is on the matched-caching basis, the repository default: both baselines were rerun with prompt caching
+enabled (2026-12-24, same inputs, scorer and judge), so all three arms are priced alike. The published runs
+had caching disabled for the two baselines while the Curator kept its own, which made the baselines look
+dearer than they need be. Panel e keeps that older basis as a second row, because the conclusion moves: the
+Curator's cost advantage over Opus is large and significant as published, and not significant once caching is
+matched. Only cost changes between the bases - the scores in d and e are those of the published runs
+throughout.
 
 Run:  python figures/figure2.py [--out DIR]      (default DIR = figures/out)
 Writes Figure2.pdf / .svg / .png (180 mm wide, PNG at 450 dpi).
@@ -60,6 +68,9 @@ METRIC_KEY = {"F1": "F1", "Precision": "precision", "Recall": "recall",
               "Cost": "cost"}
 PER_STUDY_KEY = {"F1": "f1", "precision": "p", "recall": "r", "exact": "exact",
                  "drec": "drec", "cost": "cost"}
+# "Cost" is the repository default: both baselines rerun with prompt caching enabled, so every
+# arm is priced alike. COST_PUBLISHED is the basis the paper used, kept for comparison in e.
+COST, COST_PUBLISHED = "Cost", "Cost (as published)"
 
 
 def load_compare_module():
@@ -80,7 +91,7 @@ def benchmark_statistics():
     the same resampled study sets; one pass per comparison therefore reproduces every row.
     """
     cmp = load_compare_module()
-    pub = cmp.load_published("nocache")
+    pub = cmp.load_published()
     S = {a: pub[a][1] for a in ARMS}
     studies, nb = cmp.STUDIES, cmp.NB
     keys = list(METRIC_KEY.values())
@@ -111,6 +122,25 @@ def benchmark_statistics():
             alt = "less" if k == "cost" else "greater"     # pre-specified: Curator better/cheaper
             table2[m][y] = (ptx[k] - pty[k], d[int(0.025 * nb)], d[int(0.975 * nb) - 1],
                             cmp.wilcoxon(dx, alt))
+
+    # The paper's cost basis, same statistics: only the per-study cost differs between S and S_pb.
+    S_pb = {a: cmp.load_published("nocache")[a][1] for a in ARMS}
+    table1[COST_PUBLISHED] = {}
+    for a in ARMS:
+        ci = cmp.boot(studies, lambda sel, a=a: cmp.pooled(S_pb[a], sel))     # seed 0
+        table1[COST_PUBLISHED][a] = (cmp.pooled(S_pb[a], studies)["cost"], ci["cost"][0], ci["cost"][1])
+    table2[COST_PUBLISHED] = {}
+    for y in BASELINES:
+        random.seed(1)
+        draws = []
+        for _ in range(nb):
+            sel = [random.choice(studies) for _ in studies]
+            draws.append(cmp.pooled(S_pb[x], sel)["cost"] - cmp.pooled(S_pb[y], sel)["cost"])
+        d = sorted(draws)
+        dx = [S_pb[x][s]["cost"] - S_pb[y][s]["cost"] for s in studies]
+        est = cmp.pooled(S_pb[x], studies)["cost"] - cmp.pooled(S_pb[y], studies)["cost"]
+        table2[COST_PUBLISHED][y] = (est, d[int(0.025 * nb)], d[int(0.975 * nb) - 1],
+                                     cmp.wilcoxon(dx, "less"))
     return table1, table2
 
 
@@ -119,11 +149,13 @@ def load_source_data(folder: Path = HERE / "source_data" / "figure2"):
     import csv
     t1 = {m: {} for m in METRIC_KEY}
     for r in csv.DictReader(open(folder / "panel_c.csv")):
-        t1[r["metric"]][r["arm"]] = (float(r["estimate"]), float(r["ci_low"]), float(r["ci_high"]))
+        t1.setdefault(r["metric"], {})[r["arm"]] = (float(r["estimate"]), float(r["ci_low"]),
+                                                    float(r["ci_high"]))
     t2 = {m: {} for m in METRIC_KEY}
     for r in csv.DictReader(open(folder / "panel_d.csv")):
-        t2[r["metric"]][r["baseline"]] = (float(r["difference"]), float(r["ci_low"]), float(r["ci_high"]),
-                                          float(r["p_wilcoxon_one_sided"]))
+        t2.setdefault(r["metric"], {})[r["baseline"]] = (float(r["difference"]), float(r["ci_low"]),
+                                                         float(r["ci_high"]),
+                                                         float(r["p_wilcoxon_one_sided"]))
     return t1, t2
 
 
@@ -511,10 +543,10 @@ def draw_d(fig, H, T1):
     ax.set_ylabel("Score")
     ax.tick_params(axis="x", length=0, pad=2.5)
 
-    bars(axc, np.array(0.0), "Cost")
+    bars(axc, np.array(0.0), COST)
     axc.set_xlim(-0.55, 0.55)
-    axc.set_ylim(0, 10)
-    axc.set_yticks([0, 2, 4, 6, 8, 10])
+    axc.set_ylim(0, 4)
+    axc.set_yticks([0, 1, 2, 3, 4])
     axc.set_xticks([0], ["Cost"])
     axc.tick_params(axis="x", length=0, pad=2.5)
     axc.set_ylabel("Cost per study (USD)", labelpad=2)
@@ -532,7 +564,7 @@ def draw_e(fig, H, T2):
     mm = lambda x, y, w, h: [(X0 + x) / W, y / H, w / W, h / H]  # noqa: E731
     AX0, AXW = 27.0, 44.0
     ax = fig.add_axes(mm(AX0, 19.8, AXW, PH - 7.4 - 19.8))
-    axc = fig.add_axes(mm(AX0, 7.6, AXW, 5.4))
+    axc = fig.add_axes(mm(AX0, 7.6, AXW, 7.0))
     xp = (X0 + 73.5) / W                                  # left edge of the P column
 
     def stars(p):
@@ -557,10 +589,11 @@ def draw_e(fig, H, T2):
     ax.set_xlim(-0.1, 0.7)
     ax.set_xticks([0, 0.2, 0.4, 0.6])
     ax.set_xlabel("Difference in score (Curator − baseline)", labelpad=1.5)
-    forest(axc, ["Cost"])
-    axc.set_xlim(-8, 1)
-    axc.set_xticks([-8, -6, -4, -2, 0])
-    axc.set_ylim(0.62, -0.62)
+    forest(axc, [COST, COST_PUBLISHED])
+    axc.set_xlim(-8, 2)
+    axc.set_xticks([-8, -6, -4, -2, 0, 2])
+    axc.set_yticks([0, 1], ["Cost, matched caching", "Cost, as published"])
+    axc.set_ylim(1.55, -0.55)
     axc.set_xlabel("Difference in cost per study (USD)", labelpad=1.5)
 
     fig.text(xp, (PH - 6.6) / H, "P", style="italic", fontsize=5.0, ha="left", va="bottom")

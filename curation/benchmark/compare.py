@@ -61,8 +61,20 @@ def _stats(tp, ref, emit, ex, dc, dr, cost, f1, p, r) -> dict:
             "drec": (sum(dr) / len(dr)) if dr else None}
 
 
-def load_published(cost_mode: str = "nocache") -> dict:
-    """arm -> (label, {study: stats})."""
+def load_published(cost_mode: str = "matched_cache") -> dict:
+    """arm -> (label, {study: stats}).
+
+    cost_mode selects the cost basis of the baselines. matched_cache is the default:
+    it is the only basis on which all three arms are priced alike, and it is the condition
+    baselines/run_baselines.py now runs.
+      billed         what the published runs were charged.
+      nocache        every input token of the published runs priced at the uncached rate;
+                     the basis used in the paper, because the baselines' cache-disable leaked.
+      matched_cache  measured rerun of both baselines with prompt caching enabled
+                     (2026-12-24), so all three arms are priced under the same caching
+                     regime. Only the ten benchmark studies were rerun. Per-study costs,
+                     token counts and that rerun's own scores: published/matched_cache_rerun.json
+    """
     data = json.loads(PUBLISHED.read_text())
     labels = {"curator_v16": "Curator v16", "claude_opus_4_8": "Claude Opus 4.8",
               "gpt_5_5": "GPT-5.5"}
@@ -72,7 +84,7 @@ def load_published(cost_mode: str = "nocache") -> dict:
         for s, d in rec["studies"].items():
             per[s] = _stats(d["tp"], d["ref"], d["emit"], d["exact_scores"],
                             d["descriptive_conformance_scores"],
-                            d["descriptive_recovery_scores"], d["cost_usd"][cost_mode],
+                            d["descriptive_recovery_scores"], d["cost_usd"].get(cost_mode),
                             d["f1"], d["precision"], d["recall"])
         out[arm] = (labels[arm], per)
     return out
@@ -174,7 +186,7 @@ def holm(ps: list[float]) -> list[float]:
     return out
 
 
-def published_tables(pub: dict, cost_mode: str) -> list[str]:
+def published_tables(pub: dict, cost_mode: str = "matched_cache") -> list[str]:
     arms = ["curator_v16", "claude_opus_4_8", "gpt_5_5"]
     S = {a: pub[a][1] for a in arms}
     names = {a: pub[a][0] for a in arms}
@@ -182,10 +194,14 @@ def published_tables(pub: dict, cost_mode: str) -> list[str]:
     ci = {a: boot(STUDIES, lambda sel, a=a: pooled(S[a], sel)) for a in arms}
     L: list[str] = []
     W = L.append
-    W(f"*Baseline cost basis: GPT-5.5 `{cost_mode}`"
-      + (" (every input token priced at the uncached rate; its cache-disable leaked 42-60%)"
-         if cost_mode == "nocache" else " (what was charged, cache leak included)")
-      + ". Opus measured cache_read = 0, so billed equals the no-cache price.*\n")
+    basis = {"billed": "provider-reported billed token cost of the published runs.",
+             "nocache": "every input token of the published runs priced at the uncached rate;"
+                        " the baselines' cache-disable leaked 42-60%, so this is the paper's basis.",
+             "matched_cache": "both baselines rerun 2026-12-24 with prompt caching enabled, so"
+                              " every arm is priced under the same caching regime; scores stay"
+                              " those of the published runs."}[cost_mode]
+    W(f"*Baseline cost basis: `{cost_mode}` ({basis})"
+      " Opus measured cache_read = 0 in the published runs, so its billed equals its no-cache price.*\n")
     W("## Table 1. Performance, 10 studies, with 95% confidence intervals\n")
     W("| Metric | " + " | ".join(names[a] for a in arms) + " |")
     W("|---|" + "---|" * len(arms))
@@ -289,8 +305,11 @@ def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--run-tag", help="also report benchmark/runs/<tag>/ beside the published Curator arm")
     ap.add_argument("--runs-root", type=Path, default=BENCH / "runs")
-    ap.add_argument("--cost", choices=["nocache", "billed"], default="nocache",
-                    help="cost basis of the GPT-5.5 baseline (default nocache, as in the paper)")
+    ap.add_argument("--cost", choices=["matched_cache", "billed", "nocache"],
+                    default="matched_cache",
+                    help="cost basis of the baselines (default matched_cache, every arm priced"
+                         " with caching enabled; billed is what the published runs were charged;"
+                         " nocache is the basis used in the paper)")
     ap.add_argument("--out", type=Path, help="also write the tables to this Markdown file")
     a = ap.parse_args()
     pub = load_published(a.cost)

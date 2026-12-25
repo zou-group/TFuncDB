@@ -34,7 +34,6 @@ import shutil
 import subprocess
 import sys
 import time
-import uuid
 from collections import Counter
 from pathlib import Path
 
@@ -63,11 +62,6 @@ PRICES: dict[str, dict[str, float]] = {
     "gpt-5.3-codex": {"input": 1.25, "cached_input": 0.125, "output": 10.00},
 }
 DEFAULT_PRICE = {"input": 1.25, "cached_input": 0.125, "output": 10.00}
-
-#: CURATOR_NO_CACHE=1 forces every request to pay full input price. On this API that means a
-#: unique `prompt_cache_key` per request (there is no opt-out flag) AND resending the history
-#: rather than referencing it with `previous_response_id`.
-NO_CACHE = os.environ.get("CURATOR_NO_CACHE") == "1"
 
 MAX_TOOL_OUTPUT = 30_000        # chars returned to the model from any one tool call
 DEFAULT_BASH_TIMEOUT = 120      # seconds
@@ -371,14 +365,11 @@ def _run_responses(study: str, k: int, cfg: dict, ws: Path, prompt: str, *,
             "reasoning_effort": "high"}
 
     pending_input: list = [{"role": "user", "content": prompt}]
-    #: Only needed under NO_CACHE, where the prefix cannot be referenced server-side.
-    full_history: list = []
     prev_id: str | None = None
     delegate_fn = None
     if DELEGATE_ON:
         from delegate import make_openai_delegate
-        delegate_fn = make_openai_delegate(client, model, box, events, usage_total,
-                                           no_cache=NO_CACHE)
+        delegate_fn = make_openai_delegate(client, model, box, events, usage_total)
     use_reasoning = True
     t0 = time.time()
 
@@ -387,14 +378,7 @@ def _run_responses(study: str, k: int, cfg: dict, ws: Path, prompt: str, *,
             meta["error"] = "timeout"
             break
         kwargs = {"model": model, "tools": TOOLS, "input": pending_input}
-        if NO_CACHE:
-            # Measured: a UNIQUE prompt_cache_key per request drives cached_tokens to 0
-            # (verified 2026-10-14: 5,888 -> 0 on a repeated 6k-token prefix). OpenAI has no
-            # documented cache opt-out, and `previous_response_id` would carry the prefix
-            # server-side, so the history is resent in full instead.
-            kwargs["prompt_cache_key"] = f"nocache-{uuid.uuid4().hex}"
-            kwargs["input"] = full_history + pending_input
-        elif prev_id:
+        if prev_id:
             kwargs["previous_response_id"] = prev_id
         if use_reasoning:
             kwargs["reasoning"] = {"effort": "high"}
@@ -443,13 +427,6 @@ def _run_responses(study: str, k: int, cfg: dict, ws: Path, prompt: str, *,
 
         if not calls:
             break
-
-        if NO_CACHE:
-            # EVERY output item is carried forward, not just function_call/message. A reasoning
-            # model rejects a replayed `function_call` whose `reasoning` item is missing
-            # ("provided without its required 'reasoning' item"), so filtering the history is
-            # what broke the first attempt at this.
-            full_history = full_history + pending_input + [_dump(i) for i in resp.output]
 
         pending_input = []
         for call in calls:

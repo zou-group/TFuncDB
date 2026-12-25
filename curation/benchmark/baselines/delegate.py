@@ -81,8 +81,7 @@ def _sub_prompt(task: str, files: list[str]) -> str:
     )
 
 
-def make_openai_delegate(client, model: str, box, events: list, usage_total: dict,
-                         no_cache: bool = False) -> Callable[[dict, int], str]:
+def make_openai_delegate(client, model: str, box, events: list, usage_total: dict) -> Callable[[dict, int], str]:
     """Sub-agent runner for the GPT arm. Returns `delegate(args, parent_step) -> str`."""
     import predict_gpt as G                 # noqa: PLC0415  (avoids an import cycle);
     #: these modules are loaded as top-level by a sys.path insertion, not as a
@@ -100,23 +99,15 @@ def make_openai_delegate(client, model: str, box, events: list, usage_total: dic
         events.append({"type": "delegate_start", "step": parent_step, "subagent_id": sid,
                        "model": model, "task": task, "files": files})
         pending: list = [{"role": "user", "content": _sub_prompt(task, files)}]
-        #: Under no_cache the conversation cannot be referenced with `previous_response_id`,
-        #: so the sub-agent must carry its own history — including the `function_call` and
-        #: `reasoning` items, not just the outputs. Omitting it made every sub-agent die on
-        #: its second turn with "No tool call found for function call output with call_id",
-        #: which looked like a fan-out the model could not do rather than a harness bug.
-        history: list = []
         prev: Optional[str] = None
         final = ""
         t0 = time.time()
         for step in range(1, SUB_MAX_STEPS + 1):
             kw: dict[str, Any] = dict(model=model, tools=sub_tools,
-                                      input=(history + pending) if no_cache else pending,
+                                      input=pending,
                                       max_output_tokens=SUB_MAX_TOKENS,
                                       reasoning={"effort": "medium"})
-            if no_cache:
-                kw["prompt_cache_key"] = f"nocache-{uuid.uuid4().hex}"
-            elif prev:
+            if prev:
                 kw["previous_response_id"] = prev
             try:
                 resp = client.responses.create(**kw)
@@ -143,8 +134,6 @@ def make_openai_delegate(client, model: str, box, events: list, usage_total: dic
                 final = "\n".join(texts)
             if not calls:
                 break
-            if no_cache:
-                history = history + pending + [G._dump(i) for i in resp.output]
             pending = []
             for call in calls:
                 try:
@@ -164,8 +153,7 @@ def make_openai_delegate(client, model: str, box, events: list, usage_total: dic
     return run
 
 
-def make_anthropic_delegate(client, model: str, box, events: list, usage_total: dict,
-                            no_cache: bool = False) -> Callable[[dict, int], str]:
+def make_anthropic_delegate(client, model: str, box, events: list, usage_total: dict) -> Callable[[dict, int], str]:
     """Sub-agent runner for the Opus arm. Same contract, Messages API."""
     import predict_gpt as G                 # the registry is shared
     sub_tools = [t for t in G.anthropic_tools() if t["name"] != "delegate"]

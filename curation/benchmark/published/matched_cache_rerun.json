@@ -1,0 +1,265 @@
+{
+ "what": "Matched-caching rerun of the two baseline arms: the published comparison ran them with prompt caching disabled while the Curator kept its own, so the arms were not priced alike. Rerun with caching enabled, which is how baselines/run_baselines.py now runs them; everything else held fixed. The switch that disabled caching has since been removed from the repository.",
+ "date": "2026-12-24",
+ "slurm_job": 56986462,
+ "inputs": "benchmark/studies, every file verified byte-for-byte against studies/manifest.tsv",
+ "scorer": "v4",
+ "judge": "claude-sonnet-5-5 reading the whole paper",
+ "runs_per_arm": 1,
+ "blinding": "arms run in $BENCH_WORK/blind/<arm>/<study>/k8; all 20 runs passed the audit",
+ "used_for": "the matched_cache cost basis in figure2_per_study.json and Figure 2d/2e.",
+ "not_used_for": "scores. Figure 2 keeps the scores of the published runs. The f1 recorded here is this rerun's own score, reported so the rerun is auditable; with one run per arm per study it is not separable from run-to-run variance. Caching changes billing, not prompt content, on the Anthropic path.",
+ "pricing": "per-study usd reprices exactly from the token counts below: Opus 4.8 $5.00/M input, $0.50/M cache read, $6.25/M cache write, $25.00/M output; GPT-5.5 $1.25/M input, $0.125/M cached input, $10.00/M output. OpenAI reports cached_input_tokens as a subset of input_tokens; Anthropic reports cache_read/cache_creation separately.",
+ "arms": {
+  "claude_opus_4_8": {
+   "model": "claude-opus-4-8",
+   "studies": {
+    "belk": {
+     "cost_usd": 3.055388,
+     "f1": 0.9092,
+     "wall_s": 794.1,
+     "usage": {
+      "input_tokens": 57,
+      "cache_read_tokens": 2356582,
+      "cache_creation_tokens": 131214,
+      "output_tokens": 42269
+     },
+     "cache_share_of_input": 0.9472
+    },
+    "blaeschke": {
+     "cost_usd": 3.068247,
+     "f1": 0.5712,
+     "wall_s": 537.7,
+     "usage": {
+      "input_tokens": 47,
+      "cache_read_tokens": 2281336,
+      "cache_creation_tokens": 150439,
+      "output_tokens": 39484
+     },
+     "cache_share_of_input": 0.9381
+    },
+    "carnevale": {
+     "cost_usd": 1.596904,
+     "f1": 0.9673,
+     "wall_s": 468.0,
+     "usage": {
+      "input_tokens": 35,
+      "cache_read_tokens": 909809,
+      "cache_creation_tokens": 87272,
+      "output_tokens": 23855
+     },
+     "cache_share_of_input": 0.9124
+    },
+    "freimer": {
+     "cost_usd": 3.417873,
+     "f1": 0.6915,
+     "wall_s": 758.1,
+     "usage": {
+      "input_tokens": 123348,
+      "cache_read_tokens": 1654640,
+      "cache_creation_tokens": 123298,
+      "output_tokens": 48128
+     },
+     "cache_share_of_input": 0.8703
+    },
+    "garcia": {
+     "cost_usd": 1.670198,
+     "f1": 0.4756,
+     "wall_s": 358.9,
+     "usage": {
+      "input_tokens": 27,
+      "cache_read_tokens": 730664,
+      "cache_creation_tokens": 101013,
+      "output_tokens": 26936
+     },
+     "cache_share_of_input": 0.8785
+    },
+    "henriksson": {
+     "cost_usd": 4.769147,
+     "f1": 0.9457,
+     "wall_s": 613.2,
+     "usage": {
+      "input_tokens": 462635,
+      "cache_read_tokens": 1392395,
+      "cache_creation_tokens": 101784,
+      "output_tokens": 44945
+     },
+     "cache_share_of_input": 0.7116
+    },
+    "legut": {
+     "cost_usd": 3.072302,
+     "f1": 0.214,
+     "wall_s": 547.6,
+     "usage": {
+      "input_tokens": 57,
+      "cache_read_tokens": 2587584,
+      "cache_creation_tokens": 125732,
+      "output_tokens": 39696
+     },
+     "cache_share_of_input": 0.9536
+    },
+    "roth": {
+     "cost_usd": 2.013541,
+     "f1": 0.7665,
+     "wall_s": 415.4,
+     "usage": {
+      "input_tokens": 27,
+      "cache_read_tokens": 876225,
+      "cache_creation_tokens": 120743,
+      "output_tokens": 32826
+     },
+     "cache_share_of_input": 0.8789
+    },
+    "schmidt": {
+     "cost_usd": 1.838599,
+     "f1": 0.8508,
+     "wall_s": 450.4,
+     "usage": {
+      "input_tokens": 37,
+      "cache_read_tokens": 980954,
+      "cache_creation_tokens": 87366,
+      "output_tokens": 32076
+     },
+     "cache_share_of_input": 0.9182
+    },
+    "shifrut": {
+     "cost_usd": 3.077756,
+     "f1": 0.7795,
+     "wall_s": 1035.9,
+     "usage": {
+      "input_tokens": 51,
+      "cache_read_tokens": 2063364,
+      "cache_creation_tokens": 136455,
+      "output_tokens": 47719
+     },
+     "cache_share_of_input": 0.9379
+    }
+   }
+  },
+  "gpt_5_5": {
+   "model": "gpt-5.5",
+   "studies": {
+    "belk": {
+     "cost_usd": 1.033532,
+     "f1": 0.8705,
+     "wall_s": 685.5,
+     "usage": {
+      "input_tokens": 2156904,
+      "cached_input_tokens": 1965056,
+      "output_tokens": 54809,
+      "reasoning_tokens": 9598
+     },
+     "cache_share_of_input": 0.9111
+    },
+    "blaeschke": {
+     "cost_usd": 1.705355,
+     "f1": 0.3476,
+     "wall_s": 1879.6,
+     "usage": {
+      "input_tokens": 3319575,
+      "cached_input_tokens": 2905088,
+      "output_tokens": 82411,
+      "reasoning_tokens": 9196
+     },
+     "cache_share_of_input": 0.8751
+    },
+    "carnevale": {
+     "cost_usd": 1.049891,
+     "f1": 0.9706,
+     "wall_s": 2056.4,
+     "usage": {
+      "input_tokens": 2639284,
+      "cached_input_tokens": 2446848,
+      "output_tokens": 50349,
+      "reasoning_tokens": 11206
+     },
+     "cache_share_of_input": 0.9271
+    },
+    "freimer": {
+     "cost_usd": 0.817618,
+     "f1": 0.7907,
+     "wall_s": 586.2,
+     "usage": {
+      "input_tokens": 1655309,
+      "cached_input_tokens": 1478656,
+      "output_tokens": 41197,
+      "reasoning_tokens": 8628
+     },
+     "cache_share_of_input": 0.8933
+    },
+    "garcia": {
+     "cost_usd": 1.197486,
+     "f1": 0.4756,
+     "wall_s": 655.8,
+     "usage": {
+      "input_tokens": 1973541,
+      "cached_input_tokens": 1684480,
+      "output_tokens": 62560,
+      "reasoning_tokens": 5526
+     },
+     "cache_share_of_input": 0.8535
+    },
+    "henriksson": {
+     "cost_usd": 0.866554,
+     "f1": 0.947,
+     "wall_s": 480.0,
+     "usage": {
+      "input_tokens": 1615269,
+      "cached_input_tokens": 1396224,
+      "output_tokens": 41822,
+      "reasoning_tokens": 6663
+     },
+     "cache_share_of_input": 0.8644
+    },
+    "legut": {
+     "cost_usd": 1.173954,
+     "f1": 0.2338,
+     "wall_s": 996.2,
+     "usage": {
+      "input_tokens": 2039224,
+      "cached_input_tokens": 1807872,
+      "output_tokens": 65878,
+      "reasoning_tokens": 9798
+     },
+     "cache_share_of_input": 0.8865
+    },
+    "roth": {
+     "cost_usd": 0.729326,
+     "f1": 0.6664,
+     "wall_s": 397.8,
+     "usage": {
+      "input_tokens": 1385064,
+      "cached_input_tokens": 1210368,
+      "output_tokens": 35966,
+      "reasoning_tokens": 11190
+     },
+     "cache_share_of_input": 0.8739
+    },
+    "schmidt": {
+     "cost_usd": 1.66978,
+     "f1": 0.8295,
+     "wall_s": 2183.1,
+     "usage": {
+      "input_tokens": 5003800,
+      "cached_input_tokens": 4615680,
+      "output_tokens": 60767,
+      "reasoning_tokens": 9847
+     },
+     "cache_share_of_input": 0.9224
+    },
+    "shifrut": {
+     "cost_usd": 1.451888,
+     "f1": 0.8845,
+     "wall_s": 1871.2,
+     "usage": {
+      "input_tokens": 1876667,
+      "cached_input_tokens": 1605632,
+      "output_tokens": 91239,
+      "reasoning_tokens": 9874
+     },
+     "cache_share_of_input": 0.8556
+    }
+   }
+  }
+ }
+}

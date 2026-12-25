@@ -23,13 +23,15 @@ OUT = HERE / "source_data" / "figure2"
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
     cmp = F.load_compare_module()
-    pub = cmp.load_published("nocache")
+    pub = cmp.load_published()
+    pub_pb = cmp.load_published("nocache")   # the basis the paper used, for comparison
     with open(OUT / "per_study.csv", "w", newline="") as fh:
         w = csv.writer(fh); w.writerow(["study", "arm", "metric", "value"])
         for arm in F.ARMS:
             for study in cmp.STUDIES:
                 for label, key in F.METRIC_KEY.items():
                     w.writerow([study, arm, label, repr(float(pub[arm][1][study][F.PER_STUDY_KEY[key]]))])
+                w.writerow([study, arm, F.COST_PUBLISHED, repr(float(pub_pb[arm][1][study]["cost"]))])
     t1, t2 = F.benchmark_statistics()
     with open(OUT / "panel_c.csv", "w", newline="") as fh:
         w = csv.writer(fh); w.writerow(["metric", "arm", "estimate", "ci_low", "ci_high"])

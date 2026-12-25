@@ -212,7 +212,7 @@ repository, as the baseline arms do.
 `baselines/run_baselines.py` runs the two general-purpose agents of the published comparison:
 `claude-opus-4-8` and `gpt-5.5`, each in the same plain tool loop (bash, read, write, edit, glob,
 grep, plus a `delegate` tool for fan-out), with a prompt that requires reading the whole
-manuscript and every row of every table, and with prompt caching disabled. Its header lists
+manuscript and every row of every table, and with prompt caching enabled. Its header lists
 the conditions and how to score the output.
 
 ```bash
@@ -220,9 +220,13 @@ export BENCH_WORK=/somewhere/outside/the/repository      # blinded workspaces go
 python benchmark/baselines/run_baselines.py claude_matched,gpt belk,roth
 ```
 
-The published runs cost about $8.4 per study (Opus) and $1.6 per study billed, $2.8 with every
-input token priced uncached (GPT-5.5). The price tables inside the two arm modules are
-placeholders, so price the token counts yourself.
+With caching enabled the two arms cost about $2.8 per study (Opus) and $1.2 (GPT-5.5); both
+cache about 89% of their input tokens. The published runs of 2026-10-15 instead ran these
+arms with caching disabled while the Curator kept its own, and cost $8.4 and $1.6 billed
+($2.8 for GPT-5.5 with every input token priced uncached); that condition and its code are
+gone, and `published/figure2_per_study.json` keeps all three cost bases. Per-study costs,
+token counts and cache shares: `published/matched_cache_rerun.json`. The price tables inside
+the two arm modules are placeholders, so price the token counts yourself.
 
 ## What the benchmark does not measure
 

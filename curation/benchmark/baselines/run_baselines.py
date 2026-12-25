@@ -9,10 +9,10 @@ Arms
   gpt              gpt-5.5 in the same tool loop (OpenAI Responses API)
 Both get the same six tools (bash, read, write, edit, glob, grep) plus `delegate` for fan-out,
 the same prompt (prompt_generalist_fanout.md: read the whole manuscript and every row of every
-sheet), the same staged inputs, the same step and wall-clock caps, and no prompt caching. These
-are the conditions of the published runs; each is an environment variable you can override:
+sheet), the same staged inputs, the same step and wall-clock caps, and prompt caching enabled.
+Each condition is an environment variable you can override:
 
-    CURATOR_GENERALIST_PROMPT=prompt_generalist_fanout.md   CURATOR_NO_CACHE=1
+    CURATOR_GENERALIST_PROMPT=prompt_generalist_fanout.md
     CURATOR_DELEGATE=1   CURATOR_MAX_SUBAGENTS=8   CURATOR_SUB_MAX_STEPS=24
 
 Blinding. An arm works in its own folder under $BENCH_WORK/blind/<arm>/<study>/k<K>/ holding only
@@ -26,11 +26,20 @@ Output is the flat contract of ../scoring/OUTPUT_FORMAT.md in <workspace>/out/. 
     python benchmark/scoring/score_run.py --run <workspace>/out --study <study> --out <dir> \
         --scorer v4 --judge --judge-models claude-sonnet-5-5
 
-Cost. The published runs cost about $8.4 per study for claude_matched and $1.6 for gpt (billed;
-$2.8 with every input token priced uncached). The price tables inside predict_gpt.py and
-predict_claude_matched.py are placeholders: take token counts from the run and price them
-yourself. These arms were not re-run when this release was checked; the published per-study
-scores are in ../published/figure2_per_study.json.
+Caching. Both arms cache: the Anthropic arm rolls cache breakpoints over the message history and
+pins one on the last tool definition, and the OpenAI arm references its prefix server-side with
+`previous_response_id`. This is also how the Curator runs, so the three arms of the comparison
+are priced alike. The published runs of 2026-10-15 instead ran these two arms with caching
+disabled while the Curator kept its own, which made them look dearer than they need be; that
+condition and its code are gone, and ../published/figure2_per_study.json keeps its cost under
+`billed` and `nocache` so the published figure stays reproducible.
+
+Cost. With caching enabled these arms cost about $2.8 per study for claude_matched and $1.2 for
+gpt, against $8.4 and $1.6 billed without it; both cached about 89% of their input tokens.
+Per-study costs, token counts and cache shares: ../published/matched_cache_rerun.json. The price
+tables inside predict_gpt.py and predict_claude_matched.py are placeholders: take token counts
+from the run and price them yourself. The published per-study scores are in
+../published/figure2_per_study.json.
 """
 from __future__ import annotations
 
@@ -46,7 +55,7 @@ sys.path.insert(0, str(HERE.parent / "scoring"))
 
 # The conditions of the published runs. Set before the arm modules are imported: they read these
 # at import time.
-for _k, _v in (("CURATOR_GENERALIST_PROMPT", "prompt_generalist_fanout.md"), ("CURATOR_NO_CACHE", "1"),
+for _k, _v in (("CURATOR_GENERALIST_PROMPT", "prompt_generalist_fanout.md"),
                ("CURATOR_DELEGATE", "1"), ("CURATOR_MAX_SUBAGENTS", "8"),
                ("CURATOR_SUB_MAX_STEPS", "24")):
     os.environ.setdefault(_k, _v)
