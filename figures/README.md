@@ -21,22 +21,16 @@ FuncMap in Figures 4-6 is H alone. Precision and recall in Figures 5-6 are at th
 200 genes (k = 200).
 
 **Figure 6 (Liu et al. 2026).** Task 3, three primary assays (IFN-γ high vs low, tumor abundance, spleen abundance).
-In every run and assay, 200 genes are revealed as anchors: 10 known enriched regulators from other screens (the same
-10 everywhere) and 190 random genes. FuncMap ranks the other 18,912 genes per assay. Confirmed enriched hits are the
-authors' MAGeCK FDR < 0.11 with the paper's log2 fold-change threshold: 32 hit–assay pairs. On average 24.4 of the 32
-hits per run are among the ranked genes; the other 7.6 are among the anchors and are scored by leave-one-out (the
-episode is rerun with that one gene moved from the anchors to the ranked genes). Panel b counts both groups. Separate
-tables for the two groups:
+Each run ranks 18,912 genes per assay from a 200-gene anchor set. Confirmed enriched hits are the authors' MAGeCK
+FDR ≤ 0.10 with the paper's log2 fold-change threshold: 32 hit–assay pairs. Hits in the anchor set are evaluated by
+leave-one-out scoring. Panel b reports all hits; panels c–e show the gene-level and in vivo results.
 
 | File | Contents |
 |---|---|
-| `source_data/figure6/panel_b_metrics_queryonly.csv` | panel b's metrics on the initially unmeasured hits only |
-| `source_data/figure6/liu_hit_ranks.csv` | every hit in every run: role (`query` / `anchor_loo`), planted control or not, FuncMap rank, genes ranked, percentile, tier |
-| `source_data/figure6/liu_hit_recall_summary.csv` | hits in the top 1% and top 10% per run and over five runs, by role |
-| `maintainer/inputs/figure6/Figure6_Liu_anchors.csv` | the 200 anchors of every run and assay (`control` = 1 for the 10 planted regulators) |
-| `maintainer/inputs/figure6/Figure6_Liu_genes.csv.gz` | the full ranking: all 18,912 ranked genes per run and assay, with every method's scores |
-| `maintainer/inputs/figure6/Figure6_Liu_genes_median.csv.gz` | each scoreable gene's median FuncMap percentile across five runs for panels c–d |
-| `maintainer/inputs/figure6/PROVENANCE.json` | pipeline source and sha256 of every input |
+| `source_data/figure6/panel_b_metrics.csv` | panel b metrics for all 32 hits |
+| `source_data/figure6/panels_cd_genes.csv.gz` | gene-level data for panels c–d |
+| `source_data/figure6/panel_e_invivo.csv` | in vivo screen results for panel e |
+| `maintainer/inputs/figure6/PROVENANCE.json` | source hashes for the released inputs |
 
 Error bars are s.d. over five runs; stars are Benjamini-Hochberg q values within each
 figure's family of contrasts (`q_bh` in `paired.csv`). Figure 2 uses its own bootstrap

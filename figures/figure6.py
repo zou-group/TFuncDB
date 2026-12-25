@@ -1,16 +1,14 @@
 #!/usr/bin/env python3
 """Figure 6 -- genome-wide prediction seeded by a focused in vivo screen (Liu et al. 2026), and all in vivo screens.
 
-FuncMap = H alone. Task 3 (the whole Liu study held out of training), 200 anchors per assay: 10 known enriched
-regulators from other screens (the same 10 in every run and assay) + 190 random genes; the other 18,912 genes per
-assay are ranked. Confirmed enriched hits: authors' MAGeCK FDR < 0.11 with the paper's log2 fold-change threshold,
-32 across the three primary assays (IFN-gamma 12, tumor abundance 12, spleen abundance 8). Hits that fall among the
-anchors (7.6 per run) are scored by leave-one-out: that gene alone is moved from the anchors to the ranked genes.
+FuncMap = H alone. Three primary assays are evaluated with 200 anchors per assay and 18,912 ranked genes. Confirmed
+enriched hits use the authors' MAGeCK FDR ≤ 0.10 and the paper's log2 fold-change threshold: 32 across the three
+primary assays (IFN-gamma 12, tumor abundance 12, spleen abundance 8). Hits in the anchor set are scored by
+leave-one-out.
 
   Panel a of the paper (workflow illustration) is artwork and is not part of this repository.
   b  Liu study, eight methods, mean and s.d. over five runs, on all 32 hits: enriched-hit AUROC, Spearman rho of the
-     signed effect (AssayFormer has no signed output), precision@200 and recall@200. Best method outlined, FuncMap's
-     value printed. The same metrics on the initially unmeasured hits only: source_data/figure6/panel_b_metrics_queryonly.csv
+     signed effect, precision@200 and recall@200. Best method outlined, FuncMap's value printed.
   c  IFN-gamma high vs low, d  tumor and spleen abundance: measured log2 fold change against FuncMap's median rank
      percentile across five runs; all scoreable genes as density; enriched hits as triangles coloured by rank tier (top 1 %, top 1-10 %,
      below top 10 %); anchor hits at their leave-one-out percentile

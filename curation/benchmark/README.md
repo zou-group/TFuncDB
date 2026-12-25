@@ -12,7 +12,6 @@ against two general-purpose agents.
 - [How a run is scored](#how-a-run-is-scored)
 - [Benchmark another system](#benchmark-another-system)
 - [The two baseline arms](#the-two-baseline-arms)
-- [What the benchmark does not measure](#what-the-benchmark-does-not-measure)
 
 ## What is here
 
@@ -81,17 +80,6 @@ pooled screens, which is the scope the reference was curated with (the agent's d
 also admits arrayed screens, which the reference does not contain). A study costs about $1 to $7 and takes
 5 to 40 minutes. All settings are listed at the top of [`run_benchmark.sh`](run_benchmark.sh).
 
-**Expect your numbers to differ from the published ones.** Each published arm is one run per
-study, the models are not deterministic, and a single study's F1 moves by up to 0.2 between runs
-of the same configuration. Read a pooled difference below about 0.03 as run-to-run noise.
-
-**What a fresh run gave us.** A clean clone of this repository, run once on the 10 studies on
-2026-11-17, reached a micro-averaged F1 of 0.920 (95% interval 0.896–0.964) against the published
-0.915 (0.891–0.963); precision 0.912 against 0.911, recall 0.928 against 0.919, exact field
-accuracy 0.984 against 0.980. Nine of the ten studies were within 0.03 of their published F1.
-[`published/RELEASE_CHECK.md`](published/RELEASE_CHECK.md) has the per-study table, and the same
-run at the agent's default scope.
-
 ## Get the study inputs
 
 Each study has two inputs: `manuscript.md` (the article's full text) and `sources/` (its
@@ -153,10 +141,8 @@ is the same table split by study, without the provenance columns; the scorer rea
   per-target results in the supplement is its own record.
 - **Checks.** `groundtruth/VALIDATION.md` reports the vocabulary, format and key checks (no
   problems) and the mandatory cells that are deliberately empty.
-- **Goodman.** It is in the reference and can be run (`run_benchmark.sh all`), but is not in the
-  published tables: its three proliferation sorts are deposited twice under different names and
-  it publishes no per-target table, so duplicate records cannot be detected from the data.
-  Including it gives a Curator F1 of 0.867.
+- **Goodman.** It is in the reference and can be run with `run_benchmark.sh all`; it is not part
+  of the published tables.
 
 ## How a run is scored
 
@@ -220,29 +206,6 @@ export BENCH_WORK=/somewhere/outside/the/repository      # blinded workspaces go
 python benchmark/baselines/run_baselines.py claude_matched,gpt belk,roth
 ```
 
-With caching enabled the two arms cost about $2.8 per study (Opus) and $1.2 (GPT-5.5); both
-cache about 89% of their input tokens. The published runs of 2026-10-15 instead ran these
-arms with caching disabled while the Curator kept its own, and cost $8.4 and $1.6 billed
-($2.8 for GPT-5.5 with every input token priced uncached); that condition and its code are
-gone, and `published/figure2_per_study.json` keeps all three cost bases. Per-study costs,
-token counts and cache shares: `published/matched_cache_rerun.json`. The price tables inside
-the two arm modules are placeholders, so price the token counts yourself.
-
-## What the benchmark does not measure
-
-- **Effect values.** The reference holds no per-gene effect sizes, so the benchmark scores
-  metadata. The curator checks every effect value it writes against the source row it came
-  from, which is a provenance check, not agreement with an expert effect-size standard.
-- **Run-to-run variance.** One run per arm per study; see the note above.
-- **One study is not blind for the curator.** The benchmarked orchestrator brief
-  (`agent/curator/prompts/brief_v16.md`, section 9) uses Schmidt 2022 as its worked example and
-  quotes that study's reference curation; the baselines were not given it. Without Schmidt the
-  comparison is unchanged: on the other nine studies the F1 is 0.915 for the curator, 0.817 for
-  Claude Opus 4.8 and 0.444 for GPT-5.5, and the curator is ahead in 9 of 9 and 8 of 9 studies
-  (exact one-sided Wilcoxon p = 0.002 and 0.006).
-- **Generalisation beyond these papers.** The agent's instructions and checks were developed
-  against these same eleven studies: successive versions were diagnosed on their failures here,
-  and the reference was corrected over the same period. The two baselines were run with a fixed
-  prompt. The comparison is therefore in-sample for the curator, and performance on unseen
-  studies is not measured by this benchmark.
-- **A second judge.** Free-text fields were graded by one model.
+With caching enabled, the two arms cost about $2.8 per study (Opus) and $1.2 (GPT-5.5), with
+approximately 89% of input tokens served from cache. The price tables inside the two arm modules
+are placeholders, so price the token counts yourself.

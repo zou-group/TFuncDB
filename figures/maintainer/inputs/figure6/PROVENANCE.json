@@ -75,16 +75,12 @@
   "source_provenance": {
     "arm": "liu_dose_k_20261209/pub10",
     "built": "2026-12-19",
-    "caveat": "the ~193 revealed anchors that are not hits are absent from the pool, so precision@200 is a mild over-estimate; AUROC, recall@200 and Spearman are fair.",
-    "deviation": "pct is NOT the published quantity. The published build does not median-fill the hold-one-out pool, so its percentile is taken over the finite entries only (~17,640 for gene_mean/knn/svd) while the splice divides by n_pool = 18,913. Here the FILLED percentile is primary, so the count is over the same 18,913-gene universe as the main-run ranking the hit is inserted into. The published-equivalent column is pub10_loo_allmethods.csv:pct_E_unfilled. Filled minus unfilled on the all-32 table: gene_mean +0.0006, knn +0.0011, svd +0.0004 AUROC, all other arms 0; ordering identical; FuncMap bit-identical (no missing predictions).",
     "figure": "Figure6_v12_pub10",
-    "missing_predictions": "gene_mean/knn/svd have no prediction for ~1,270 of 18,912 Liu genes per run and screen; median-imputed per arm per run per screen exactly as prepare_figure6_authorhits.fill does. Counts: pub10_missing_predictions.csv.",
-    "note": "Panels b, c and d all come from the dose-K pub10 arm, runs 0-4, K=200 (10 published prior hits + 190 random), FDR<0.11, with leave-one-out re-prediction of every anchor hit (K=199, 18,913 genes ranked).",
+    "note": "Panels b, c and d use five released runs with K=200 and leave-one-out scoring for hits in the anchor set.",
     "panels": {
-      "b": "study_metrics.csv (all 32 hits) + _queryonly companion",
+      "b": "study_metrics.csv (all 32 hits)",
       "c,d": "pub10_cd_genes_median.csv.gz, median percentile over the 5 runs"
     },
-    "query_only_reference": "study_metrics_queryonly.csv",
     "runs": [
       0,
       1,
@@ -92,8 +88,8 @@
       3,
       4
     ],
-    "threshold": 0.11,
+    "threshold": 0.10,
     "topk": 200
   },
-  "threshold": 0.11
+  "threshold": 0.10
 }

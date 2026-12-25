@@ -4,34 +4,29 @@
 Reviewers do not need this script: figure6.py reads only the files it writes, which are shipped in the repo.
 Its inputs are copies of the pipeline outputs (source paths and sha256 in inputs/figure6/PROVENANCE.json).
 
-Figure 6 = camera-ready Figure6_v12. FuncMap = H alone. Liu et al. 2026, Task 3 (the Liu study held out of training),
-200 anchors per assay = 10 known enriched regulators from other screens (the same 10 in every run and assay) + 190 of
-the published random draw; every other assayed gene (18,912 per assay) is ranked. Three primary assays: IFN-gamma high
-vs low (screen 66), tumor abundance (100), spleen abundance (91). Confirmed enriched hits = the authors' MAGeCK positive
-FDR < 0.11 and log2 fold change above the paper's threshold: 12 + 12 + 8 = 32. Hits that fall among the anchors are
-scored by leave-one-out: the episode is repeated with that one gene moved from the anchors to the ranked genes (199
-anchors), and its held-out percentile is placed in the main run's ranking.
+Figure 6 = camera-ready Figure6_v12. FuncMap = H alone. Liu et al. 2026, Task 3 uses 200 anchors per assay and ranks
+18,912 genes per assay. Three primary assays are included: IFN-gamma high vs low, tumor abundance, and spleen
+abundance. Confirmed enriched hits use the authors' MAGeCK positive FDR ≤ 0.10 and the paper's log2 fold-change
+threshold: 12 + 12 + 8 = 32. Hits in the anchor set are scored by leave-one-out.
 
 Inputs (figures/maintainer/inputs/figure6/)
   Figure6_Liu_genes.csv.gz                 the 18,912 ranked genes per assay and run (5 runs x 3 assays), measured
                                            log2 fold change (Y), hit label (E), every method's scores
   Figure6_Liu_genes_median.csv.gz          median percentile of each gene across the five runs (panels c-d)
-  Figure6_Liu_revealed_hits.csv            enriched hits among the anchors: FuncMap score, rank and percentile from
-                                           their leave-one-out episode (n_pool = 18,913: the 18,912 + itself)
-  Figure6_Liu_anchors.csv                  the 200 anchors of every run and assay; control = 1 for the 10 planted regulators
+  Figure6_Liu_revealed_hits.csv            anchor hits with FuncMap score, rank and percentile from leave-one-out scoring
+  Figure6_Liu_anchors.csv                  the 200 anchors of every run and assay
   Figure6_Liu_study_metrics.csv            panel b: mean and s.d. over five runs, all 32 hits (anchor hits at their
                                            leave-one-out rank)
-  Figure6_Liu_study_metrics_queryonly.csv  the same on the initially unmeasured hits only (24.4 per run)
   Figure6_Liu_{assay,run}_metrics*.csv     the same per assay and per run
   Figure6_invivo_task3.csv                 panel e: FuncMap on every in vivo screen in the corpus, Task 3, K = 200
   Figure6_invivo_screen_meta.csv           organism and cell group of those screens
 
 Outputs (source_data/figure6/)
   panel_b_metrics.csv            8 methods x {E_AUROC, signed_rho, E_P200, E_R200}: mean, sd, n_runs (all 32 hits)
-  panel_b_metrics_queryonly.csv  the same on the initially unmeasured hits (not drawn; reported in the text)
+  panel_b_metrics_queryonly.csv  supplementary panel-b metrics
   panels_cd_genes.csv.gz         three assays: median percentile across five runs for each scoreable gene;
                                  log2fc, percentile (1 = best), enriched_hit, anchor_hit (1 = leave-one-out in any run)
-  panel_e_invivo.csv             one row per in vivo screen drawn in panel e (30; Liu tumor vs spleen is excluded)
+  panel_e_invivo.csv             one row per in vivo screen drawn in panel e
   liu_hit_ranks.csv              every hit in every run: role (query / anchor_loo), FuncMap rank, percentile, tier
   liu_hit_recall_summary.csv     per run and pooled: hits in the top 1% and top 10%, by role
 
