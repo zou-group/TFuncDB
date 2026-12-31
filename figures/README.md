@@ -25,6 +25,13 @@ Each run ranks 18,912 genes per assay from a 200-gene anchor set. Confirmed enri
 FDR ≤ 0.10 with the paper's log2 fold-change threshold: 32 hit–assay pairs. Hits in the anchor set are evaluated by
 leave-one-out scoring. Panel b reports all hits; panels c–e show the gene-level and in vivo results.
 
+The Figure 6 tables use HGNC symbols for 24 Liu identifiers recovered by matching the original guide records to the
+Brunello library. Two original identifiers each pooled guides for two genes. Their rows are labeled `MARCHF1|MTARC1`
+and `MARCHF2|MTARC2`, and the values on those rows describe the original pooled measurements and predictions.
+This label correction preserves the original scores, ranks, anchor assignments and metrics. The
+[recovery crosswalk](maintainer/inputs/figure6/liu_gene_identifier_recovery.csv) records the original identifiers,
+current symbols and Ensembl IDs. Download `panels_cd_genes.csv.gz` as a raw file and decompress it to view the CSV.
+
 | File | Contents |
 |---|---|
 | `source_data/figure6/panel_b_metrics.csv` | panel b metrics for all 32 hits |

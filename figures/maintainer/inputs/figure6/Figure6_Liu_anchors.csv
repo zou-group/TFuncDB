@@ -1,5 +1,5 @@
 repeat,screen,anchor_position,gene,control
-0,66,0,45550,0
+0,66,0,SELENOF,0
 0,66,1,ABCB7,0
 0,66,2,ACAP2,0
 0,66,3,AK6,0
@@ -999,7 +999,7 @@ repeat,screen,anchor_position,gene,control
 1,91,197,ZNF578,0
 1,91,198,ZNF630,0
 1,91,199,ZNF774,0
-1,100,0,45541,0
+1,100,0,SEPTIN6,0
 1,100,1,ADCK2,0
 1,100,2,AGMO,0
 1,100,3,AGR2,0
@@ -1399,8 +1399,8 @@ repeat,screen,anchor_position,gene,control
 2,66,197,ZNF92,0
 2,66,198,ZNRD1,0
 2,66,199,ZZZ3,0
-2,91,0,45355,0
-2,91,1,45542,0
+2,91,0,MARCHF4,0
+2,91,1,SEPTIN7,0
 2,91,2,ACSM2B,0
 2,91,3,AKIP1,0
 2,91,4,ALG6,0
@@ -2199,7 +2199,7 @@ repeat,screen,anchor_position,gene,control
 3,91,197,ZNF3,0
 3,91,198,ZNF768,0
 3,91,199,ZNF844,0
-3,100,0,45358,0
+3,100,0,MARCHF7,0
 3,100,1,ADAM15,0
 3,100,2,ADGRL1,0
 3,100,3,AHCTF1,0
@@ -2399,7 +2399,7 @@ repeat,screen,anchor_position,gene,control
 3,100,197,ZNF665,0
 3,100,198,ZNF670,0
 3,100,199,ZNF740,0
-4,66,0,45355,0
+4,66,0,MARCHF4,0
 4,66,1,ABCA7,0
 4,66,2,ADAM12,0
 4,66,3,AJAP1,0
