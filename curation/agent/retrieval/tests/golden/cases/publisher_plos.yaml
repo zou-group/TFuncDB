@@ -1,0 +1,21 @@
+name: publisher_plos
+classes: [publisher:plos, asset_type:template_probe]
+study:
+  study_id: study_gold_plos
+  best_canonical_identifier: "10.1371/journal.pone.0001234"
+  doi: "10.1371/journal.pone.0001234"
+  title: "A PLOS ONE functional immunology study"
+  landing_page_url: "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0001234"
+# PLOS supplements are discovered by the declarative plos_file_template strategy; the resolver
+# HEAD-probes article/file?id=...sNNN. Mark the first two slots as present (200).
+head_200:
+  - "https://journals.plos.org/plosone/article/file?id=10.1371/journal.pone.0001234.s001&type=supplementary"
+  - "https://journals.plos.org/plosone/article/file?id=10.1371/journal.pone.0001234.s002&type=supplementary"
+expect:
+  asset_types_superset: [supplement]
+  min_assets: 2
+snapshot:
+  status: likely_complete
+  n_assets: 2
+  labels: []
+  asset_types: [supplement]

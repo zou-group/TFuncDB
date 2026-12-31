@@ -1,0 +1,80 @@
+# LLM-assisted capabilities (budget-capped).
+#
+# Query expansion is ON by default: the deterministic baseline always runs first, then the LLM
+# proposes additional provenance-tagged queries that are executed alongside it. The LLM is only
+# actually called when the Anthropic SDK is installed AND an API key is available (the CLI
+# prompts for one); otherwise every stage degrades to a no-op and the deterministic baseline
+# runs unchanged. Disable per run with `--no-llm-query-expansion`. All LLM outputs are logged,
+# versioned, cached, and stored separately from curated config for human review.
+version: "2026-06-17.1"
+
+provider: anthropic
+
+model:
+  # Default to the most capable model; override per deployment for cost.
+  name: "claude-opus-4-8"
+  max_tokens: 4096
+  # Adaptive thinking is the recommended mode for current Claude models.
+  thinking: adaptive
+  effort: medium
+  api_key_env: "ANTHROPIC_API_KEY"
+
+# Prompt versions are part of the cache key — bump when a prompt template changes.
+prompt_version: "2026-06-17.1"
+
+# Cost-control knobs (also overridable from the CLI).
+budget:
+  max_generated_queries: 50
+  max_query_expansion_tokens: 200000
+  max_query_expansion_cost_usd: 1.00
+  # Max in-context-learning exemplar studies injected into the expansion prompt.
+  max_exemplars: 50
+  # Cache keys always include: vocabulary version, prompt version, model name, seed terms,
+  # source, generation parameters. Identical expansions are never regenerated.
+  cache: true
+
+features:
+  vocabulary_expansion:
+    enabled: false
+  query_expansion:
+    enabled: true       # LLM proposes extra queries that are executed with the baseline
+  relevance_classifier:
+    # LLM reads title+abstract of candidates *in the relevance ambiguity band* (not the global
+    # top-N) and feeds a calibrated P(hit) re-ranking. High-band papers are already confident
+    # deterministic hits and low-band papers near-certain misses, so the LLM only spends tokens
+    # where reading the abstract can actually flip a decision (max information gain per token).
+    # OFF by default; enable per run with --rerank-llm.
+    enabled: false
+    # Which candidates to send the LLM. The band is the scorer's ambiguity_band [low, high)
+    # widened by these margins. A thin margin above `high` acts as a keyword-stuffing spot-check;
+    # a margin below `low` catches borderline misses. Set both to 0 for exactly [low, high).
+    band_high_margin: 2.0   # also examine high <= score < high + margin (stuffing spot-check)
+    band_low_margin: 1.0    # also examine low - margin <= score < low (borderline recall)
+    max_examined: 200       # hard cap on candidates examined per run (cost ceiling)
+    batch_size: 30          # candidates per LLM call (amortizes the cached system prompt)
+    abstract_chars: 600     # abstract truncation (token control)
+    # This stage is a binary screen/not-screen classification — well within Haiku. Overrides the
+    # global `model.name` (Opus) for this stage only; unset to inherit the global model.
+    # Haiku is the cheap default; `claude-sonnet-4-6` is the higher-quality alternative. The
+    # `rerank-bench` CLI command runs both side by side (Haiku vs Sonnet) against the gold set.
+    model: "claude-haiku-4-5"
+    # Calibrated logistic ranking (Option C): P(hit) = sigmoid(w0 + w_det*det_score
+    # + w_confirm*llm_confirm + w_reject*llm_reject). Unexamined candidates carry no LLM term, so
+    # they rank on calibrated det_score alone — deterministic-high papers are never perturbed,
+    # only LLM-confirmed papers are promoted and LLM-rejected ones demoted, all on one P(hit)
+    # scale. Defaults are hand-set to be monotonic; `discovery-agent calibrate` learns them from a
+    # gold set + run. Coefficients live in config/relevance_calibration.json when fitted.
+    calibration:
+      coefficients_path: "relevance_calibration.json"  # optional; falls back to defaults below
+      defaults:
+        intercept: -1.386     # so P(det=low)=0.5, P(det=high)=0.8 with w_det below
+        w_det: 0.277          # logit per deterministic point (calibrated to the ambiguity band)
+        w_confirm: 3.0        # logit bump when the LLM confirms a T-cell screen
+        w_reject: -4.0        # logit penalty when the LLM rejects it
+        w_confidence: 0.0     # optional extra weight on |confidence|*sign (0 = ignore)
+  ambiguous_relevance:
+    enabled: false      # superseded by relevance_classifier (band-targeted); kept for back-compat
+  ambiguous_dedup:
+    enabled: false      # only called when deterministic dedup rules are inconclusive
+  candidate_rationale:
+    enabled: false      # medium-priority candidates only; never obvious pos/neg

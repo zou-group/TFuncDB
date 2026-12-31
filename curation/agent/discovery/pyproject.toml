@@ -1,0 +1,40 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "discovery-agent"
+version = "0.1.0"
+description = "Discovery pipeline for functional T-cell genetic-perturbation screening studies"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Immune Screen Standardization" }]
+dependencies = [
+    "requests>=2.31",
+    "PyYAML>=6.0",
+    "pydantic>=2.5",
+    "anthropic>=0.40",   # LLM query expansion is on by default
+    "numpy>=1.24",       # `discovery-agent calibrate`
+]
+
+[project.optional-dependencies]
+llm = []                 # kept so `pip install .[llm]` from older instructions still works
+dev = [
+    "pytest>=7.4",
+    "pytest-mock>=3.12",
+    "responses>=0.24",
+]
+
+[project.scripts]
+discovery-agent = "discovery_agent.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = [
+    "integration: hits live external APIs (deselect with -m 'not integration')",
+    "smoke: minimal end-to-end run",
+]

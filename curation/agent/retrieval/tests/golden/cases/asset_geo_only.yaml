@@ -1,0 +1,18 @@
+name: asset_geo_only
+classes: [asset_type:geo_only]
+study:
+  study_id: study_gold_geoonly
+  best_canonical_identifier: "10.1101/2020.01.01.000001"
+  doi: "10.1101/2020.01.01.000001"
+  title: "A dataset deposit with no supplements"
+  accessions: ["GSE150000"]
+corpus: |
+  Raw and processed single-cell data are available in GEO under accession GSE150000.
+expect:
+  asset_types_superset: [processed_data_accession]
+  min_assets: 1
+snapshot:
+  status: likely_complete
+  n_assets: 1
+  labels: []
+  asset_types: [processed_data_accession]

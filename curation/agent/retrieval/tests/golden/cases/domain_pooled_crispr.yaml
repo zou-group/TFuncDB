@@ -1,0 +1,44 @@
+name: domain_pooled_crispr
+classes: [domain:pooled_crispr]
+study:
+  study_id: study_gold_pooled
+  best_canonical_identifier: "10.1016/j.cell.2022.01.001"
+  doi: "10.1016/j.cell.2022.01.001"
+  pmcid: "PMC9000000"
+  title: "Genome-wide pooled CRISPR screen in CD8 T cells"
+  accessions: ["GSE170000"]
+http:
+  epmc_jats: |
+    <article xmlns:xlink="http://www.w3.org/1999/xlink"><back>
+      <sec sec-type="supplementary-material">
+        <supplementary-material id="m1"><label>Table S1</label>
+          <caption><p>sgRNA library and design.</p></caption>
+          <media xlink:href="https://ars.els-cdn.com/content/image/1-s2.0-mmc1.xlsx"/></supplementary-material>
+        <supplementary-material id="m2"><label>Table S2</label>
+          <caption><p>Guide-level read counts.</p></caption>
+          <media xlink:href="https://ars.els-cdn.com/content/image/1-s2.0-mmc2.xlsx"/></supplementary-material>
+        <supplementary-material id="m3"><label>Table S3</label>
+          <caption><p>Gene-level MAGeCK results.</p></caption>
+          <media xlink:href="https://ars.els-cdn.com/content/image/1-s2.0-mmc3.xlsx"/></supplementary-material>
+      </sec>
+      <sec><title>Data Availability</title>
+        <p>Sequencing in GEO GSE170000; code at https://github.com/lab/pooled.</p></sec>
+    </back></article>
+corpus: |
+  Genome-wide pooled CRISPR screen with an sgRNA library; FACS sorting of T cells;
+  MAGeCK RRA gene-level analysis; guide-level read counts and phenotype readout.
+# The discovered supplement URLs are now actually fetched + validated (not just listed) to reach
+# "complete"; the fake HTTP serves valid bytes for these.
+download_ok:
+  - "https://ars.els-cdn.com/content/image/1-s2.0-mmc1.xlsx"
+  - "https://ars.els-cdn.com/content/image/1-s2.0-mmc2.xlsx"
+  - "https://ars.els-cdn.com/content/image/1-s2.0-mmc3.xlsx"
+expect:
+  labels_superset: [tables1, tables2, tables3]
+  asset_types_superset: [supplement, processed_data_accession, code_repository]
+  min_assets: 5
+snapshot:
+  status: complete
+  n_assets: 5
+  labels: [tables1, tables2, tables3]
+  asset_types: [code_repository, processed_data_accession, supplement]

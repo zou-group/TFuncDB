@@ -1,0 +1,138 @@
+exemplar_studies:
+- title: In vivo RNA interference screens identify regulators of antiviral CD4+ and
+    CD8+ T cell differentiation
+  link: https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4160313/
+- title: In vivo discovery of immunotherapy targets in the tumour microenvironment
+  link: https://pubmed.ncbi.nlm.nih.gov/24476824/
+- title: Transcriptional and epigenetic regulators of human CD8+ T cell function identified
+    through orthogonal CRISPR screens
+  link: https://www.nature.com/articles/s41588-023-01554-0
+- title: RNA Interference Screen in Primary Human T Cells Reveals FLT3 as a Modulator
+    of IL-10 Levels
+  link: https://www.jimmunol.org/content/184/2/685
+- title: Genome-wide CRISPR Screens in T Helper Cells Reveal Pervasive Crosstalk between
+    Activation and Differentiation
+  link: https://www.cell.com/cell/fulltext/S0092-8674(18)31569-1
+- title: The CUL5 E3 ligase complex negatively regulates central signaling pathways
+    in CD8+ T cells
+  link: https://www.biorxiv.org/content/biorxiv/early/2022/11/17/2022.11.16.516824.full.pdf
+- title: Guide Swap enables genome-scale pooled CRISPR–Cas9 screening in human primary
+    cells
+  link: https://www.nature.com/articles/s41592-018-0149-1
+- title: CARM1 Inhibition Enables Immunotherapy of Resistant Tumors by Dual Action
+    on Tumor Cells and T Cells
+  link: https://aacrjournals.org/cancerdiscovery/article/11/8/2050/666218/CARM1-Inhibition-Enables-Immunotherapy-of
+- title: In vivo CD8+ T cell CRISPR screening reveals control by Fli1 in infection
+    and cancer
+  link: https://www.cell.com/cell/fulltext/S0092-8674(21)00169-0
+- title: cBAF complex components and MYC cooperate early in CD8+ T cell fate
+  link: https://www.nature.com/articles/s41586-022-04849-0
+- title: CRISPR screen in regulatory T cells reveals modulators of Foxp3
+  link: https://www.nature.com/articles/s41586-020-2246-4
+- title: A genome-wide in vivo CRISPR screen identifies essential regulators of T
+    cell migration to the CNS in a multiple sclerosis model
+  link: https://www.nature.com/articles/s41593-023-01432-2
+- title: Unbiased pair-wise discovery of SOCS1 and Regnase-1 as the top CRISPR/Cas9
+    dual-edit combination enhancing in vivo TIL potency against solid tumors
+  link: https://jitc.bmj.com/content/9/Suppl_2/A215
+- title: An in vivo CRISPR/Cas9 screening platform to identify T cell enhancing edits
+    in distinct solid tumor microenvironments
+  link: https://jitc.bmj.com/content/8/Suppl_3/A103.2
+- title: 'Abstract LB249: A genome-scale CROP-seq screen reveals mediators of T cell
+    signaling'
+  link: https://aacrjournals.org/cancerres/article/83/8_Supplement/LB249/725533/Abstract-LB249-A-genome-scale-CROP-seq-screen
+- title: Genome-wide CRISPR screens of T cell exhaustion identify chromatin remodeling
+    factors that limit T cell persistence
+  link: https://www.sciencedirect.com/science/article/pii/S1535610822002318?via%3Dihub
+- title: In vivo CRISPR screening reveals nutrient signaling processes underpinning
+    CD8+ T cell fate decisions
+  link: https://www.cell.com/cell/fulltext/S0092-8674(21)00171-9
+- title: RASA2 ablation in T cells boosts antigen sensitivity and long-term function
+  link: https://www.nature.com/articles/s41586-022-05126-w
+- title: Single-cell CRISPR screens in vivo map T cell fate regulomes in cancer
+  link: https://www.nature.com/articles/s41586-023-06733-x
+- title: CRISPR screens unveil signal hubs for nutrient licensing of T cell immunity
+  link: https://www.nature.com/articles/s41586-021-04109-7
+- title: Systematic Immunotherapy Target Discovery Using Genome-Scale In Vivo CRISPR
+    Screens in CD8 T Cells
+  link: https://www.cell.com/cell/fulltext/S0092-8674(19)30844-X
+- title: A Genome-wide CRISPR Screen Reveals a Role for the Non-canonical Nucleosome-Remodeling
+    BAF Complex in Foxp3 Expression and Regulatory T Cell Function
+  link: https://www.cell.com/immunity/fulltext/S1074-7613(20)30266-1
+- title: Compositions and methods for enhancing activation and cytolytic activity
+    of cd8+ t cells through disruption of the saga (spt-ada-gcn5-acetyltransferase)
+    complex
+  link: https://patents.google.com/patent/US20230227821A1/en
+- title: Gene-regulating compositions and methods for improved immunotherapy
+  link: https://patents.google.com/patent/US20200181610A1
+- title: Genome-wide fitness gene identification reveals Roquin as a potent suppressor
+    of CD8 T cell expansion and anti-tumor immunity
+  link: https://www.sciencedirect.com/science/article/pii/S2211124721015746?via%3Dihub
+- title: An αvβ3 integrin checkpoint is critical for efficient TH2 cell cytokine polarization
+    and potentiation of antigen-specific immunity
+  link: https://www.nature.com/articles/s41590-022-01378-w
+- title: Multi-phenotype CRISPR-Cas9 Screen Identifies p38 Kinase as a Target for
+    Adoptive Immunotherapies
+  link: https://www.sciencedirect.com/science/article/abs/pii/S1535610820302543?dgcid=author
+- title: Multimodal stimulation screens reveal unique and shared genes limiting T
+    cell fitness
+  link: https://www.cell.com/cancer-cell/pdf/S1535-6108(24)00060-6.pdf
+- title: ST3GAL1 and βII-spectrin pathways control CAR T cell migration to target
+    tumors
+  link: https://www.nature.com/articles/s41590-023-01498-x
+- title: A genome-scale gain-of-function CRISPR screen in CD8 T cells identifies proline
+    metabolism as a means to enhance CAR-T therapy
+  link: https://www.cell.com/cell-metabolism/fulltext/S1550-4131(22)00053-5
+- title: Pooled screening of CAR T cells identifies diverse immune signaling domains
+    for next-generation immunotherapies
+  link: https://www.science.org/doi/10.1126/scitranslmed.abm1463
+- title: Massively parallel knock-in engineering of human T cells
+  link: https://www.nature.com/articles/s41587-022-01639-x
+- title: Naturally occurring T cell mutations enhance engineered T cell therapies
+  link: https://www.nature.com/articles/s41586-024-07018-7
+- title: Screening for CD19-specific chimaeric antigen receptors with enhanced signalling
+    via a barcoded library of intracellular domains
+  link: https://www.nature.com/articles/s41551-022-00896-0
+- title: Pooled Knockin Targeting for Genome Engineering of Cellular Immunotherapies
+  link: https://www.sciencedirect.com/science/article/pii/S0092867420303329
+- title: 'speedingCARs: accelerating the engineering of CAR T cells by signaling domain
+    shuffling and single-cell sequencing'
+  link: https://www.nature.com/articles/s41467-022-34141-8
+- title: A Genetic Screen to Identify Gain- and Loss-of-Function Modifications that
+    Enhance T-cell Infiltration into Tumors
+  link: https://cancerimmunolres.aacrjournals.org/content/8/9/1206
+- title: Efficient screening of retroviral cDNA expression libraries
+  link: https://www.ncbi.nlm.nih.gov/pmc/articles/PMC40941/
+- title: CD19-targeting CAR T Cell Immunotherapy Outcomes Correlate With Genomic Modification
+    by Vector Integration
+  link: https://pubmed.ncbi.nlm.nih.gov/31845905/?from_term=Melenhorst+JJ&from_sort=date&from_size=50&from_pos=8
+- title: A genome-scale screen for synthetic drivers of T cell proliferation
+  link: https://www.nature.com/articles/s41586-022-04494-7
+- title: Activating Mutations of NOTCH1 in Human T Cell Acute Lymphoblastic Leukemia
+  link: https://www.science.org/doi/10.1126/science.1102160
+- title: Targeted sequencing to identify genetic alterations and prognostic markers
+    in pediatric T-cell acute lymphoblastic leukemia
+  link: https://www.nature.com/articles/s41598-020-80613-6
+- title: Mutation analysis links angioimmunoblastic T-cell lymphoma to clonal hematopoiesis
+    and smoking
+  link: https://elifesciences.org/articles/66395
+- title: Integrated genomic analyses of cutaneous T-cell lymphomas reveal the molecular
+    bases for disease heterogeneity
+  link: https://ashpublications.org/blood/article/138/14/1225/476136/Integrated-genomic-analyses-of-cutaneous-T-cell
+- title: The genetics and molecular biology of T-ALL
+  link: https://ashpublications.org/blood/article/129/9/1113/36559/The-genetics-and-molecular-biology-of-T-ALL
+- title: Deregulation of JAK2 signaling underlies primary cutaneous CD8+ aggressive
+    epidermotropic cytotoxic T-cell lymphoma
+  link: https://pubmed.ncbi.nlm.nih.gov/33792220/
+- title: Framework for in vivo T cell screens
+  link: ''
+- title: In vivo CRISPR-based screen identifies ZC3H12C as a mediator of CAR-T cell
+    dysfunction in solid tumors
+  link: ''
+- title: Thesis- "Discovery and Validation of Essential Modules of T cell Migration
+    into the Central Nervous System in a Genome-wide CRISPR/Cas9 Screening in Experimental
+    Autoimmune Encephalomyelitis
+  link: ''
+- title: A continuous landscape of signaling encodes a corresponding landscape of
+    CAR T cell phenotype
+  link: ''

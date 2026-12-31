@@ -1,0 +1,34 @@
+name: publisher_springer_nature
+classes: [publisher:springer_nature, asset_type:xlsx]
+study:
+  study_id: study_gold_springer
+  best_canonical_identifier: "10.1038/s41586-020-2649-2"
+  doi: "10.1038/s41586-020-2649-2"
+  pmcid: "PMC7501838"
+  title: "A single-cell perturbation atlas"
+  landing_page_url: "https://www.nature.com/articles/s41586-020-2649-2"
+http:
+  epmc_jats: |
+    <article xmlns:xlink="http://www.w3.org/1999/xlink">
+      <back>
+        <sec sec-type="supplementary-material">
+          <supplementary-material id="MOESM1"><label>Supplementary Table 1</label>
+            <media xlink:href="https://static-content.springer.com/esm/MediaObjects/41586_MOESM1_ESM.xlsx"/></supplementary-material>
+          <supplementary-material id="MOESM2"><label>Supplementary Data 1</label>
+            <media xlink:href="https://static-content.springer.com/esm/MediaObjects/41586_MOESM2_ESM.zip"/></supplementary-material>
+        </sec>
+      </back></article>
+# The discovered supplement URLs are now actually fetched + validated (not just listed), so the run
+# reaches "complete". Listing them here lets the fake HTTP serve valid bytes for the fetch step.
+download_ok:
+  - "https://static-content.springer.com/esm/MediaObjects/41586_MOESM1_ESM.xlsx"
+  - "https://static-content.springer.com/esm/MediaObjects/41586_MOESM2_ESM.zip"
+expect:
+  labels_superset: [tables1, datas1]
+  asset_types_superset: [supplement]
+  min_assets: 2
+snapshot:
+  status: complete
+  n_assets: 2
+  labels: [datas1, tables1]
+  asset_types: [supplement]

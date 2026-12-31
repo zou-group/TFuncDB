@@ -1,0 +1,52 @@
+# Comments must be on their own line: git treats a trailing "# ..." as part of the pattern.
+
+# ---- run outputs (regenerable) ----
+benchmark/runs/
+agent/curator/runs/
+agent/*/outputs/**
+!agent/*/outputs/**/
+!agent/*/outputs/**/.gitkeep
+*.parquet
+*.duckdb
+*.duckdb.*
+*.h5ad
+
+# ---- study inputs fetched by the user (papers and supplementary files stay out of git) ----
+# The two openly licensed studies are tracked; everything else under benchmark/studies/<study>/
+# except its SOURCES.md is ignored.
+benchmark/studies/*/*
+!benchmark/studies/*/SOURCES.md
+!benchmark/studies/carnevale/**
+!benchmark/studies/henriksson/**
+example_studies/
+
+# ---- logs ----
+*.log
+*.out
+*.err
+slurm-*.out
+
+# ---- secrets and local settings: never commit ----
+.claude/settings.local.json
+*.env
+.env
+secrets.sh
+*.keys.sh
+*_keys.sh
+.immune_screen_keys.sh
+env.local.sh
+*cookies*.txt
+
+# ---- Python ----
+__pycache__/
+*.pyc
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+.ipynb_checkpoints/
+.venv/
+*.bak
+
+# ---- OS ----
+.DS_Store

@@ -1,0 +1,89 @@
+# Approved resolvers and retrieval source adapters.
+#
+# `resolvers` are identifier/metadata services used during canonical study resolution.
+# `sources` are artifact-enumeration adapters. `enabled: true` adapters run for every study
+# they `applies()` to. Phase-2 adapters are listed with `enabled: false` + `status: stub`.
+#
+# Be a good API citizen: keep `min_interval_seconds` >= each service's documented limit.
+version: "2026-06-18.1"
+
+defaults:
+  timeout_seconds: 60
+  max_retries: 4
+  backoff_base_seconds: 1.0
+  min_interval_seconds: 0.34          # ~3 req/s; safe for NCBI/Crossref/EBI without keys
+  # Names this tool honestly; "(mailto:$RETRIEVAL_AGENT_EMAIL)" is appended when that variable
+  # is set. Servers that refuse automated clients are recorded as gaps.
+  user_agent: "retrieval-agent/0.1"
+  max_download_bytes: 524288000       # 500 MB per-file safety ceiling
+
+resolvers:
+  ncbi_idconv:
+    base_url: "https://www.ncbi.nlm.nih.gov/pmc/utils/idconv/v1.0/"
+    tool_name: "retrieval-agent"
+    email_env: "RETRIEVAL_AGENT_EMAIL"
+  europe_pmc:
+    base_url: "https://www.ebi.ac.uk/europepmc/webservices/rest"
+  crossref:
+    base_url: "https://api.crossref.org"
+    mailto_env: "RETRIEVAL_AGENT_EMAIL"
+  ncbi_eutils:
+    # Used for targeted PMID->accession links (elink pubmed->gds for GEO).
+    base_url: "https://eutils.ncbi.nlm.nih.gov/entrez/eutils"
+
+sources:
+  # ---- Phase 1: implemented ----
+  pubmed_central:
+    enabled: true
+    status: implemented
+    adapter: "retrieval_agent.adapters.pubmed_central:PubMedCentralAdapter"
+    europe_pmc_base_url: "https://www.ebi.ac.uk/europepmc/webservices/rest"
+    oa_service_url: "https://www.ncbi.nlm.nih.gov/pmc/utils/oa/oa.fcgi"
+
+  publisher:
+    enabled: true
+    status: implemented
+    adapter: "retrieval_agent.adapters.publisher:PublisherAdapter"
+    crossref_base_url: "https://api.crossref.org"
+    # Elsevier/ScienceDirect supplements are openly hosted on the CDN even when the article is
+    # paywalled, at 1-s2.0-{PII}-mmc{N}.{ext}. The article HTML is bot-protected, so we resolve
+    # supplement files by probing the CDN pattern (HEAD) rather than scraping the page.
+    elsevier:
+      cdn_base: "https://ars.els-cdn.com/content/image/1-s2.0-"
+      mmc_max: 16
+      stop_after_consecutive_misses: 2
+      mmc_extensions: ["xlsx", "pdf", "docx", "zip", "csv", "txt", "doc", "xls", "mp4", "mov", "tif", "tiff"]
+
+  geo:
+    enabled: true
+    status: implemented
+    adapter: "retrieval_agent.adapters.geo:GEOAdapter"
+    record_base_url: "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi"
+    ftp_base_url: "https://ftp.ncbi.nlm.nih.gov/geo"
+
+  sra:
+    enabled: true
+    status: implemented
+    adapter: "retrieval_agent.adapters.sra:SRAAdapter"
+    record_base_url: "https://www.ncbi.nlm.nih.gov/sra"
+    bioproject_base_url: "https://www.ncbi.nlm.nih.gov/bioproject"
+    biosample_base_url: "https://www.ncbi.nlm.nih.gov/biosample"
+
+  # ---- Phase 2: stubs (interface present, not yet implemented) ----
+  zenodo:
+    enabled: false
+    status: stub
+    adapter: "retrieval_agent.adapters.zenodo:ZenodoAdapter"
+    base_url: "https://zenodo.org/api"
+
+  figshare:
+    enabled: false
+    status: stub
+    adapter: "retrieval_agent.adapters.figshare:FigshareAdapter"
+    base_url: "https://api.figshare.com/v2"
+
+  dryad:
+    enabled: false
+    status: stub
+    adapter: "retrieval_agent.adapters.dryad:DryadAdapter"
+    base_url: "https://datadryad.org/api/v2"

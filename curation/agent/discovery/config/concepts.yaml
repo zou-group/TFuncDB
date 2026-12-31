@@ -1,0 +1,191 @@
+# Curated controlled vocabularies for the inclusion concepts.
+#
+# These are a reproducible BASELINE, not an exhaustive limit. LLM-suggested terms are
+# stored separately (see outputs/) and must be reviewed before promotion into this file.
+#
+# Design (data-driven from the T Cell Screens Database): the invariant across these papers is
+# a T-CELL SYSTEM combined with a GENETIC PERTURBATION / POOLED SCREEN (or, for the malignancy
+# subcluster, mutation/sequencing). The phenotype/readout is enormously heterogeneous
+# (abundance, proliferation, differentiation, trafficking, exhaustion, transformation, ...),
+# so it is used for RANKING (relevance scoring), NOT as a hard query filter.
+#
+# Bump `version` whenever the curated terms change; the version is recorded in query
+# provenance and cache keys.
+version: "2026-06-22.1"
+
+concepts:
+  tcell:
+    description: T-cell context
+    terms:
+      - "T cell"
+      - "T-cell"
+      - "T lymphocyte"
+      - "CD4 T cell"
+      - "CD8 T cell"
+      - "CD3 T cell"
+      - "CD4"
+      - "CD8"
+      - "regulatory T cell"
+      - "Treg"
+      - "CAR-T"
+      - "CAR T cell"
+      - "TCR-engineered"
+      - "Jurkat"
+      - "tumor-infiltrating lymphocyte"
+      - "TIL"
+      - "OT-I"
+      - "OT-II"
+      - "helper T cell"
+      - "cytotoxic T cell"
+      - "memory T cell"
+      - "exhausted T cell"
+      - "effector T cell"
+      - "naive T cell"
+      - "thymocyte"
+
+  # Strong, near-sufficient signal: a screen in a T-cell context is almost always relevant.
+  screen:
+    description: Screen methodology (high-precision recall anchor)
+    terms:
+      - "CRISPR screen"
+      - "genome-wide CRISPR screen"
+      - "pooled CRISPR screen"
+      - "arrayed CRISPR screen"
+      - "pooled screen"
+      - "genome-wide screen"
+      - "genome-scale screen"
+      - "genetic screen"
+      - "functional genomics screen"
+      - "loss-of-function screen"
+      - "gain-of-function screen"
+      - "RNAi screen"
+      - "shRNA screen"
+      - "ORF screen"
+      - "overexpression screen"
+      - "Perturb-seq"
+      - "CROP-seq"
+      - "single-cell CRISPR screen"
+      - "in vivo CRISPR screen"
+      - "forward genetic screen"
+      - "knockout screen"
+      - "knock-in screen"
+      - "base editing screen"
+      - "transposon screen"
+
+  perturbation:
+    description: Genetic perturbation modality (any direction / technology)
+    terms:
+      - "CRISPR"
+      - "CRISPR-Cas9"
+      - "Cas9"
+      - "Cas12a"
+      - "CRISPR knockout"
+      - "CRISPR activation"
+      - "CRISPR interference"
+      - "CRISPRa"
+      - "CRISPRi"
+      - "base editing"
+      - "base editor"
+      - "prime editing"
+      - "gene knockout"
+      - "gene deletion"
+      - "gene disruption"
+      - "gene ablation"
+      - "ablation"
+      - "depletion"
+      - "knockdown"
+      - "shRNA"
+      - "siRNA"
+      - "RNA interference"
+      - "RNAi"
+      - "sgRNA"
+      - "guide RNA"
+      - "gene overexpression"
+      - "overexpression"
+      - "ORF library"
+      - "cDNA library"
+      - "knock-in"
+      - "Sleeping Beauty"
+      - "transposon mutagenesis"
+      - "mutagenesis"
+      - "gene editing"
+
+  # Malignancy subcluster (T-ALL / T-cell lymphoma) — reached via sequencing, not CRISPR.
+  malignancy:
+    description: T-cell malignancy context
+    terms:
+      - "T-ALL"
+      - "T cell leukemia"
+      - "T-cell leukemia"
+      - "T lymphoblastic leukemia"
+      - "T-cell acute lymphoblastic leukemia"
+      - "T cell lymphoma"
+      - "T-cell lymphoma"
+      - "cutaneous T-cell lymphoma"
+      - "peripheral T-cell lymphoma"
+      - "angioimmunoblastic T-cell lymphoma"
+
+  genetics:
+    description: Mutation / sequencing discovery (for the malignancy subcluster)
+    terms:
+      - "somatic mutation"
+      - "recurrent mutation"
+      - "driver mutation"
+      - "mutational landscape"
+      - "mutational spectrum"
+      - "genetic alteration"
+      - "genomic analysis"
+      - "genomic profiling"
+      - "sequencing"
+      - "whole-genome sequencing"
+      - "whole-exome sequencing"
+      - "targeted sequencing"
+      - "fusion gene"
+
+  phenotype:
+    description: Functional or phenotypic readout (used for RANKING, not query filtering)
+    terms:
+      - "activation"
+      - "proliferation"
+      - "fitness"
+      - "survival"
+      - "persistence"
+      - "abundance"
+      - "cytokine"
+      - "IFNG"
+      - "IL2"
+      - "TNF"
+      - "cytotoxicity"
+      - "killing"
+      - "tumor killing"
+      - "degranulation"
+      - "exhaustion"
+      - "differentiation"
+      - "trafficking"
+      - "migration"
+      - "infiltration"
+      - "tumor infiltration"
+      - "immune synapse"
+      - "antigen response"
+      - "chronic stimulation"
+      - "repetitive stimulation"
+      - "CD69"
+      - "CD25"
+      - "PD-1"
+      - "CTLA4"
+      - "granzyme"
+      - "Foxp3"
+      - "tumor control"
+      - "in vivo persistence"
+      - "serial restimulation"
+      - "memory"
+      - "transformation"
+
+# Terms whose presence is evidence AGAINST relevance (used by relevance pre-scoring).
+negative_signals:
+  - "B cell receptor"
+  - "yeast two-hybrid"
+  - "plant"
+  - "Arabidopsis"
+  - "Drosophila"
+  - "zebrafish development"

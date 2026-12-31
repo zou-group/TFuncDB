@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<article xmlns:xlink="http://www.w3.org/1999/xlink" article-type="research-article">
+  <front>
+    <article-meta>
+      <title-group><article-title>A pooled CRISPR screen in primary T cells</article-title></title-group>
+    </article-meta>
+  </front>
+  <body>
+    <sec>
+      <title>STAR Methods</title>
+      <p>Cells were sorted by FACS as described.</p>
+      <sec>
+        <title>Key Resources Table</title>
+        <table-wrap id="krt"><label>Key Resources Table</label></table-wrap>
+      </sec>
+    </sec>
+    <sec sec-type="data-availability">
+      <title>Data and Code Availability</title>
+      <p>Sequencing data are deposited in GEO under accession GSE119450.
+         Analysis code is available at https://github.com/marsonlab/screen.</p>
+    </sec>
+  </body>
+  <back>
+    <sec sec-type="supplementary-material">
+      <title>Supplementary Material</title>
+      <supplementary-material id="mmc1">
+        <label>Table S1</label>
+        <caption><p>sgRNA library and read counts.</p></caption>
+        <media xlink:href="mmc1.xlsx" mimetype="application" mime-subtype="vnd.ms-excel"/>
+      </supplementary-material>
+      <supplementary-material id="mmc2">
+        <label>Data S1</label>
+        <caption><p>Source data for Figure 3.</p></caption>
+        <media xlink:href="https://ars.els-cdn.com/content/image/mmc2.pdf" mimetype="application" mime-subtype="pdf"/>
+      </supplementary-material>
+    </sec>
+    <sec>
+      <title>References and resources</title>
+      <related-object source-id="zenodo" xlink:href="https://doi.org/10.5281/zenodo.3759066">Archived analysis</related-object>
+    </sec>
+  </back>
+</article>

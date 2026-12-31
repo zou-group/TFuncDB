@@ -1,0 +1,38 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "curator"
+version = "1.0.0"
+description = "Schema-first LLM curation of a published immune CRISPR screen into a screen-metadata database"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Immune Screen Standardization" }]
+dependencies = [
+    "anthropic>=0.69",
+    "duckdb>=1.0",
+    "pandas>=2.1",
+    "numpy>=1.24",
+    "scipy>=1.10",      # evaluate: optimal screen alignment
+    "openpyxl>=3.1",    # .xlsx supplementary tables
+    "xlrd>=2.0",        # legacy .xls supplementary tables
+    "pypdf>=4.0",       # PDF manuscripts
+    "requests>=2.31",   # gene-identifier service
+    "PyYAML>=6.0",      # benchmark/config.yaml
+    "openai>=1.40",     # the default backend (gpt-5.5), also the one benchmarked in the paper
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=7.4"]
+
+[project.scripts]
+curator = "curator.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["curator*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

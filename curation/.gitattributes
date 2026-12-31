@@ -1,0 +1,4 @@
+# Files over GitHub's 100 MB limit are stored with Git LFS (https://git-lfs.com).
+# Install git-lfs before cloning, or run `git lfs install && git lfs pull` afterwards.
+benchmark/studies/carnevale/sources/41586_2022_5126_MOESM4_ESM.xlsx filter=lfs diff=lfs merge=lfs -text
+benchmark/studies/henriksson/supplementary/1-s2.0-S0092867418315691-mmc2.zip filter=lfs diff=lfs merge=lfs -text

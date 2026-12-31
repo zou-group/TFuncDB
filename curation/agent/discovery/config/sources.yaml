@@ -1,0 +1,96 @@
+# Approved sources and their adapter configuration.
+#
+# `enabled: true` sources run by default. Phase-2 sources are listed with `enabled: false`
+# and (where unimplemented) `status: stub` so the architecture supports adding them later.
+#
+# Be a good API citizen: keep `min_interval_seconds` >= the source's documented limit.
+version: "2026-06-17.1"
+
+defaults:
+  max_records_per_query: 500      # hard ceiling per (source, query); raise to deepen recall
+  # (override per run with --max-records-per-query; the long tail is where gold papers hide)
+  max_pages: 10
+  timeout_seconds: 30
+  max_retries: 4
+  backoff_base_seconds: 1.0
+
+sources:
+  # ---- Phase 1: implemented ----
+  pubmed:
+    enabled: true
+    status: implemented
+    adapter: discovery_agent.sources.pubmed:PubMedSource
+    base_url: "https://eutils.ncbi.nlm.nih.gov/entrez/eutils"
+    min_interval_seconds: 0.34      # ~3 req/s without an API key
+    page_size: 100
+    field_tag: ""                   # empty = search ALL fields (max recall; more noise).
+    #                                 Set to "[Title/Abstract]" to narrow precision again.
+    # Optional: set via env NCBI_API_KEY to raise the rate limit to ~10 req/s.
+    api_key_env: "NCBI_API_KEY"
+    email_env: "DISCOVERY_AGENT_EMAIL"
+    tool_name: "discovery-agent"
+
+  europe_pmc:
+    enabled: true
+    status: implemented
+    adapter: discovery_agent.sources.europe_pmc:EuropePMCSource
+    base_url: "https://www.ebi.ac.uk/europepmc/webservices/rest"
+    min_interval_seconds: 0.2
+    page_size: 100
+    # Europe PMC query field used to wrap multiword terms.
+    field: "TITLE_ABS"
+
+  arxiv:
+    # Implemented; left disabled for the default discovery `run` (arXiv carries few
+    # T-cell screening papers), but fully usable for direct title lookup via `search-title`.
+    enabled: false
+    status: implemented
+    adapter: discovery_agent.sources.arxiv:ArxivSource
+    base_url: "https://export.arxiv.org/api"
+    min_interval_seconds: 3.0      # arXiv asks for ~1 request / 3 s
+    page_size: 50
+    # arXiv's API often stalls on a cold connection then succeeds instantly on retry.
+    # Keep the per-attempt timeout short so a stall recovers in seconds, not ~30s.
+    timeout_seconds: 10
+    max_retries: 3
+    backoff_base_seconds: 0.5
+
+  openalex:
+    # Broad coverage (published + preprints), full-text relevance search, no key required.
+    enabled: true
+    status: implemented
+    adapter: discovery_agent.sources.openalex:OpenAlexSource
+    base_url: "https://api.openalex.org"
+    min_interval_seconds: 1.1      # OpenAlex polite-pool ~10/s, but bursts trip 429; stay slow
+    page_size: 200                 # OpenAlex per-page max
+    max_records: 200               # one page per query (relevance-ranked; cuts request volume)
+    max_retries: 3
+    backoff_base_seconds: 2.0      # gentle backoff; Retry-After honored when sent
+    mailto_env: "DISCOVERY_AGENT_EMAIL"   # set for the faster "polite pool"
+
+  # ---- Phase 1: stubs (interface present, not yet implemented) ----
+
+  biorxiv:
+    enabled: false
+    status: stub
+    adapter: discovery_agent.sources.biorxiv:BioRxivSource
+    base_url: "https://api.biorxiv.org"
+    min_interval_seconds: 0.5
+    page_size: 100
+
+  geo:
+    enabled: false
+    status: stub
+    adapter: discovery_agent.sources.geo:GEOSource
+    base_url: "https://eutils.ncbi.nlm.nih.gov/entrez/eutils"
+    min_interval_seconds: 0.34
+    page_size: 100
+
+  semantic_scholar:
+    enabled: false
+    status: stub
+    adapter: discovery_agent.sources.semantic_scholar:SemanticScholarSource
+    base_url: "https://api.semanticscholar.org"
+    min_interval_seconds: 1.0
+    page_size: 100
+    api_key_env: "SEMANTIC_SCHOLAR_API_KEY"

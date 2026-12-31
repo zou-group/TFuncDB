@@ -1,0 +1,23 @@
+name: asset_supplement_pdf_only
+classes: [asset_type:pdf_only]
+study:
+  study_id: study_gold_pdfonly
+  best_canonical_identifier: "10.1016/j.immuni.2020.01.001"
+  doi: "10.1016/j.immuni.2020.01.001"
+  title: "A study with a single supplementary PDF"
+  landing_page_url: "https://doi.org/10.1016/j.immuni.2020.01.001"
+artifacts:
+  - kind: supplement
+    label: Supplementary Information
+    url: "https://ars.els-cdn.com/content/image/1-s2.0-mmc1.pdf"
+    access: open
+    file: valid_pdf
+    mime_type: "application/pdf"
+expect:
+  asset_types_superset: [supplement]
+  min_assets: 1
+snapshot:
+  status: likely_complete
+  n_assets: 1
+  labels: []
+  asset_types: [supplement]

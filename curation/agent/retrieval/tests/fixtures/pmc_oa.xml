@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<OA>
+  <responseDate>2026-06-18 00:00:00</responseDate>
+  <request id="PMC6289223">https://www.ncbi.nlm.nih.gov/pmc/utils/oa/oa.fcgi?id=PMC6289223</request>
+  <records returned-count="1" total-count="1">
+    <record id="PMC6289223" citation="Cell. 2018" license="CC BY">
+      <link format="tgz" updated="2019-01-01 00:00:00"
+            href="ftp://ftp.ncbi.nlm.nih.gov/pub/pmc/oa_package/ab/cd/PMC6289223.tar.gz"/>
+      <link format="pdf"
+            href="ftp://ftp.ncbi.nlm.nih.gov/pub/pmc/oa_pdf/ab/cd/PMC6289223.pdf"/>
+    </record>
+  </records>
+</OA>

@@ -1,0 +1,49 @@
+# Transparent lexical relevance pre-scoring.
+#
+# Redesign: the DOMINANT signal is that the paper is a genetic SCREEN (the most determinant
+# evidence that it is one of the target studies). Everything else (T-cell context, perturbation
+# modality, phenotype) is flexible CONTEXT scored by PRESENCE, not by counting how many terms
+# match — so keyword-stuffed mechanistic papers no longer outrank real screens.
+version: "2026-06-22.1"
+
+weights:
+  # Dominant: is this a screen?
+  screen_signal: 6.0             # any screen-methodology term present in title/abstract
+  screen_title_bonus: 3.0        # a screen term appears in the TITLE (strong primary-screen cue)
+  genome_scale_bonus: 2.0        # genome-wide / genome-scale / pooled (primary discovery screen)
+  # Alternative discovery route for the malignancy subcluster (no "screen" word):
+  genetics_signal: 4.0           # mutation/sequencing discovery in a T-cell malignancy context
+  # Flexible context (scored by PRESENCE, once each — not per-term counts):
+  tcell_presence: 3.0
+  perturbation_presence: 2.0
+  phenotype_presence: 0.5
+  data_availability_bonus: 1.0
+  negative_signal_penalty: -4.0  # per distinct negative-signal term
+  off_domain_penalty: -6.0       # a screen NOT in a T-cell/T-malignancy context (e.g. macrophage)
+
+study_type_signals:
+  # Primary-screen scale cues (boost screens over one-off perturbations).
+  genome_scale:
+    - "genome-wide"
+    - "genome wide"
+    - "genome-scale"
+    - "genome scale"
+    - "genomewide"
+    - "pooled"
+  # Weak signals that a dataset is available; informational + small score bump.
+  data_availability:
+    - "GSE"
+    - "GEO accession"
+    - "deposited"
+    - "available at"
+    - "Zenodo"
+    - "figshare"
+
+# Ambiguity band: candidates whose score falls in [low, high) are flagged `needs_review`
+# (the only ones eligible for LLM relevance classification). Calibrated to the new scale:
+# real screens land ~13-17, mechanistic non-screens ~5-8, off-topic <5.
+ambiguity_band:
+  low: 5.0
+  high: 10.0
+
+min_keep_score: 0.0

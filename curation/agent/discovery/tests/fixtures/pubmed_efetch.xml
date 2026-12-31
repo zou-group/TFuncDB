@@ -1,0 +1,31 @@
+<?xml version="1.0" ?>
+<PubmedArticleSet>
+  <PubmedArticle>
+    <MedlineCitation>
+      <PMID>30449619</PMID>
+      <Article>
+        <Journal>
+          <Title>Cell</Title>
+          <JournalIssue>
+            <PubDate><Year>2018</Year></PubDate>
+          </JournalIssue>
+        </Journal>
+        <ArticleTitle>Genome-wide CRISPR Screens in Primary Human T Cells Reveal Key Regulators of Immune Function.</ArticleTitle>
+        <Abstract>
+          <AbstractText>Human T cells are central to immunity. We performed genome-wide CRISPR screens to identify regulators of T cell proliferation and stimulation responses.</AbstractText>
+        </Abstract>
+        <AuthorList>
+          <Author><LastName>Shifrut</LastName><Initials>E</Initials></Author>
+          <Author><LastName>Marson</LastName><Initials>A</Initials></Author>
+        </AuthorList>
+      </Article>
+    </MedlineCitation>
+    <PubmedData>
+      <ArticleIdList>
+        <ArticleId IdType="pubmed">30449619</ArticleId>
+        <ArticleId IdType="doi">10.1016/j.cell.2018.10.024</ArticleId>
+        <ArticleId IdType="pmc">PMC6664445</ArticleId>
+      </ArticleIdList>
+    </PubmedData>
+  </PubmedArticle>
+</PubmedArticleSet>

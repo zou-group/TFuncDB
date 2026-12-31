@@ -1,0 +1,17 @@
+name: asset_github_only
+classes: [asset_type:code_only]
+study:
+  study_id: study_gold_ghonly
+  best_canonical_identifier: "10.1101/2021.02.02.000002"
+  doi: "10.1101/2021.02.02.000002"
+  title: "A methods paper releasing analysis code"
+corpus: |
+  All analysis code is available at https://github.com/immunelab/analysis-pipeline.
+expect:
+  asset_types_superset: [code_repository]
+  min_assets: 1
+snapshot:
+  status: likely_complete
+  n_assets: 1
+  labels: []
+  asset_types: [code_repository]

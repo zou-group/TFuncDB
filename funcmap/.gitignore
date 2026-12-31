@@ -1,0 +1,16 @@
+__pycache__/
+*.pyc
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.venv/
+/results/
+/runs/
+/test_runs/
+/test_results/
+/my_assets*/
+/my_runs/
+/assets/
+*.safetensors
+*.pt

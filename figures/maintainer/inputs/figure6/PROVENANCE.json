@@ -1,0 +1,87 @@
+{
+  "built": "2026-12-20",
+  "figure": "Figure6_v12 (camera-ready)",
+  "files": {
+    "Figure6_Liu_anchors.csv": {
+      "derivation": "measured Liu gene universe minus the 18,912 query genes in each assay and released run; anchor_position is alphabetical order",
+      "inputs": {
+        "/oak/stanford/groups/jamesz/ymao/cd4_func/funcmap_camera_ready_experiment/liu_controls_20261128/results/controls.csv": "e703be0135d2f11e8956a18f1d476aba174091d998b0d07e99664769b0947e9e",
+        "/oak/stanford/groups/jamesz/ymao/cd4_func/funcmap_camera_ready_experiment/rerun_auditfix_20261120/data_auditfix/obs.csv": "4f1a558231af28004c8970ca3567ce4964fc2eab88afdfb27f4f1c828c4d0a25"
+      },
+      "released_sha256": "6a4daa18cc8c1f7babe851b68e1eddc9538c7819bc8ab277b0113d1f11c46af9"
+    },
+    "Figure6_Liu_assay_metrics.csv": {
+      "derivation": "run ids renumbered to 0-4 for release; all metric values are the source file's, unchanged",
+      "released_sha256": "e30f5de25562142969f3e8fb482dc3774fa04dd902c060ef9689224e0b7ac170",
+      "source": "/oak/stanford/groups/jamesz/ymao/reviewer_audit_20261219/figure6_pub10_5/source/Figure6_Liu_assay_metrics.csv",
+      "source_sha256": "ff8643a6091e53d10ab61a66e35d752657d248413a59d45927a17801945f33ec"
+    },
+    "Figure6_Liu_genes.csv.gz": {
+      "released_sha256": "f1432164bd849e910bf17cb750fe8899922fa3a2d8140a121c4357bcb199f36b",
+      "source": "/oak/stanford/groups/jamesz/ymao/reviewer_audit_20261219/figure6_pub10_5/source/Figure6_Liu_genes.csv.gz",
+      "source_sha256": "67582aa7dda5fe536ac7dcce88ce97a9fe0641793c528f7be2190e0fc77a9b8f"
+    },
+    "Figure6_Liu_genes_median.csv.gz": {
+      "released_sha256": "206e9abf390c94481370263bccd2d59aaf056d09f6cef751eb25f34dbe8553c3",
+      "source": "/oak/stanford/groups/jamesz/ymao/reviewer_audit_20261219/figure6_pub10_5/source/Figure6_Liu_genes_median.csv.gz",
+      "source_sha256": "206e9abf390c94481370263bccd2d59aaf056d09f6cef751eb25f34dbe8553c3"
+    },
+    "Figure6_Liu_revealed_hits.csv": {
+      "released_sha256": "4bf31e5ca7aa1aabfe5a0c1a9e40dd2ef18b5f9cab165e64fbfb6873fe71058f",
+      "source": "/oak/stanford/groups/jamesz/ymao/reviewer_audit_20261219/figure6_pub10_5/source/Figure6_Liu_revealed_hits.csv",
+      "source_sha256": "7701393fe023b3a952d3e51973439925bdf921a3c07d864a11c3f4a7289525f1"
+    },
+    "Figure6_Liu_run_metrics.csv": {
+      "released_sha256": "833ca34447edb457014d49c995d26427d51c1929d110633c1968e9a8c51c3383",
+      "source": "/oak/stanford/groups/jamesz/ymao/reviewer_audit_20261219/figure6_pub10_5/source/Figure6_Liu_run_metrics.csv",
+      "source_sha256": "6ec0dab4a35b2a546a7ac3ed45f58ef1512ac60869708195479f7060ce801caa"
+    },
+    "Figure6_Liu_study_metrics.csv": {
+      "released_sha256": "10aa47211e2d4449d237fca3b94e65a83bc20583b457f861dd8ef8aa01bef06f",
+      "source": "/oak/stanford/groups/jamesz/ymao/reviewer_audit_20261219/figure6_pub10_5/source/Figure6_Liu_study_metrics.csv",
+      "source_sha256": "10aa47211e2d4449d237fca3b94e65a83bc20583b457f861dd8ef8aa01bef06f"
+    },
+    "Figure6_invivo_screen_meta.csv": {
+      "released_sha256": "39ff135f746cf5067f5ebc577da5e27533f4aa372137dfad6aae82372b764860",
+      "source": "unchanged from prior release"
+    },
+    "Figure6_invivo_task3.csv": {
+      "released_sha256": "e3e9b728293b7f11c6f368955a04fdd0703db513c4920f2d53f194bef2216921",
+      "source": "unchanged from prior release"
+    }
+  },
+  "hits_per_assay": {
+    "100": 12,
+    "66": 12,
+    "91": 8
+  },
+  "panels_cd": "median percentile across the five released runs",
+  "run_ids": "the five released runs are numbered 0-4 in every file; the pipeline's own run ids for these five runs are not 0-4",
+  "runs": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "source_provenance": {
+    "arm": "liu_dose_k_20261209/pub10",
+    "built": "2026-12-19",
+    "figure": "Figure6_v12_pub10",
+    "note": "Panels b, c and d use five released runs with K=200 and leave-one-out scoring for hits in the anchor set.",
+    "panels": {
+      "b": "study_metrics.csv (all 32 hits)",
+      "c,d": "pub10_cd_genes_median.csv.gz, median percentile over the 5 runs"
+    },
+    "runs": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "threshold": 0.1,
+    "topk": 200
+  },
+  "threshold": 0.1
+}

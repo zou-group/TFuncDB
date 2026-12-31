@@ -1,0 +1,123 @@
+{
+ "anchor_adaptation.py": {
+  "source_sha256": "91d6b3a9367a48b82a2ddf6656e3040dad1e358d8b8daabebc4b32d44825bf15",
+  "copy_sha256": "91d6b3a9367a48b82a2ddf6656e3040dad1e358d8b8daabebc4b32d44825bf15",
+  "edits": []
+ },
+ "anchor_rerouting.py": {
+  "source_sha256": "3cd0e708d10ff28121dd76964e5f3e1e167af481b9a501b8243f1a32ada62e92",
+  "copy_sha256": "3cd0e708d10ff28121dd76964e5f3e1e167af481b9a501b8243f1a32ada62e92",
+  "edits": []
+ },
+ "axis_attention.py": {
+  "source_sha256": "a5824bb059277e08092b5b8e8a9f0f37a2c2ab308225edcb03ad19133ff7e505",
+  "copy_sha256": "a5824bb059277e08092b5b8e8a9f0f37a2c2ab308225edcb03ad19133ff7e505",
+  "edits": []
+ },
+ "b6_base.py": {
+  "source_sha256": "103c8ce6ccb4f2af74f5cc77cc1223fc0f458fd4558d071fb250615698174537",
+  "copy_sha256": "103c8ce6ccb4f2af74f5cc77cc1223fc0f458fd4558d071fb250615698174537",
+  "edits": []
+ },
+ "baselines.py": {
+  "source_sha256": "c41cbb4aa996c5511170688cd1acc4dd3e5367ce17cd7020f802ab61c0b16dd9",
+  "copy_sha256": "c41cbb4aa996c5511170688cd1acc4dd3e5367ce17cd7020f802ab61c0b16dd9",
+  "edits": []
+ },
+ "candidate.py": {
+  "source_sha256": "ca9fd80e887791ba3edae741ee3e7b79f781d16ab702ab8e3bd45b6716c6bd60",
+  "copy_sha256": "ac8c3137fe09b25be38f229f105d2d84d3a6d90c96cbdde27a1a5e635e63ee4a",
+  "edits": [
+   "kept only CATS, organism_gram and make_table_organism"
+  ]
+ },
+ "fullid.py": {
+  "source_sha256": "bf41503f756ee83208eea35ba6b42abb6b10a1eba97ecc80178dd3e340e57cca",
+  "copy_sha256": "b458e4e6bec87ce06ee2ab2fba42c5ac67597274fd40d7b7ce0fda8f816cae42",
+  "edits": [
+   "replaced 'R = Path(__file__).resolve().parents[2]'",
+   "replaced 'DEPMAP = R / \"logs/e104_kumo_depmap_columns_20261019/depmap_columns.npz\"'"
+  ]
+ },
+ "functional_latent_attention.py": {
+  "source_sha256": "f62f16920d49ae832a2e5b18cf42f5840aa7dbc84f8e2414e4f745b18e8fc3b0",
+  "copy_sha256": "f62f16920d49ae832a2e5b18cf42f5840aa7dbc84f8e2414e4f745b18e8fc3b0",
+  "edits": []
+ },
+ "hmodel.py": {
+  "source_sha256": "a29d4e0361975bef632d6d0a56d90f9c0f9f598a150ebe6713aa4bb15ddbf781",
+  "copy_sha256": "6d76837f761d69258f83822072dde9238228c73bae51b0f40d74f455d4dec1fc",
+  "edits": [
+   "replaced 'import re'",
+   "replaced 'HERE = Path(__file__).resolve().parent'",
+   "replaced 'PIE = Path(\"/scratch/groups/jamesz/ymao/cd4_func/funcmap_v2/pie_c9d_overnight_20261015\")'"
+  ]
+ },
+ "knn_features.py": {
+  "source_sha256": "7d2e5cdbc5c185d335041d562fce9e93122509bf397ba93e7848494f63842342",
+  "copy_sha256": "7d2e5cdbc5c185d335041d562fce9e93122509bf397ba93e7848494f63842342",
+  "edits": []
+ },
+ "kumo_arm.py": {
+  "source_sha256": "0b5706f661e4e81fc19590f5c0ad406099a06a3efcdd91223e786cd88e1587c9",
+  "copy_sha256": "0b5706f661e4e81fc19590f5c0ad406099a06a3efcdd91223e786cd88e1587c9",
+  "edits": []
+ },
+ "kumo_ft.py": {
+  "source_sha256": "13d80663964c702705c240aa120a23310836ed886863cfb5a1df069edf24f642",
+  "copy_sha256": "13d80663964c702705c240aa120a23310836ed886863cfb5a1df069edf24f642",
+  "edits": []
+ },
+ "model_funcmap.py": {
+  "source_sha256": "0095be5ab2044a8f21d0a39af9abfce14b2f26cb7ca018ca063bd1b8968cbad0",
+  "copy_sha256": "0095be5ab2044a8f21d0a39af9abfce14b2f26cb7ca018ca063bd1b8968cbad0",
+  "edits": []
+ },
+ "model_funcmap2.py": {
+  "source_sha256": "3025327b458738a4483f5296dcb4c12a76ded295ff76df3f1949466a38e83fe5",
+  "copy_sha256": "e36a7b1562a2ae821644f68583c24ca9f7dbf3e1d66859034b58145217dae3ef",
+  "edits": [
+   "replaced 'sys.path.insert(0, \"/scratch/groups/jamesz/ymao/cd4_func/tensor\")'"
+  ]
+ },
+ "sgsa_hit_head.py": {
+  "source_sha256": "788738003f579302d8d50eb77a5d184d50f63e610e06b16d2cfdc69776aeae6b",
+  "copy_sha256": "788738003f579302d8d50eb77a5d184d50f63e610e06b16d2cfdc69776aeae6b",
+  "edits": []
+ },
+ "tabfm_arm.py": {
+  "source_sha256": "3c39cc37ae38b847cf276814882368893f90a857555139a30691577a0e7e3cb0",
+  "copy_sha256": "3c39cc37ae38b847cf276814882368893f90a857555139a30691577a0e7e3cb0",
+  "edits": []
+ },
+ "train_anchor_hybrid.py": {
+  "source_sha256": "ff2c7a3001ada0123f4528d87a29e53b506f8f452e0ad2d4be71ca226d292499",
+  "copy_sha256": "ff2c7a3001ada0123f4528d87a29e53b506f8f452e0ad2d4be71ca226d292499",
+  "edits": []
+ },
+ "train_axis_attention.py": {
+  "source_sha256": "dda5d2e11f95165adc6578bf989a8635eff6180a61ddc174c4e9fa932e073d25",
+  "copy_sha256": "dddcbe9380e3f8c35b02bd1d97edd02213e85b37a76c156b7147ef7ed706e789",
+  "edits": [
+   "replaced '\"AX_LOSS_DIR\", \"/scratch/groups/jamesz/ymao/functional_db_project/exp_out/exp_loss\"))'"
+  ]
+ },
+ "train_funcmap2.py": {
+  "source_sha256": "4cc6bea579f069ac25c10d4c375b444235cd0fbf74997e12c24abb8fb0f8c6c2",
+  "copy_sha256": "b21c6620b87a9cf7f1a029a352d442fd0fa897138cc7ea560ed3360d6500c954",
+  "edits": [
+   "replaced 'sys.path.insert(0, \"/scratch/groups/jamesz/ymao/cd4_func/tensor\")'",
+   "replaced '\"FM_LOSS_DIR\", \"/scratch/groups/jamesz/ymao/functional_db_project/exp_out/exp_loss\"))'"
+  ]
+ },
+ "train_sgsa_rung1.py": {
+  "source_sha256": "d23a32231e2fbe8abfaf6cde52c5ac4d72e53f2cb9c7ab0fe0b8d469d9739a66",
+  "copy_sha256": "d23a32231e2fbe8abfaf6cde52c5ac4d72e53f2cb9c7ab0fe0b8d469d9739a66",
+  "edits": []
+ },
+ "train_sgsa_rung3.py": {
+  "source_sha256": "466869c24c9df317bf68cee7d457184f5faad0a0240c844e46598eb73e04e76c",
+  "copy_sha256": "466869c24c9df317bf68cee7d457184f5faad0a0240c844e46598eb73e04e76c",
+  "edits": []
+ }
+}

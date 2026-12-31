@@ -1,0 +1,19 @@
+name: asset_controlled_access
+classes: [asset_type:controlled_access]
+study:
+  study_id: study_gold_controlled
+  best_canonical_identifier: "10.1038/s41591-021-00001-0"
+  doi: "10.1038/s41591-021-00001-0"
+  title: "A human cohort study with controlled-access sequencing"
+corpus: |
+  Individual-level human whole-genome sequencing data are under controlled access in
+  dbGaP (phs002000.v1.p1) and the EGA (EGAS00001005000); access requires a data use
+  agreement. Processed summary statistics are openly available in GEO (GSE160000).
+expect:
+  asset_types_superset: [raw_data_accession, processed_data_accession]
+  min_assets: 2
+snapshot:
+  status: likely_complete
+  n_assets: 3
+  labels: []
+  asset_types: [processed_data_accession, raw_data_accession]
